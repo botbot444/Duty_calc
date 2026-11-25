@@ -17,6 +17,11 @@
 
   var csrf = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
   var $ = function (id) { return document.getElementById(id); };
+   
+
+  // NEW: Grab the new elements
+  var browseAllBtn = $('browse-all-btn');
+  var catalogueList = $('catalogue-list');
 
   // ---- strings -----------------------------------------------------------
 
@@ -176,6 +181,19 @@
     el.addEventListener('click', function () { go(el.dataset.go); });
   });
 
+  if (browseAllBtn) {
+    browseAllBtn.addEventListener('click', function () {
+      var isHidden = catalogueList.hasAttribute('hidden');
+      if (isHidden) {
+        catalogueList.removeAttribute('hidden');
+        browseAllBtn.textContent = 'Hide all products'; // Optional: add this to your strings
+      } else {
+        catalogueList.setAttribute('hidden', '');
+        browseAllBtn.textContent = t('Browse all products');
+      }
+    });
+  }
+
   document.querySelectorAll('[data-new-estimate]').forEach(function (el) {
     el.addEventListener('click', function () {
       try { sessionStorage.removeItem(STORE); } catch (e) { /* ignore */ }
@@ -220,6 +238,11 @@
         }
         state.query = q;
         state.answers = [];
+        if (browseAllBtn) {
+            browseAllBtn.hidden = true;
+            catalogueList.hidden = true;
+            browseAllBtn.textContent = t('Browse all products');
+        }
         outcome(res.data);
       })
       .catch(function () { /* notice already shown */ })
@@ -340,6 +363,8 @@
   }
 
   function renderSuggestions() {
+    var browseAllBtn = $('browse-all-btn');
+    var catalogueList = $('catalogue-list');
     var data = state.outcome || {};
     var results = (data.results || []).slice(0, MAX_SUGGESTIONS);
 
@@ -383,6 +408,42 @@
       $('no-match-text').textContent = data.ai_used
         ? t("We couldn't find a reliable match. Try describing the product in a different way.")
         : t("We couldn't find a match. Try another word or check the spelling.");
+    }
+    var catalogueItems = data.catalogue || [];
+    var catalogue = Array.isArray(catalogueItems) ? catalogueItems : Object.values(catalogueItems);
+    
+    if (catalogue.length > 0) {
+      browseAllBtn.hidden = false;
+      // Clear previous items (in case the user searched again)
+      catalogueList.innerHTML = '';
+      
+      catalogue.forEach(function (item) {
+        var card = el('article', 'card');
+        var head = el('div', 'card-head');
+        head.appendChild(el('h2', 'card-title', item.name));
+        card.appendChild(head);
+
+        var facts = el('dl', 'facts');
+        facts.appendChild(el('dt', null, t('HS code')));
+        facts.appendChild(el('dd', 'num strong', hs(item.hs_code)));
+        facts.appendChild(el('dt', null, t('Official description')));
+        facts.appendChild(el('dd', null, item.official_description));
+        card.appendChild(facts);
+
+        var choose = el('button', 'btn btn-outline btn-sm', t('Choose'));
+        choose.type = 'button';
+        choose.addEventListener('click', function () {
+          state.chosen = item;
+          save();
+          go('confirm');
+        });
+        card.appendChild(choose);
+        catalogueList.appendChild(card);
+      });
+    } else {
+      // Hide the button if there's no catalogue data
+      if (browseAllBtn) browseAllBtn.hidden = true;
+      if (catalogueList) catalogueList.hidden = true;
     }
   }
 
