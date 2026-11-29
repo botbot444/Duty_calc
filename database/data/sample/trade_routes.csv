@@ -1,4 +1,6 @@
 origin_iso2,destination_iso2,border_post,supported,notes
+CD,ZM,Kasumbalesa,1,"Import corridor from DR Congo (SAMPLE, route to be confirmed)"
+TZ,ZM,Nakonde,1,"Import corridor from Tanzania (SAMPLE, route to be confirmed)"
 ZM,CD,Kasumbalesa,1,"MVP export corridor (SAMPLE, route to be confirmed)"
 ZM,CD,Mokambo,0,"Not supported yet"
 ZM,CD,Kipushi,0,"Not supported yet"

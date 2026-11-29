@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\TradeDirection;
 use App\Http\Requests\SelectProductRequest;
+use App\Models\CatalogueItem;
 use App\Services\Catalogue\ProductSelection;
 use App\Services\Estimate\EstimateService;
 use App\Services\Identification\ProductIdentificationService;
@@ -28,9 +30,15 @@ class SelectionController extends Controller
         }
         $selection->confirm($item, $analysisId);
 
-        $required = [];
-        foreach ($estimates->requiredInputs($item) as $field => $unit) {
-            $required[$field] = ['unit' => $unit, 'unit_label' => $item->tariffLine->stat_unit->label()];
+        // The trader picks the direction on the next screen, so send the inputs for both.
+        $inputs = fn (TradeDirection $direction) => [
+            'required_inputs' => $this->required($estimates->requiredInputs($item, $direction), $item),
+            // Only the inputs a rule's base uses (imports on CIF ask for freight and insurance; exports on FOB need neither).
+            'optional_inputs' => $estimates->optionalInputs($item, $direction),
+        ];
+        $directions = [];
+        foreach (TradeDirection::cases() as $direction) {
+            $directions[$direction->value] = $inputs($direction);
         }
 
         return response()->json([
@@ -41,9 +49,19 @@ class SelectionController extends Controller
                 'official_description' => $item->tariffLine->official_description,
                 'stat_unit' => $item->tariffLine->stat_unit->value,
             ],
-            'required_inputs' => (object) $required,
-            // Only the inputs a rule's base uses (export duty on FOB needs neither).
-            'optional_inputs' => $estimates->optionalInputs($item),
-        ]);
+            'default_direction' => TradeDirection::default()->value,
+            'directions' => $directions,
+        ] + $inputs(TradeDirection::default()));   // top-level copies for the default direction
+    }
+
+    /** @param array<string, string> $fields field => unit */
+    private function required(array $fields, CatalogueItem $item): object
+    {
+        $required = [];
+        foreach ($fields as $field => $unit) {
+            $required[$field] = ['unit' => $unit, 'unit_label' => $item->tariffLine->stat_unit->label()];
+        }
+
+        return (object) $required;
     }
 }

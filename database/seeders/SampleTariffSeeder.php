@@ -6,8 +6,9 @@ use App\Services\TariffData\TariffCsvImporter;
 use Illuminate\Database\Seeder;
 
 /**
- * Loads the clearly labelled SAMPLE data in database/data/sample. Not verified; for building
- * and testing only. Expects empty reference tables: run `php artisan migrate:fresh --seed`.
+ * Loads the base data in database/data/sample: the tariff sources, countries, routes, a SAMPLE USD rate
+ * and the 8 starter products with their rates from the ZRA tariff book. Expects empty reference
+ * tables: run `php artisan migrate:fresh --seed`.
  */
 class SampleTariffSeeder extends Seeder
 {
@@ -18,6 +19,6 @@ class SampleTariffSeeder extends Seeder
         foreach ($counts as $file => $count) {
             $this->command?->line(sprintf('  %-22s %d rows', $file, $count));
         }
-        $this->command?->warn('  SAMPLE data loaded: not verified, do not use for real estimates.');
+        $this->command?->warn('  Routes and the USD rate are SAMPLE values; tariff rates are from the book, not yet checked by a second person.');
     }
 }

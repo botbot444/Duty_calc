@@ -1,29 +1,43 @@
-# Sample tariff data – NOT VERIFIED
+# Base data and starter products
 
-Everything in this folder is made up so the engine and search can be built and tested
-before verified rows arrive from the ZRA tariff book. **Do not use these numbers for a real estimate.**
+Loaded first by `SampleTariffSeeder` (then `VerifiedTariffSeeder` loads `../verified/`). Since 2026-11-29 the
+**tariff rates here come from the ZRA tariff book** (`docs/Customs-Tariff-Book.pdf`, January 2026) with their printed
+page numbers. They have **not yet been checked by a second person**. The folder keeps its old name.
 
-- Source on every row: "SAMPLE – not verified, for testing only". Page number `1` is a placeholder.
-- HS codes are real-looking 8-digit codes, but descriptions, rates and specific amounts are invented.
-- Since the export pivot (`docs/EXPORT_PLAN.md`) the route is Zambia → DR Congo via Kasumbalesa, and the only
-  charge is **export duty** (`export_duty`). Mokambo and Kipushi are listed as not supported, so the
-  `unsupported` route message can be tried.
-- Most lines carry a sourced **0% export duty** row: "no duty" must be a row with a source, never a gap.
-- The 8 products are kept for testing only. The real export product list is still to be agreed (plan, Q2).
-- Bemba and Swahili aliases are placeholders; the language specialist must confirm them.
-- The USD exchange rate is invented. ZMW needs no row.
+| File | What it holds | From the book? |
+| --- | --- | --- |
+| `tariff_sources.csv` | The tariff book, and ZRA's Tax Information page for the 16% VAT rate. The `verified/` folders cite both. | Sources |
+| `countries.csv`, `trade_routes.csv` | Zambia, DR Congo, Tanzania; imports via Kasumbalesa and Nakonde, exports via Kasumbalesa. Mokambo and Kipushi are listed as not supported, so the `unsupported` route message can be tried. | No (to be confirmed) |
+| `tariff_lines.csv`, `catalogue_items.csv`, `tariff_rules.csv` | The 8 starter products (CAT-0001 to CAT-0008) | **Yes** |
+| `product_aliases.csv` | Search words. Bemba and Swahili ones are placeholders; the language specialist must confirm them. | No |
+| `exchange_rates.csv` | **SAMPLE** USD rate, invented. Live rates replace it daily when the API answers. ZMW needs no row. | No |
 
-What the lines cover:
+## The starter products
 
-| HS code  | Item(s)              | Export duty (SAMPLE)                          | Base                     |
-| -------- | -------------------- | --------------------------------------------- | ------------------------ |
-| 61091000 | CAT-0001, CAT-0002   | 0% ad valorem                                 | declared value (FOB)     |
-| 10063000 | CAT-0003             | K0.20 per kg (specific)                       | –                        |
-| 17019900 | CAT-0004             | 5% or K0.10 per kg, higher (compound max)     | declared value (FOB)     |
-| 22021000 | CAT-0005             | 10% ad valorem                                | declared value + freight |
-| 85044000 | CAT-0006             | 0% ad valorem                                 | declared value (FOB)     |
-| 85287200 | CAT-0007             | 0% (alias "tv" tests short words)             | declared value (FOB)     |
-| 15079000 | CAT-0008             | 2% plus K0.05 per kg (compound sum)           | declared value (FOB)     |
+| HS code | Item(s) | Customs duty | Excise | VAT | Export duty | Pages |
+| --- | --- | --- | --- | --- | --- | --- |
+| 6109.10.00 | CAT-0001 T-shirt, CAT-0002 vest | 25% | – | 16% (S) | none (0%) | 318 |
+| 1006.30.00 | CAT-0003 rice | 15% | – | **exempt (E)**, entered as 0% | none | 74 |
+| 1701.99.00 | CAT-0004 sugar | 25% | – | 16% | none | 93 |
+| **2202.10.20** | CAT-0005 soft drink | 25% or K0.65 per litre, whichever is greater | **K2.00 per litre** | 16% on CIF + duty + excise | none | 89, footnote 90 |
+| 8504.40.00 | CAT-0006 phone charger | free | – | 16% | none | 371 |
+| 8528.72.00 | CAT-0007 colour TV | 25% | – | 16% | none | 381 |
+| 1507.90.00 | CAT-0008 cooking oil (soya) | 25% or K4.00 per kg, whichever is greater | – | 16% | none | 85, footnote 88 |
+
+- **Import duty** is charged on CIF (`customs_value`); VAT on CIF + customs duty (+ excise); sequence 1, 2, 3.
+- The **"*" rates** are chapter footnotes: page 88 for chapter 15 (Act No. 18 of 2015), page 90 for chapter 22.
+  Those rules cite the footnote page; the line cites the page where the line is printed.
+- **The soft drink moved from 2202.10.00 to 2202.10.20.** The book has no 2202.10.00: heading 2202.10 is split into
+  2202.10.10 (waters, not aerated) and 2202.10.20 (aerated waters). Its excise (Act No. 11 of 2025) is per litre, so
+  the trader is asked for the quantity in litres.
+- **VAT:** the letter (S, E or Z) is on the line's page. The 16% standard rate is not printed in the book and comes from
+  ZRA's Tax Information page (page 1). Rice is E (exempt), so its VAT rule is a 0 rate citing page 74.
+- **Export duty:** none of these goods is listed in the Ninth Schedule (Export Tariff, pages 543–550), so each has a
+  0% export duty rule citing page 543, the schedule's first page. The app needs a sourced row for "no duty" and never
+  treats a missing rule as zero. **Check this reading with ZRA**: it assumes goods not listed in the schedule carry
+  no export duty.
+- **Units** are the book's: T-shirts are counted in kg (they were in pieces before), the charger and TV in pieces.
+- Dates: every line and rule starts on `2026-01-01`, the month of the tariff edition.
 
 ## File format
 

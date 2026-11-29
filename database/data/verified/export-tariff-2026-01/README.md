@@ -2,12 +2,12 @@
 
 These files hold every line of the **Ninth Schedule (Section 72A), Export Tariff** in
 `docs/Customs-Tariff-Book.pdf` ("Last updated in January 2026"), on printed pages 543–550.
-Load them with the admin **Import CSV** page (choose all five files at once) or with `TariffCsvImporter::importDirectory()`.
-The importer validates everything first and saves nothing if any row is wrong.
+`php artisan migrate:fresh --seed` loads them (`VerifiedTariffSeeder`). By hand: the admin **Import CSV** page (choose all
+four files at once) or `TariffCsvImporter::importDirectory()`, after `../../sample/tariff_sources.csv`, which holds the
+tariff-book source these rows cite. The importer validates everything first and saves nothing if any row is wrong.
 
 | File | Rows | What it adds |
 | --- | --- | --- |
-| `tariff_sources.csv` | 1 | The tariff book as a source |
 | `tariff_lines.csv` | 229 | One line per 8-digit HS code, with the book's wording and unit |
 | `catalogue_items.csv` | 229 | `CAT-1001` to `CAT-1229`, one plain-English product per line |
 | `tariff_rules.csv` | 229 | One `export_duty` rule per line |

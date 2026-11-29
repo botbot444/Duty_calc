@@ -61,7 +61,7 @@ class AdminDataTest extends TestCase
     {
         $counts = $this->preview($this->sampleFiles())->assertOk()->assertJsonPath('valid', true)->json('counts');
 
-        $this->assertSame(7, $counts['tariff_rules.csv']);   // file names contain dots, so no assertJsonPath
+        $this->assertSame(22, $counts['tariff_rules.csv']);   // file names contain dots, so no assertJsonPath
         $this->assertSame(30, $counts['product_aliases.csv']);
 
         $this->assertSame(0, TariffRule::count());
@@ -75,7 +75,7 @@ class AdminDataTest extends TestCase
         $counts = $this->postJson("/api/admin/imports/{$token}/confirm")->assertOk()->json('counts');
         $this->assertSame(7, $counts['tariff_lines.csv']);
 
-        $this->assertSame(7, TariffRule::count());
+        $this->assertSame(22, TariffRule::count());
         $log = AdminAuditLog::sole();
         $this->assertSame('import', $log->action);
         $this->assertSame($token, $log->record_id);
@@ -101,7 +101,7 @@ class AdminDataTest extends TestCase
             ->assertStatus(422)
             ->assertJsonPath('valid', false)
             ->assertJsonPath('errors.0.file', 'tariff_rules.csv')
-            ->assertJsonPath('errors.0.row', 9);
+            ->assertJsonPath('errors.0.row', 24);
 
         $this->assertSame(0, TariffSource::count());
         $this->assertSame([], Storage::disk('local')->allFiles('admin-imports'));

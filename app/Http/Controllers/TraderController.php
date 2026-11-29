@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Enums\Language;
+use App\Enums\TradeDirection;
 use App\Http\Middleware\SetLocale;
 use App\Models\TradeRoute;
 use App\Services\Estimate\SupportedCurrencies;
@@ -22,20 +23,16 @@ class TraderController extends Controller
     {
         $routes = TradeRoute::supported()
             ->with('origin', 'destination')
-            ->orderBy('destination_iso2')
-            ->orderBy('border_post')
             ->get()
-            ->map(fn (TradeRoute $r) => [
-                'id' => $r->id,
-                'origin' => ['iso2' => $r->origin_iso2, 'name' => $r->origin->name],
-                'destination' => ['iso2' => $r->destination_iso2, 'name' => $r->destination->name],
-                'border_post' => $r->border_post,
-            ])
+            ->filter(fn (TradeRoute $r) => $r->direction() !== null)
+            ->sortBy(fn (TradeRoute $r) => [$r->origin->name, $r->destination->name, $r->border_post])
+            ->map(fn (TradeRoute $r) => $r->toPublicArray())
             ->values();
 
         return view('trader', [
             'routes' => $routes,
             'currencies' => array_column($currencies->all(), 'code'),
+            'defaultDirection' => TradeDirection::default()->value,
         ]);
     }
 

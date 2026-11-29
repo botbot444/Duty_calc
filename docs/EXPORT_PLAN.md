@@ -176,3 +176,26 @@ Send these to the language specialist as a short change list (English source sho
 ## 7. Out of scope (unchanged, plus)
 
 STR and trade preferences, DR Congo charges, vehicle exports, USSD, payments, ASYCUDA, consignment tracking, AI usage limits, hosting.
+
+## 8. Imports back as the default (2026-11-29)
+
+Most everyday goods carry no Zambian export duty (only the Ninth Schedule goods do: ores, scrap, timber, charcoal,
+hides, precious stones and metals), so for small traders the import side is where the charges are. The team decided:
+
+| Decision | Choice |
+| --- | --- |
+| Default | **Imports into Zambia**: customs duty, excise where a line has it, VAT, on CIF |
+| Import routes | DR Congo → Zambia via Kasumbalesa, Tanzania → Zambia via Nakonde |
+| Exports | Kept as an option: Zambia → DR Congo via Kasumbalesa, export duty on FOB |
+| Import rates | From the tariff book (`database/data/verified/import-tariff-2026-01/`); the 16% VAT rate from ZRA's Tax Information page |
+
+How it works:
+
+- `App\Enums\TradeDirection`: a route into `home_country` is an import, a route out of it an export; any other route is
+  `unsupported`. `config/dutycalc.php` `charges` lists the charged and required tax types per direction, replacing
+  `charged_tax_types` and `required_tax_types`. `default_direction` is `import`.
+- `POST /api/selection` returns `directions.import` and `directions.export` (inputs each needs) plus top-level copies
+  for the default. `GET /api/routes` and the trader page give each route's `direction`.
+- The trader screens have a "Bringing goods in / Taking goods out" switch on the search and details screens.
+- Migration `2026_11_29_000001_add_import_routes` adds the two import routes to a database seeded for exports only.
+- Engine version `2.1.0`.

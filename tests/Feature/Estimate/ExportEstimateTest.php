@@ -3,6 +3,7 @@
 namespace Tests\Feature\Estimate;
 
 use App\Enums\EstimateStatus;
+use App\Enums\TradeDirection;
 use App\Models\Calculation;
 use App\Models\CatalogueItem;
 use App\Models\ExchangeRate;
@@ -130,7 +131,7 @@ class ExportEstimateTest extends TestCase
         $this->assertSame('Kasumbalesa', $data['route']['border_post']);
         $this->assertSame('DR Congo', $data['route']['destination_name']);
         $this->assertSame('FOB', $data['valuation']['basis']);
-        $this->assertSame('2.0.0', $data['engine_version']);
+        $this->assertSame('2.1.0', $data['engine_version']);
     }
 
     public function test_the_display_rate_is_copied_into_the_saved_estimate(): void
@@ -194,10 +195,12 @@ class ExportEstimateTest extends TestCase
     {
         $service = $this->app->make(EstimateService::class);
 
-        $this->assertSame(['quantity' => 'kg'], $service->requiredInputs(CatalogueItem::find('CAT-0004')));
-        $this->assertSame([], $service->optionalInputs(CatalogueItem::find('CAT-0004')));
-        $this->assertSame([], $service->requiredInputs(CatalogueItem::find('CAT-0005')));
-        $this->assertSame(['freight'], $service->optionalInputs(CatalogueItem::find('CAT-0005')));
+        $export = TradeDirection::Export;
+
+        $this->assertSame(['quantity' => 'kg'], $service->requiredInputs(CatalogueItem::find('CAT-0004'), $export));
+        $this->assertSame([], $service->optionalInputs(CatalogueItem::find('CAT-0004'), $export));
+        $this->assertSame([], $service->requiredInputs(CatalogueItem::find('CAT-0005'), $export));
+        $this->assertSame(['freight'], $service->optionalInputs(CatalogueItem::find('CAT-0005'), $export));
     }
 
     // --- import rules on the same line are ignored ------------------------

@@ -47,7 +47,7 @@
   var state = load();
 
   function blank() {
-    return { query: '', outcome: null, answers: [], chosen: null, selection: null, form: {} };
+    return { query: '', outcome: null, answers: [], chosen: null, selection: null, form: {}, direction: DC.defaultDirection };
   }
 
   function load() {
@@ -166,6 +166,7 @@
 
   function render(screen, initial) {
     if (!usable(screen)) screen = 'search';
+    renderDirection();
     document.querySelectorAll('[data-screen]').forEach(function (s) { s.hidden = s.dataset.screen !== screen; });
     ({ search: renderSearch, suggestions: renderSuggestions, clarify: renderClarify, confirm: renderConfirm, details: renderDetails })[screen]();
 
@@ -179,6 +180,56 @@
   }
 
   window.addEventListener('hashchange', function () { render(currentScreen()); });
+
+  // ---- import / export -----------------------------------------------------
+  // Imports into Zambia are the default; the switch on the search and details screens changes it.
+  // Each route says which way it goes, and the server works out the charges from the route.
+
+  function direction() {
+    return state.direction === 'import' || state.direction === 'export' ? state.direction : DC.defaultDirection;
+  }
+
+  function routesFor(dir) {
+    return DC.routes.filter(function (r) { return r.direction === dir; });
+  }
+
+  /** The country across the border: where imports come from, where exports go. */
+  function farSide(route, dir) { return dir === 'import' ? route.origin : route.destination; }
+
+  function homeSide(route, dir) { return dir === 'import' ? route.destination : route.origin; }
+
+  function unique(list) { return list.filter(function (x, i) { return list.indexOf(x) === i; }); }
+
+  function renderDirection() {
+    var dir = direction();
+    document.querySelectorAll('[data-direction]').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.direction === dir));
+    });
+    $('search-title').textContent = dir === 'import'
+      ? t('What are you bringing into Zambia?') : t('What are you taking out of Zambia?');
+
+    var routes = routesFor(dir);
+    var chip = $('route-chip');
+    chip.hidden = !routes.length;
+    if (routes.length) {
+      var far = unique(routes.map(function (r) { return farSide(r, dir).name; })).join(', ');
+      var home = homeSide(routes[0], dir).name;
+      chip.textContent = (dir === 'import' ? far + ' → ' + home : home + ' → ' + far)
+        + (routes.length === 1 ? ' · ' + routes[0].border_post : '');
+    }
+  }
+
+  document.querySelectorAll('[data-direction]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      if (direction() === button.dataset.direction) return;
+      var onDetails = currentScreen() === 'details' && usable('details');
+      if (onDetails) collect();   // keep what the trader has typed
+      state.direction = button.dataset.direction;
+      save();
+      renderDirection();
+      if (onDetails) renderDetails();
+    });
+  });
 
   document.querySelectorAll('[data-go]').forEach(function (el) {
     el.addEventListener('click', function () { go(el.dataset.go); });
@@ -548,19 +599,22 @@
 
   // ---- 4. trade details ----------------------------------------------------
 
-  function destinations() {
+  /** One route per country across the border, for the country list. */
+  function farCountries(dir) {
     var seen = {};
-    return DC.routes.filter(function (r) {
-      if (seen[r.destination.iso2]) return false;
-      seen[r.destination.iso2] = true;
+    return routesFor(dir).filter(function (r) {
+      var iso2 = farSide(r, dir).iso2;
+      if (seen[iso2]) return false;
+      seen[iso2] = true;
       return true;
     });
   }
 
-  function fillRoutes(destination, routeId) {
+  function fillRoutes(country, routeId) {
+    var dir = direction();
     var select = $('f-route');
     select.innerHTML = '';
-    DC.routes.filter(function (r) { return r.destination.iso2 === destination; }).forEach(function (r) {
+    routesFor(dir).filter(function (r) { return farSide(r, dir).iso2 === country; }).forEach(function (r) {
       var option = el('option', null, r.border_post);
       option.value = r.id;
       select.appendChild(option);
@@ -571,35 +625,42 @@
   function renderDetails() {
     var sel = state.selection;
     var form = state.form || {};
+    var dir = direction();
     $('details-product').textContent = sel.selected.name + ' · HS ' + hs(sel.selected.hs_code);
     $('details-error').hidden = true;
     clearFieldErrors();
 
-    var first = DC.routes[0];
-    $('from-line').textContent = first ? t('Going from: :country', { country: first.origin.name }) : '';
+    var routes = routesFor(dir);
+    $('route-title').textContent = dir === 'import' ? t('Where are the goods coming from?') : t('Where are the goods going?');
+    $('f-country-label').textContent = dir === 'import' ? t('Country the goods come from') : t('Country the goods go to');
+    $('from-line').textContent = !routes.length ? ''
+      : dir === 'import' ? t('Going to: :country', { country: homeSide(routes[0], dir).name })
+        : t('Going from: :country', { country: homeSide(routes[0], dir).name });
 
-    var dest = $('f-destination');
-    dest.innerHTML = '';
-    destinations().forEach(function (r) {
-      var option = el('option', null, r.destination.name);
-      option.value = r.destination.iso2;
-      dest.appendChild(option);
+    var country = $('f-country');
+    country.innerHTML = '';
+    farCountries(dir).forEach(function (r) {
+      var option = el('option', null, farSide(r, dir).name);
+      option.value = farSide(r, dir).iso2;
+      country.appendChild(option);
     });
-    var chosenRoute = DC.routes.filter(function (r) { return String(r.id) === String(form.trade_route_id); })[0] || first;
-    if (chosenRoute) dest.value = chosenRoute.destination.iso2;
-    fillRoutes(dest.value, chosenRoute && chosenRoute.id);
+    var chosenRoute = routes.filter(function (r) { return String(r.id) === String(form.trade_route_id); })[0] || routes[0];
+    if (chosenRoute) country.value = farSide(chosenRoute, dir).iso2;
+    fillRoutes(country.value, chosenRoute && chosenRoute.id);
 
     $('f-value').value = form.declared_value || '';
     if (form.currency && DC.currencies.indexOf(form.currency) >= 0) $('f-currency').value = form.currency;
 
-    var optional = sel.optional_inputs || [];
+    // The inputs this direction's rules need (imports on CIF ask for freight and insurance).
+    var inputs = (sel.directions && sel.directions[dir]) || sel;
+    var optional = inputs.optional_inputs || [];
     $('freight-field').hidden = optional.indexOf('freight') < 0;
     $('insurance-field').hidden = optional.indexOf('insurance') < 0;
     $('cost-fields').hidden = !optional.length;
     $('f-freight').value = form.freight || '';
     $('f-insurance').value = form.insurance || '';
 
-    var quantity = sel.required_inputs && sel.required_inputs.quantity;
+    var quantity = inputs.required_inputs && inputs.required_inputs.quantity;
     $('quantity-field').hidden = !quantity;
     if (quantity) {
       $('quantity-unit').textContent = quantity.unit;
@@ -608,7 +669,7 @@
     }
   }
 
-  $('f-destination').addEventListener('change', function () { fillRoutes(this.value); });
+  $('f-country').addEventListener('change', function () { fillRoutes(this.value); });
 
   function clearFieldErrors() {
     document.querySelectorAll('#details-form [data-field]').forEach(function (f) { f.classList.remove('invalid'); });

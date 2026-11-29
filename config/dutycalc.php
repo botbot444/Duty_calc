@@ -9,26 +9,37 @@ return [
 
     // Bump when the calculation logic changes; every saved estimate records it.
     // 2.0.0: export pivot (valuation from base components, display currency).
-    'engine_version' => '2.0.0',
+    // 2.1.0: charges follow the route's direction (imports by default, exports as an option).
+    'engine_version' => '2.1.0',
 
     // Saved estimates are deleted after this many days (estimates:prune, phase B5).
     'estimate_retention_days' => 90,
 
-    // The country whose charges DutyCalc estimates. A route leaving it is an export.
+    // The country whose charges DutyCalc estimates. A route into it is an import (App\Enums\TradeDirection),
+    // a route out of it an export. Charges in the other country are never included.
     'home_country' => 'ZM',
 
-    /*
-     * The charges this deployment estimates (docs/EXPORT_PLAN.md: Zambian side of exports
-     * only). Rules of other tax types on a tariff line are ignored.
-     */
-    'charged_tax_types' => ['export_duty'],
+    // The direction the trader screens open on. Traders can switch to the other one.
+    'default_direction' => 'import',
 
     /*
-     * Charges every supported tariff line must have in force. If one is missing the
-     * result is `unsupported`, so a gap in the data never shows as a lower estimate.
-     * A charge that does not apply must be entered as a 0% rule with its source, not left out.
+     * The charges estimated in each direction; rules of other tax types on a line are ignored.
+     *
+     * `required`: charges every supported tariff line must have in force. If one is missing the
+     * result is `unsupported`, so a gap in the data never shows as a lower estimate. A charge
+     * that does not apply must be entered as a 0% rule with its source, not left out.
+     * Excise is charged when a line has it, but most lines have none, so it is not required.
      */
-    'required_tax_types' => ['export_duty'],
+    'charges' => [
+        'import' => [
+            'charged' => ['customs_duty', 'excise', 'vat'],
+            'required' => ['customs_duty', 'vat'],
+        ],
+        'export' => [
+            'charged' => ['export_duty'],
+            'required' => ['export_duty'],
+        ],
+    ],
 
     /*
      * Second currency the result is shown in, converted from the ZMW figures at the rate in

@@ -1,8 +1,10 @@
 # DutyCalc
 
-DutyCalc estimates the **Zambian charges (export duty)** a small-scale cross-border trader will pay when taking goods
-out of Zambia into DR Congo, before they reach the border. The first route is Zambia to DR Congo through Kasumbalesa.
-Charges in DR Congo are not included. The total is shown in USD first, with the ZMW amount beside it.
+DutyCalc estimates the **Zambian charges** a small-scale cross-border trader will pay at the border, before they reach
+it. **Imports into Zambia are the default**: customs duty, excise (where a line has it) and VAT, for goods coming from
+DR Congo through Kasumbalesa or from Tanzania through Nakonde. The trader can switch to **exports** from Zambia to
+DR Congo through Kasumbalesa, which pay export duty. Charges in the other country are not included. The total is shown
+in USD first, with the ZMW amount beside it.
 
 A trader finds a product by typing (in English, Bemba or Swahili) or by taking a photo, confirms it, enters the
 value and quantity, and gets an itemised estimate with the source and date of every rate.
@@ -141,9 +143,10 @@ Values live only in `.env`, which is never committed. `.env.example` lists every
 | `DUTYCALC_MISSING_FREIGHT_INSURANCE` | `zero` (default: blank counts as 0 and is listed as an assumption) or `incomplete`. Only applies when a rule's base uses freight or insurance |
 | `DUTYCALC_DISPLAY_CURRENCY` | Second currency results are shown in, default `USD`. Empty shows ZMW only |
 
-Engine settings that are not secrets (engine version, 90-day retention, home country, charged and required tax types,
-disclaimer) are in [config/dutycalc.php](config/dutycalc.php). Since the export pivot only `export_duty` is charged;
-customs duty, excise and VAT rules are ignored even if a tariff line has them.
+Engine settings that are not secrets (engine version, 90-day retention, home country, default direction, charged and
+required tax types per direction, disclaimer) are in [config/dutycalc.php](config/dutycalc.php). The route's direction
+decides the charges: a route into Zambia charges customs duty, excise and VAT; a route out of Zambia charges export
+duty. Rules of the other direction on the same tariff line are ignored.
 
 ## Running the tests
 

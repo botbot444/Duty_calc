@@ -4,6 +4,7 @@ namespace App\Services\Estimate;
 
 use App\Enums\EstimateStatus;
 use App\Enums\TaxType;
+use App\Enums\TradeDirection;
 use App\Enums\ValueComponent;
 use App\Models\Calculation;
 use App\Models\CatalogueItem;
@@ -23,9 +24,10 @@ use Illuminate\Support\Facades\DB;
  *
  * Steps (plan, section 6; export changes in docs/EXPORT_PLAN.md):
  *  1. item and tariff line, active and valid today            -> else unsupported
- *  2. trade route, known and supported                         -> else unsupported
- *  3. standard-rate rules in force today for the charged tax
- *     types (config dutycalc.charged_tax_types), by sequence   -> else unsupported
+ *  2. trade route, known, supported, into or out of the home
+ *     country; its direction (import/export) picks the charges -> else unsupported
+ *  3. standard-rate rules in force today for that direction's
+ *     tax types (config dutycalc.charges), by sequence         -> else unsupported
  *  4. inputs the rules need (quantity; freight and insurance
  *     only if a rule's base uses them)                         -> else incomplete
  *  5. exchange rate in force (ZMW: rate 1)                     -> else unsupported
@@ -75,19 +77,24 @@ class EstimateService
         $route = $request->tradeRouteId === null ? null
             : TradeRoute::with('origin', 'destination')->find($request->tradeRouteId);
 
+        $direction = $route?->direction();
         if ($route === null) {
             $run->unsupported('trade_route', 'The selected trade route is not known.');
         } else {
             $run->attributes['trade_route_id'] = $route->id;
             if (! $route->supported) {
                 $run->unsupported('trade_route', "The route {$route->origin->name} to {$route->destination->name} via {$route->border_post} is not supported yet.");
+            } elseif ($direction === null) {
+                $run->unsupported('trade_route', "The route {$route->origin->name} to {$route->destination->name} does not cross the border we estimate charges for.");
             }
         }
+        // With no usable route, still check the data so every gap is listed together.
+        $direction ??= TradeDirection::default();
 
-        // 3. Rules in force today.
-        $rules = $usable ? $this->rulesInForce($line, $now) : collect();
+        // 3. Rules in force today for this direction's charges (imports: customs duty, excise, VAT; exports: export duty).
+        $rules = $usable ? $this->rulesInForce($line, $now, $direction) : collect();
         if ($usable) {
-            $this->checkRules($run, $item, $line, $rules, $today);
+            $this->checkRules($run, $item, $line, $rules, $today, $direction);
         }
 
         // 5. Exchange rate (checked before deciding the status so every data gap is listed together).
@@ -132,9 +139,10 @@ class EstimateService
         $run->assume($this->valuationAssumption($used, $basis));
         $run->assume('Charged at the standard rate: no trade preference (for example COMESA or SADC) is claimed.');
         $run->assume('Each charge is rounded once, to 2 decimals, half up (to be confirmed with ZRA).');
-        if ($route->origin_iso2 === config('dutycalc.home_country')) {
-            $run->assume("Only charges in {$route->origin->name} are shown. Charges in {$route->destination->name} are not included.");
-        }
+        [$home, $other] = $direction === TradeDirection::Import
+            ? [$route->destination, $route->origin]
+            : [$route->origin, $route->destination];
+        $run->assume("Only charges in {$home->name} are shown. Charges in {$other->name} are not included.");
 
         // 9 (looked up first, so each line can carry its display amount).
         $display = $this->displayRate($run, $now);
@@ -198,14 +206,14 @@ class EstimateService
     }
 
     /**
-     * Which trade inputs the item's rules need, so the form shows only those fields.
+     * Which trade inputs the item's rules need in a direction, so the form shows only those fields.
      *
      * @return array<string, string> e.g. ['quantity' => 'kg']
      */
-    public function requiredInputs(CatalogueItem $item): array
+    public function requiredInputs(CatalogueItem $item, ?TradeDirection $direction = null): array
     {
         $line = $item->tariffLine;
-        $needsQuantity = $this->rulesInForce($line, CarbonImmutable::now(config('app.timezone')))
+        $needsQuantity = $this->rulesInForce($line, CarbonImmutable::now(config('app.timezone')), $direction ?? TradeDirection::default())
             ->contains(fn (TariffRule $r) => $r->needsQuantity());
 
         return $needsQuantity ? ['quantity' => $line->stat_unit->value] : [];
@@ -217,9 +225,9 @@ class EstimateService
      *
      * @return list<string> e.g. ['freight']
      */
-    public function optionalInputs(CatalogueItem $item): array
+    public function optionalInputs(CatalogueItem $item, ?TradeDirection $direction = null): array
     {
-        $rules = $this->rulesInForce($item->tariffLine, CarbonImmutable::now(config('app.timezone')));
+        $rules = $this->rulesInForce($item->tariffLine, CarbonImmutable::now(config('app.timezone')), $direction ?? TradeDirection::default());
 
         return $this->inputsUsed($rules);
     }
@@ -227,11 +235,11 @@ class EstimateService
     // ---------------------------------------------------------------------
 
     /** @return Collection<int, TariffRule> */
-    private function rulesInForce(TariffLine $line, CarbonImmutable $now): Collection
+    private function rulesInForce(TariffLine $line, CarbonImmutable $now, TradeDirection $direction): Collection
     {
         return TariffRule::with('source')
             ->where('tariff_line_id', $line->id)
-            ->whereIn('tax_type', config('dutycalc.charged_tax_types', []))
+            ->whereIn('tax_type', array_map(fn (TaxType $t) => $t->value, $direction->charged()))
             ->forOrigin(null)            // trade preferences are out of scope
             ->inForce($now)
             ->orderBy('sequence')
@@ -270,15 +278,15 @@ class EstimateService
     }
 
     /** Step 3: refuse to estimate on incomplete or inconsistent tariff data. */
-    private function checkRules(EstimateRun $run, CatalogueItem $item, TariffLine $line, Collection $rules, string $today): void
+    private function checkRules(EstimateRun $run, CatalogueItem $item, TariffLine $line, Collection $rules, string $today, TradeDirection $direction): void
     {
         $hs = $line->hs_code;
 
         $byType = $rules->groupBy(fn (TariffRule $r) => $r->tax_type->value);
         $reasons = count($run->problems);
-        $required = config('dutycalc.required_tax_types', []);
+        $required = $direction->required();
 
-        foreach (TaxType::charged() as $type) {
+        foreach ($direction->charged() as $type) {
             $count = count($byType->get($type->value, []));
             if ($count > 1) {
                 $run->unsupported('tariff_rule', "More than one {$type->label()} rate is in force for HS {$hs}; the tariff data needs fixing.");

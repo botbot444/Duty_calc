@@ -1,11 +1,11 @@
 @extends('layouts.app')
 
 @php
-    $first = $routes->first();
-    $routeChip = $first === null ? null
-        : ($routes->count() === 1
-            ? "{$first['origin']['name']} → {$first['destination']['name']} · {$first['border_post']}"
-            : "{$first['origin']['name']} → {$first['destination']['name']}");
+    // Imports are the default; the trader can switch to exports. The script keeps the chosen direction.
+    $titles = [
+        'import' => __('What are you bringing into Zambia?'),
+        'export' => __('What are you taking out of Zambia?'),
+    ];
 
     // Every string the page script shows. Placeholders (:name) are filled in by the script.
     $strings = collect([
@@ -24,7 +24,10 @@
         'Please choose and confirm a product first.',
         'Some details need fixing. Check the boxes marked in red.',
         'Working out your charges…', 'Get my estimate', 'Please wait…',
-        'Amount in :unit_label', 'Going from: :country', 'Try again', 'Start again',
+        'Amount in :unit_label', 'Going from: :country', 'Going to: :country', 'Try again', 'Start again',
+        'What are you bringing into Zambia?', 'What are you taking out of Zambia?',
+        'Where are the goods coming from?', 'Where are the goods going?',
+        'Country the goods come from', 'Country the goods go to',
         'kilograms', 'litres', 'units (pieces)', 'tonnes', 'cubic metres', 'grams',
         'Browse all products',
         'Hide all products',
@@ -33,6 +36,7 @@
     $config = [
         'locale' => app()->getLocale(),
         'routes' => $routes,
+        'defaultDirection' => $defaultDirection,
         'currencies' => $currencies,
         'photoMaxMb' => \App\Http\Requests\IdentifyImageRequest::MAX_KB / 1024,
         'urls' => [
@@ -56,10 +60,9 @@
     {{-- 1. Search --------------------------------------------------------- --}}
     <section class="screen" data-screen="search" aria-labelledby="search-title">
         <div class="stack-lg">
-            <h1 class="big" id="search-title">{{ __('What are you taking out of Zambia?') }}</h1>
-            @if ($routeChip)
-                <span class="route-chip">{{ $routeChip }}</span>
-            @endif
+            @include('partials.direction-switch')
+            <h1 class="big" id="search-title">{{ $titles[$defaultDirection] }}</h1>
+            <span class="route-chip" id="route-chip" hidden></span>
         </div>
 
         <form class="card" id="search-form" novalidate>
@@ -217,11 +220,12 @@
 
         <form id="details-form" class="stack-lg" novalidate>
             <section class="card">
-                <h2>{{ __('Where are the goods going?') }}</h2>
+                @include('partials.direction-switch')
+                <h2 id="route-title">{{ __('Where are the goods coming from?') }}</h2>
                 <span class="muted" id="from-line"></span>
                 <div class="field">
-                    <label for="f-destination">{{ __('Country the goods go to') }}</label>
-                    <select class="input" id="f-destination"></select>
+                    <label for="f-country" id="f-country-label">{{ __('Country the goods come from') }}</label>
+                    <select class="input" id="f-country"></select>
                 </div>
                 <div class="field" data-field="trade_route_id">
                     <label for="f-route">{{ __('Border post') }}</label>

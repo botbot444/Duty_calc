@@ -46,12 +46,15 @@ class TextJourneyTest extends TestCase
         $this->assertSame($this->kasumbalesa->id, $routeId);
         $this->assertContains('USD', array_column($this->getJson('/api/currencies')->json('currencies'), 'code'));
 
-        // 3. Confirm the item: the form learns it needs a quantity in kg, and no freight or insurance (FOB).
+        // 3. Confirm the item: for an export the form needs a quantity in kg, and no freight or insurance (FOB).
+        // Imports are the default, so the top-level inputs are the import ones (CIF: freight and insurance).
         $this->postJson('/api/selection', ['catalogue_item_id' => $itemId])
             ->assertOk()
             ->assertJsonPath('selected.id', 'CAT-0004')
-            ->assertJsonPath('required_inputs.quantity.unit', 'kg')
-            ->assertJsonPath('optional_inputs', []);
+            ->assertJsonPath('default_direction', 'import')
+            ->assertJsonPath('optional_inputs', ['freight', 'insurance'])
+            ->assertJsonPath('directions.export.required_inputs.quantity.unit', 'kg')
+            ->assertJsonPath('directions.export.optional_inputs', []);
 
         // 4. Estimate (export case E2: 5% or K0.10/kg, ad valorem wins; USD 18.87).
         $estimate = $this->postJson('/api/estimates', [

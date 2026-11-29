@@ -3,6 +3,7 @@
 namespace Tests\Feature\TariffData;
 
 use App\Enums\EstimateStatus;
+use App\Enums\TradeDirection;
 use App\Models\CatalogueItem;
 use App\Models\TariffLine;
 use App\Services\Estimate\EstimateRequest;
@@ -42,7 +43,11 @@ class ExportTariffDataTest extends TestCase
 
     private function import(): array
     {
-        return $this->app->make(TariffCsvImporter::class)->importDirectory(database_path(self::DIR));
+        $importer = $this->app->make(TariffCsvImporter::class);
+        // The sources these rows cite live with the base data.
+        $importer->import(['tariff_sources.csv' => database_path('data/sample/tariff_sources.csv')]);
+
+        return $importer->importDirectory(database_path(self::DIR));
     }
 
     private function itemFor(string $hsCode): CatalogueItem
@@ -62,7 +67,6 @@ class ExportTariffDataTest extends TestCase
     public function test_every_file_loads(): void
     {
         $this->assertSame([
-            'tariff_sources.csv' => 1,
             'tariff_lines.csv' => 229,
             'catalogue_items.csv' => 229,
             'product_aliases.csv' => 33,
@@ -111,8 +115,8 @@ class ExportTariffDataTest extends TestCase
         $this->assertSame('94.34', $result->display['total']);   // 2,500 / 26.50
 
         $service = $this->app->make(EstimateService::class);
-        $this->assertSame(['quantity' => 't'], $service->requiredInputs($this->itemFor('74040000')));
-        $this->assertSame([], $service->requiredInputs($this->itemFor('44072900')), 'a percentage rate needs no quantity');
+        $this->assertSame(['quantity' => 't'], $service->requiredInputs($this->itemFor('74040000'), TradeDirection::Export));
+        $this->assertSame([], $service->requiredInputs($this->itemFor('44072900'), TradeDirection::Export), 'a percentage rate needs no quantity');
         $this->assertSame('m3', $this->itemFor('44072900')->tariffLine->stat_unit->value);
     }
 

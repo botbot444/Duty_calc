@@ -21,13 +21,19 @@ enum TaxType: string
     }
 
     /**
-     * The charges this deployment estimates (config dutycalc.charged_tax_types). Rules of
-     * any other type on a tariff line are ignored, so import and export rules can share a line.
+     * The charges estimated in a direction (config dutycalc.charges), or in either direction when
+     * none is given (admin pages). Rules of any other type on a tariff line are ignored.
      *
      * @return list<self>
      */
-    public static function charged(): array
+    public static function charged(?TradeDirection $direction = null): array
     {
-        return array_map(fn (string $t) => self::from($t), config('dutycalc.charged_tax_types', []));
+        if ($direction !== null) {
+            return $direction->charged();
+        }
+
+        $values = array_merge(...array_map(fn (TradeDirection $d) => config("dutycalc.charges.{$d->value}.charged", []), TradeDirection::cases()));
+
+        return array_map(fn (string $t) => self::from($t), array_values(array_unique($values)));
     }
 }

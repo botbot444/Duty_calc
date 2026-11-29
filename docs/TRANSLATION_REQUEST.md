@@ -207,6 +207,10 @@ suggestions, **confirms** it, enters **trade details**, and sees the **result**.
 | D2.7 | Choose a photo | | | Button: picks a photo already on the phone |
 | D2.8 | Type a word to search. | | | Shown if the trader presses Search with an empty box |
 | D2.9 | Searching… | | | |
+| D2.10 | What are you taking out of Zambia? | | | Main heading when the trader picks exports (added 2026-11-29) |
+| D2.11 | Bringing goods in | | | Switch: imports into Zambia, the default (added 2026-11-29) |
+| D2.12 | Taking goods out | | | Switch: exports from Zambia (added 2026-11-29) |
+| D2.13 | Which way are the goods going? | | | Read aloud by screen readers for the D2.11/D2.12 switch (added 2026-11-29) |
 
 ### D3. Photo
 
@@ -259,7 +263,7 @@ so they are not in this list.
 | D6.2 | Where are the goods coming from? | | | Section heading |
 | D6.3 | Country the goods come from | | | Label |
 | D6.4 | Border post | | | Label |
-| D6.5 | Going to: Zambia | | | |
+| D6.5 | Going to: :country | | | `:country` becomes Zambia (imports) |
 | D6.6 | Value of the goods | | | Label |
 | D6.7 | The amount you paid for the goods | | | Hint under D6.6 |
 | D6.8 | Currency | | | Label |
@@ -274,6 +278,9 @@ so they are not in this list.
 | D6.17 | Use the same currency for the value, freight and insurance. | | | |
 | D6.18 | Get my estimate | | | Main button |
 | D6.19 | Working out your charges… | | | |
+| D6.20 | Where are the goods going? | | | Section heading for exports (added 2026-11-29) |
+| D6.21 | Country the goods go to | | | Label for exports (added 2026-11-29) |
+| D6.22 | Going from: :country | | | `:country` becomes Zambia (exports) (added 2026-11-29) |
 | D6.20 | Some details need fixing. Check the boxes marked in red. | | | |
 
 ### D7. Result screen

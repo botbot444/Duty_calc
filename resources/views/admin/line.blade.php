@@ -47,7 +47,7 @@
     @foreach ($missing as $type)
         <div class="alert alert-error" role="alert">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B42318" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 16.5v.5"></path></svg>
-            <span>No {{ strtolower($type->label()) }} is in force today, so estimates for this line are refused. <a href="#add-{{ $type->value }}">Add a rate</a>.</span>
+            <span>No {{ strtolower($type->label()) }} is in force today, so {{ strtolower(\App\Enums\TradeDirection::charging($type)?->label() ?? '') }} estimates for this line are refused. <a href="#add-{{ $type->value }}">Add a rate</a>.</span>
         </div>
     @endforeach
 

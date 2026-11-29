@@ -59,7 +59,7 @@ class AdminPagesTest extends TestCase
             ->assertSee('Signed in as')->assertSee('admin@example.org')
             ->assertSee('1701.99.00')
             ->assertSee('5% or K0.10 per kg, whichever is higher')
-            ->assertSee('Estimates refused')   // the phone charger fixture has no export duty
+            ->assertSee('Export estimates refused')   // the phone charger fixture has import rates but no export duty
             ->assertSee('Rates in use come from sources nobody has checked yet');
     }
 
@@ -79,7 +79,8 @@ class AdminPagesTest extends TestCase
             ->assertSee('Rates on this line')
             ->assertSee('Replace this rate')
             ->assertSee('End this rate')
-            ->assertSee('Not charged')   // the import fixtures' customs duty and VAT on the same line
+            ->assertDontSee('Not charged')   // import (customs duty, VAT) and export rules are all charged now
+            ->assertSee('Add customs duty for a later period')
             ->assertSee('Add export duty for a later period')
             ->assertSee(route('api.admin.rules.replace', $this->ruleFor('17019900', 'export_duty')), false);
     }

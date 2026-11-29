@@ -52,6 +52,7 @@ final class EstimateResult
             ],
             route: $route === null ? null : [
                 'id' => $route->id,
+                'direction' => $route->direction()?->value,
                 'origin' => $route->origin_iso2,
                 'origin_name' => $route->origin->name,
                 'destination' => $route->destination_iso2,

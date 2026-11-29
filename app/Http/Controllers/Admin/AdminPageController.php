@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Enums\TaxType;
+use App\Enums\TradeDirection;
 use App\Http\Controllers\Controller;
 use App\Models\AdminAuditLog;
 use App\Models\CatalogueItem;
@@ -33,7 +34,8 @@ class AdminPageController extends Controller
     /** GET /admin/lines?q=&show=all|attention */
     public function lines(Request $request): View
     {
-        $charged = config('dutycalc.charged_tax_types', []);
+        $charged = $this->chargedTypes();
+        $required = TradeDirection::allRequired();
         $q = trim((string) $request->query('q', ''));
         $show = $request->query('show') === 'attention' ? 'attention' : 'all';
 
@@ -44,8 +46,12 @@ class AdminPageController extends Controller
                     ->where('official_description', 'like', '%'.addcslashes($q, '%_\\').'%')
                     ->when($digits !== '', fn (Builder $x) => $x->orWhere('hs_code', 'like', $digits.'%')));
             })
-            ->when($show === 'attention', fn (Builder $query) => $query->whereDoesntHave('rules',
-                fn (Builder $r) => $r->whereIn('tax_type', $charged)->whereNull('origin_country')->inForce()))
+            // Needs attention: a charge required for imports or exports has no standard rate in force.
+            ->when($show === 'attention', fn (Builder $query) => $query->where(function (Builder $w) use ($required) {
+                foreach ($required as $type) {
+                    $w->orWhereDoesntHave('rules', fn (Builder $r) => $r->where('tax_type', $type)->whereNull('origin_country')->inForce());
+                }
+            }))
             ->orderBy('hs_code')
             ->orderByDesc('valid_from')
             ->paginate(50)
@@ -60,8 +66,8 @@ class AdminPageController extends Controller
         $line->load(['source', 'catalogueItems', 'rules' => fn ($r) => $r->with('source', 'tariffLine')
             ->orderBy('tax_type')->orderByDesc('effective_from')]);
 
-        $charged = config('dutycalc.charged_tax_types', []);
-        $missing = collect($charged)->reject(fn (string $type) => $line->rules
+        $charged = $this->chargedTypes();
+        $missing = collect(TradeDirection::allRequired())->reject(fn (string $type) => $line->rules
             ->contains(fn (TariffRule $r) => $r->tax_type->value === $type && $r->origin_country === null && $r->isInForce()))
             ->map(fn (string $type) => TaxType::from($type))
             ->values();
@@ -137,6 +143,12 @@ class AdminPageController extends Controller
     }
 
     // ---------------------------------------------------------------------
+
+    /** @return list<string> tax types charged in either direction */
+    private function chargedTypes(): array
+    {
+        return array_map(fn (TaxType $t) => $t->value, TaxType::charged());
+    }
 
     /** Data every admin page shows: unchecked sources still in use (the "not verified" banner). */
     private function shared(): array

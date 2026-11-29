@@ -1,13 +1,17 @@
 # DutyCalc – project context for Claude
 
-DutyCalc estimates the **Zambian export duty** for small-scale cross-border traders taking goods from Zambia into
-DR Congo (Kasumbalesa), before they reach the border. DR Congo charges are not included. Results show USD first, ZMW beside.
+DutyCalc estimates the **Zambian charges** small-scale cross-border traders pay at the border, before they reach it.
+**Imports into Zambia are the default** (customs duty, excise where a line has it, VAT on CIF; from DR Congo via
+Kasumbalesa or Tanzania via Nakonde). Exports from Zambia to DR Congo via Kasumbalesa (export duty on FOB) are an
+option. The route's direction picks the charges (`App\Enums\TradeDirection`, `config/dutycalc.php` `charges`).
+Charges in the other country are never included. Results show USD first, ZMW beside.
 Hackathon MVP. Backend, trader screens and admin portal done (design direction A and the "Admin portal" page,
 https://claude.ai/artifact/Dqv9vQxGvkhzfuHQcP5HPv). Frontend: Blade + plain JS/CSS in `public/`, no Vite build.
 Admin pages only read; changes go through `/api/admin/*` from `public/js/admin.js`.
 
-The full plan is in `docs/IMPLEMENTATION_PLAN.md` (phases B0–B8, written for imports into Zambia). The export pivot
-in `docs/EXPORT_PLAN.md` overrides it where they differ. Read both before starting a task.
+The full plan is in `docs/IMPLEMENTATION_PLAN.md` (phases B0–B8, written for imports into Zambia). `docs/EXPORT_PLAN.md`
+added exports; since 2026-11-29 both directions are supported and imports are the default (see its section 8).
+Read both before starting a task.
 Team copy of the plan: https://claude.ai/artifact/WRhatHmENUfJbFjThpCz33
 
 ## Stack and environment

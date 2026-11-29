@@ -8,7 +8,13 @@
     <div class="page-head">
         <div>
             <h1>Tariff lines</h1>
-            <p>Charges estimated: {{ collect(config('dutycalc.charged_tax_types'))->map(fn ($t) => \App\Enums\TaxType::from($t)->label())->implode(', ') }}. Every rate shows its source and page.</p>
+            <p>
+                Charges estimated:
+                @foreach (\App\Enums\TradeDirection::cases() as $direction)
+                    {{ $direction->label() }}s – {{ collect($direction->charged())->map(fn ($t) => $t->label())->implode(', ') }}{{ $loop->last ? '.' : ';' }}
+                @endforeach
+                Every rate shows its source and page.
+            </p>
         </div>
         <a class="btn btn-primary btn-sm" href="{{ route('admin.import') }}">Import CSV</a>
     </div>
@@ -46,10 +52,17 @@
                             @endforelse
                         </td>
                         <td>
+                            @php
+                                // A direction is refused when one of its required charges has no rate in force.
+                                $refused = collect(\App\Enums\TradeDirection::cases())->filter(fn ($d) => collect($d->required())
+                                    ->contains(fn ($type) => ! $line->rules->contains(fn ($r) => $r->tax_type->value === $type)));
+                            @endphp
                             @if (! $line->isInForce())
                                 <span class="badge badge-ended">Line not valid today</span>
-                            @elseif ($line->rules->isEmpty())
+                            @elseif ($refused->count() === count(\App\Enums\TradeDirection::cases()))
                                 <span class="badge badge-bad">Estimates refused</span>
+                            @elseif ($refused->isNotEmpty())
+                                <span class="badge badge-bad">{{ $refused->map(fn ($d) => $d->label())->implode(', ') }} estimates refused</span>
                             @else
                                 <span class="badge badge-ok">In force</span>
                             @endif

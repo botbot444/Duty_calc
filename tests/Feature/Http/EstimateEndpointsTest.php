@@ -23,7 +23,6 @@ class EstimateEndpointsTest extends TestCase
         parent::setUp();
 
         Carbon::setTestNow(Carbon::parse('2026-11-20 10:00', 'Africa/Lusaka'));
-        $this->chargeImportTaxes();   // HTTP mechanics on the import fixtures; export journey: TextJourneyTest
         $this->seedTariffFixtures();
     }
 

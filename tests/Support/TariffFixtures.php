@@ -23,26 +23,17 @@ trait TariffFixtures
 
     protected TradeRoute $mwami;
 
-    /** Export route (the product since the export pivot). */
+    /** Export route: Zambia → DR Congo, charges export duty. */
     protected TradeRoute $kasumbalesa;
 
     /** Export route that is not supported. */
     protected TradeRoute $mokambo;
 
+    /** Supported route that neither starts nor ends in Zambia. */
+    protected TradeRoute $transit;
+
     /** @var array<string, TariffLine> keyed by HS code */
     protected array $lines = [];
-
-    /**
-     * Switch the engine to the import charges (customs duty, excise, VAT). The import golden
-     * cases G1–L2 use it to test the rule mechanics; the product itself charges export duty only.
-     */
-    protected function chargeImportTaxes(): void
-    {
-        config([
-            'dutycalc.charged_tax_types' => ['customs_duty', 'excise', 'vat'],
-            'dutycalc.required_tax_types' => ['customs_duty', 'vat'],
-        ]);
-    }
 
     protected function seedTariffFixtures(): void
     {
@@ -51,8 +42,10 @@ trait TariffFixtures
         Country::create(['iso2' => 'ZM', 'name' => 'Zambia', 'is_origin' => true, 'is_destination' => true]);
         Country::create(['iso2' => 'TZ', 'name' => 'Tanzania', 'is_origin' => true]);
         Country::create(['iso2' => 'MW', 'name' => 'Malawi', 'is_origin' => true]);
-        Country::create(['iso2' => 'CD', 'name' => 'DR Congo', 'is_destination' => true]);
+        Country::create(['iso2' => 'CD', 'name' => 'DR Congo', 'is_origin' => true, 'is_destination' => true]);
+        // Imports into Zambia (Nakonde: customs duty, excise, VAT) are the default direction.
         $this->nakonde = TradeRoute::create(['origin_iso2' => 'TZ', 'destination_iso2' => 'ZM', 'border_post' => 'Nakonde', 'supported' => true]);
+        $this->transit = TradeRoute::create(['origin_iso2' => 'TZ', 'destination_iso2' => 'CD', 'border_post' => 'Transit', 'supported' => true]);
         $this->mwami = TradeRoute::create(['origin_iso2' => 'MW', 'destination_iso2' => 'ZM', 'border_post' => 'Mwami', 'supported' => false]);
         $this->kasumbalesa = TradeRoute::create(['origin_iso2' => 'ZM', 'destination_iso2' => 'CD', 'border_post' => 'Kasumbalesa', 'supported' => true]);
         $this->mokambo = TradeRoute::create(['origin_iso2' => 'ZM', 'destination_iso2' => 'CD', 'border_post' => 'Mokambo', 'supported' => false]);
