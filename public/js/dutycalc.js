@@ -1,5 +1,6 @@
 /*
- * DutyCalc trader screens: search → suggestions (→ clarify) → confirm → trade details.
+ * DutyCalc trader screens: search → suggestions (→ clarify) → confirm → trade details,
+ * or search → browse by category → confirm → trade details.
  * Plain JavaScript, no build step. Every calculation happens on the server; this file only
  * moves between screens, calls the JSON endpoints and shows their answers.
  *
@@ -11,17 +12,12 @@
 
   var DC = window.DutyCalc;
   var STORE = 'dutycalc.state';
-  var SCREENS = ['search', 'suggestions', 'clarify', 'confirm', 'details'];
+  var SCREENS = ['search', 'suggestions', 'clarify', 'browse', 'confirm', 'details'];
   var MAX_SUGGESTIONS = 5;
   var MAX_SIDE = 1600;
 
   var csrf = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
   var $ = function (id) { return document.getElementById(id); };
-   
-
-  // NEW: Grab the new elements
-  var browseAllBtn = $('browse-all-btn');
-  var catalogueList = $('catalogue-list');
 
   // ---- strings -----------------------------------------------------------
 
@@ -168,7 +164,7 @@
     if (!usable(screen)) screen = 'search';
     renderDirection();
     document.querySelectorAll('[data-screen]').forEach(function (s) { s.hidden = s.dataset.screen !== screen; });
-    ({ search: renderSearch, suggestions: renderSuggestions, clarify: renderClarify, confirm: renderConfirm, details: renderDetails })[screen]();
+    ({ search: renderSearch, suggestions: renderSuggestions, clarify: renderClarify, browse: renderBrowse, confirm: renderConfirm, details: renderDetails })[screen]();
 
     // Move focus to the new screen's heading so screen readers announce it (not on first load).
     var title = document.querySelector('[data-screen="' + screen + '"] h1');
@@ -232,21 +228,20 @@
   });
 
   document.querySelectorAll('[data-go]').forEach(function (el) {
-    el.addEventListener('click', function () { go(el.dataset.go); });
-  });
-
-  if (browseAllBtn) {
-    browseAllBtn.addEventListener('click', function () {
-      var isHidden = catalogueList.hasAttribute('hidden');
-      if (isHidden) {
-        catalogueList.removeAttribute('hidden');
-        browseAllBtn.textContent = t('Hide all products');
-      } else {
-        catalogueList.setAttribute('hidden', '');
-        browseAllBtn.textContent = t('Browse all products');
+    el.addEventListener('click', function () {
+      var screen = el.dataset.go;
+      if (screen === 'browse') {
+        // Remember where Browse was opened from, for its Back link; open on the group list.
+        state.browseFrom = currentScreen() === 'suggestions' ? 'suggestions' : 'search';
+        state.browseCategory = null;
+        $('browse-filter').value = '';
       }
+      // A product chosen from Browse goes back to Browse, not to the search suggestions.
+      if (screen === 'suggestions' && state.chosenFrom === 'browse') screen = 'browse';
+      save();
+      go(screen);
     });
-  }
+  });
 
   document.querySelectorAll('[data-new-estimate]').forEach(function (el) {
     el.addEventListener('click', function () {
@@ -292,11 +287,6 @@
         }
         state.query = q;
         state.answers = [];
-        if (browseAllBtn) {
-            browseAllBtn.hidden = true;
-            catalogueList.hidden = true;
-            browseAllBtn.textContent = t('Browse all products');
-        }
         outcome(res.data);
       })
       .catch(function () { /* notice already shown */ })
@@ -417,8 +407,6 @@
   }
 
   function renderSuggestions() {
-    var browseAllBtn = $('browse-all-btn');
-    var catalogueList = $('catalogue-list');
     var data = state.outcome || {};
     var results = (data.results || []).slice(0, MAX_SUGGESTIONS);
 
@@ -448,6 +436,7 @@
       choose.setAttribute('aria-label', t('Choose') + ': ' + item.name);
       choose.addEventListener('click', function () {
         state.chosen = item;
+        state.chosenFrom = 'suggestions';
         save();
         go('confirm');
       });
@@ -463,43 +452,132 @@
         ? t("We couldn't find a reliable match. Try describing the product in a different way.")
         : t("We couldn't find a match. Try another word or check the spelling.");
     }
-    var catalogueItems = data.catalogue || [];
-    var catalogue = Array.isArray(catalogueItems) ? catalogueItems : Object.values(catalogueItems);
-    
-    if (catalogue.length > 0) {
-      browseAllBtn.hidden = false;
-      // Clear previous items (in case the user searched again)
-      catalogueList.innerHTML = '';
-      
-      catalogue.forEach(function (item) {
-        var card = el('article', 'card');
-        var head = el('div', 'card-head');
-        head.appendChild(el('h2', 'card-title', item.name));
-        card.appendChild(head);
-
-        var facts = el('dl', 'facts');
-        facts.appendChild(el('dt', null, t('HS code')));
-        facts.appendChild(el('dd', 'num strong', hs(item.hs_code)));
-        facts.appendChild(el('dt', null, t('Official description')));
-        facts.appendChild(el('dd', null, item.official_description));
-        card.appendChild(facts);
-
-        var choose = el('button', 'btn btn-outline btn-sm', t('Choose'));
-        choose.type = 'button';
-        choose.addEventListener('click', function () {
-          state.chosen = item;
-          save();
-          go('confirm');
-        });
-        card.appendChild(choose);
-        catalogueList.appendChild(card);
-      });
-    } else {
-      // Hide the button if there's no catalogue data
-      if (browseAllBtn) browseAllBtn.hidden = true;
-      if (catalogueList) catalogueList.hidden = true;
-    }
   }
+
+  // ---- 2c. browse by category ------------------------------------------------
+  // The whole catalogue is fetched once, when Browse first opens, and kept in memory (not in
+  // sessionStorage: it is the same for every trader and can be fetched again).
+
+  var browseData = null;      // {categories: [{key, label, count}], items: [{id, name, hs_code, ..., category}]}
+  var browseLoading = null;   // the pending request, so two renders share it
+
+  function loadBrowse() {
+    if (browseData) return Promise.resolve(browseData);
+    if (!browseLoading) {
+      browseLoading = fetch(DC.urls.browse, { headers: { 'Accept': 'application/json' }, credentials: 'same-origin' })
+        .then(function (res) { if (!res.ok) throw new Error('http ' + res.status); return res.json(); })
+        .then(function (data) { browseData = data; return data; })
+        .finally(function () { browseLoading = null; });
+    }
+    return browseLoading;
+  }
+
+  function renderBrowse() {
+    $('browse-back').onclick = function () { go(state.browseFrom || 'search'); };
+    var ready = !!browseData;
+    $('browse-status').hidden = ready;
+    $('browse-error').hidden = true;
+    if (!ready) {
+      $('category-list').hidden = true;
+      $('browse-category').hidden = true;
+      $('browse-matches').hidden = true;
+      loadBrowse()
+        .then(function () { if (currentScreen() === 'browse') renderBrowse(); })
+        .catch(function () {
+          $('browse-status').hidden = true;
+          $('browse-error').hidden = false;
+        });
+      return;
+    }
+    drawBrowse();
+  }
+
+  /** One product as a tappable row: name, HS code, and the arrow. */
+  function productRow(item, showCategory) {
+    var row = el('button', 'product-row');
+    row.type = 'button';
+    var text = el('span', 'product-text');
+    text.appendChild(el('span', 'product-name', item.name));
+    var meta = 'HS ' + hs(item.hs_code);
+    if (showCategory) meta += ' · ' + categoryLabel(item.category);
+    text.appendChild(el('span', 'product-meta num', meta));
+    row.appendChild(text);
+    row.appendChild(el('span', 'product-arrow', '›')).setAttribute('aria-hidden', 'true');
+    row.setAttribute('aria-label', t('Choose') + ': ' + item.name);
+    row.addEventListener('click', function () {
+      state.chosen = item;
+      state.chosenFrom = 'browse';
+      save();
+      go('confirm');
+    });
+    return row;
+  }
+
+  function categoryLabel(key) {
+    var found = browseData.categories.filter(function (c) { return c.key === key; })[0];
+    return found ? found.label : key;
+  }
+
+  function drawBrowse() {
+    var filter = $('browse-filter').value.trim().toLowerCase();
+    var category = state.browseCategory;
+    var groups = $('category-list');
+    var inCategory = $('browse-category');
+    var matches = $('browse-matches');
+
+    groups.hidden = !!(filter || category);
+    inCategory.hidden = !(category && !filter);
+    matches.hidden = !filter;
+
+    if (filter) {
+      // Typing searches every group by name and HS code.
+      var words = filter.replace(/\./g, '');
+      var found = browseData.items.filter(function (item) {
+        return item.name.toLowerCase().indexOf(filter) >= 0 || item.hs_code.indexOf(words) === 0;
+      });
+      var list = $('match-list');
+      list.innerHTML = '';
+      found.forEach(function (item) { list.appendChild(productRow(item, true)); });
+      $('match-count').textContent = !found.length ? t('No product matches. Try a shorter word.')
+        : found.length === 1 ? t('1 product matches') : t(':count products match', { count: found.length });
+      return;
+    }
+
+    if (category) {
+      $('browse-category-title').textContent = categoryLabel(category);
+      var products = $('product-list');
+      products.innerHTML = '';
+      browseData.items.filter(function (item) { return item.category === category; })
+        .forEach(function (item) { products.appendChild(productRow(item, false)); });
+      return;
+    }
+
+    groups.innerHTML = '';
+    browseData.categories.forEach(function (c) {
+      var card = el('button', 'category-card');
+      card.type = 'button';
+      card.appendChild(el('span', 'category-name', c.label));
+      card.appendChild(el('span', 'category-count', c.count === 1 ? t('1 product') : t(':count products', { count: c.count })));
+      card.addEventListener('click', function () {
+        state.browseCategory = c.key;
+        save();
+        drawBrowse();
+        $('browse-category-title').focus();
+        window.scrollTo(0, 0);
+      });
+      groups.appendChild(card);
+    });
+  }
+
+  $('browse-filter').addEventListener('input', function () { if (browseData) drawBrowse(); });
+
+  $('browse-groups').addEventListener('click', function () {
+    state.browseCategory = null;
+    save();
+    drawBrowse();
+  });
+
+  $('browse-retry').addEventListener('click', renderBrowse);
 
   // ---- 2b. clarify ---------------------------------------------------------
 

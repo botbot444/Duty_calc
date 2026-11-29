@@ -244,6 +244,28 @@ suggestions, **confirms** it, enters **trade details**, and sees the **result**.
 The questions themselves (for example "Is it knitted or woven?") are written by the AI service in the trader's language,
 so they are not in this list.
 
+### D4b. Browse products (added 2026-11-29)
+
+| #   | English | Bemba | Swahili | Notes |
+| --- | ------- | ----- | ------- | ----- |
+| D4b.1 | Browse products by group | | | Button on the search screen |
+| D4b.2 | Browse all products | | | Button on the suggestions screen |
+| D4b.3 | Browse products | | | Heading |
+| D4b.4 | Choose a group, or type to find a product. | | | |
+| D4b.5 | Filter by name or HS code | | | Grey hint in the filter box |
+| D4b.6 | Loading products… | | | |
+| D4b.7 | The products could not be loaded. | | | Followed by "Try again" |
+| D4b.8 | All groups | | | Link back to the list of groups |
+| D4b.9 | 1 product | | | Under a group name |
+| D4b.10 | :count products | | | `:count` becomes a number, e.g. "16 products" |
+| D4b.11 | 1 product matches | | | |
+| D4b.12 | :count products match | | | |
+| D4b.13 | No product matches. Try a shorter word. | | | |
+
+Group names (`config/catalogue.php`): Food and drink; Household and personal care; Clothes, shoes and hair;
+Phones, electrical and solar; Building and hardware; Bicycles and transport; Timber, charcoal and wood;
+Hides and skins; Gold, gemstones and precious metals; Ores, minerals and slag; Metals and scrap; Other goods.
+
 ### D5. Confirm screen
 
 | #   | English | Bemba | Swahili | Notes |

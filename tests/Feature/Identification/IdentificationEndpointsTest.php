@@ -140,33 +140,14 @@ class IdentificationEndpointsTest extends TestCase
         $this->identifyText()->assertJsonPath('status', 'no_match')->assertJsonPath('ai_used', true)->assertJsonPath('results', []);
     }
 
-    public function test_text_with_no_search_hits_offers_the_whole_small_catalogue_to_browse(): void
+    public function test_text_with_no_search_hits_is_no_match_without_asking_the_ai(): void
     {
-        $response = $this->identifyText('something odd', 'en')->assertOk()
+        $this->identifyText('something odd', 'en')->assertOk()
             ->assertJsonPath('status', 'no_match')
             ->assertJsonPath('ai_used', false)
-            ->assertJsonPath('results', []);
+            ->assertJsonPath('results', [])
+            ->assertJsonMissingPath('catalogue');   // browsing has its own endpoint, GET /api/catalogue/browse
 
-        // The AI is not asked; the trader picks from the catalogue ("Browse all products").
-        $this->assertSame([], $this->ai->calls);
-        $catalogue = $response->json('catalogue');
-        $this->assertCount(self::USABLE_ITEMS, $catalogue);
-        $this->assertNotContains('CAT-0099', array_column($catalogue, 'id'));
-    }
-
-    public function test_the_small_catalogue_is_also_sent_with_search_hits(): void
-    {
-        $this->ai->push($this->ok([['id' => 'CAT-0004', 'label' => 'High']]));
-
-        $this->identifyText()->assertJsonPath('results.0.id', 'CAT-0004')->assertJsonCount(self::USABLE_ITEMS, 'catalogue');
-    }
-
-    public function test_a_large_catalogue_can_still_be_browsed(): void
-    {
-        config(['services.identification.max_candidates' => 3]);   // caps the AI's candidates, not browsing
-
-        $this->identifyText('something odd', 'en')->assertJsonPath('status', 'no_match')
-            ->assertJsonCount(self::USABLE_ITEMS, 'catalogue');
         $this->assertSame([], $this->ai->calls);
     }
 

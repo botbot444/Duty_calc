@@ -29,8 +29,7 @@
         'Where are the goods coming from?', 'Where are the goods going?',
         'Country the goods come from', 'Country the goods go to',
         'kilograms', 'litres', 'units (pieces)', 'tonnes', 'cubic metres', 'grams',
-        'Browse all products',
-        'Hide all products',
+        '1 product', ':count products', '1 product matches', ':count products match', 'No product matches. Try a shorter word.',
     ])->mapWithKeys(fn ($s) => [$s => __($s)]);
 
     $config = [
@@ -44,6 +43,7 @@
             'identifyImage' => route('api.identify.image'),
             'clarify' => route('api.identify.clarify'),
             'selection' => route('api.selection.store'),
+            'browse' => route('api.catalogue.browse'),
             'estimates' => route('api.estimates.store'),
         ],
         'strings' => $strings,
@@ -102,6 +102,8 @@
             </label>
         </div>
 
+        <button type="button" class="btn btn-secondary btn-block" data-go="browse">{{ __('Browse products by group') }}</button>
+
         <div class="stack small muted">
             <p>{{ __('Take the photo in good light, with the product filling the picture.') }}</p>
             <p>{{ __('Your photo is deleted as soon as it has been checked.') }}</p>
@@ -139,16 +141,52 @@
         </div>
 
         <button type="button" class="btn btn-link" id="none-of-these" data-go="search">{{ __('None of these') }}</button>
-        
-        {{-- NEW: Button to reveal catalogue --}}
-        <button type="button" class="btn btn-link" id="browse-all-btn" style="margin-top: 10px;" >
-            {{ __('Browse all products') }}
-        </button>
+        <button type="button" class="btn btn-secondary btn-block" data-go="browse">{{ __('Browse all products') }}</button>
+    </section>
 
-        {{-- NEW: Hidden container for the full catalogue --}}
-        <div class="stack-lg" id="catalogue-list" hidden style="margin-top: 20px;">
-            <!-- The JS will populate this -->
+    {{-- 2c. Browse by category --------------------------------------------- --}}
+    <section class="screen" data-screen="browse" aria-labelledby="browse-title" hidden>
+        <button type="button" class="back-link" id="browse-back">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
+            {{ __('Back') }}
+        </button>
+        <div class="stack">
+            <h1 id="browse-title" tabindex="-1">{{ __('Browse products') }}</h1>
+            <p class="lead">{{ __('Choose a group, or type to find a product.') }}</p>
         </div>
+
+        <div class="input-search">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#55605A" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+            <input id="browse-filter" type="search" autocomplete="off" enterkeyhint="search"
+                   placeholder="{{ __('Filter by name or HS code') }}" aria-label="{{ __('Filter by name or HS code') }}">
+        </div>
+
+        <div class="card" id="browse-status" role="status" hidden>
+            <div class="status-line"><span class="spinner" aria-hidden="true"></span><span>{{ __('Loading products…') }}</span></div>
+        </div>
+        <div class="alert alert-error" id="browse-error" role="alert" hidden>
+            <span class="grow">{{ __('The products could not be loaded.') }}</span>
+            <button type="button" class="btn btn-link" id="browse-retry">{{ __('Try again') }}</button>
+        </div>
+
+        {{-- Groups (default view) --}}
+        <div class="category-grid" id="category-list" hidden></div>
+
+        {{-- One group's products --}}
+        <section class="stack-lg" id="browse-category" aria-labelledby="browse-category-title" hidden>
+            <button type="button" class="back-link" id="browse-groups">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
+                {{ __('All groups') }}
+            </button>
+            <h2 id="browse-category-title" tabindex="-1"></h2>
+            <div class="product-list" id="product-list"></div>
+        </section>
+
+        {{-- Matches for the filter, across every group --}}
+        <section class="stack-lg" id="browse-matches" aria-live="polite" hidden>
+            <p class="muted" id="match-count"></p>
+            <div class="product-list" id="match-list"></div>
+        </section>
     </section>
 
     {{-- 2b. Clarifying question ------------------------------------------- --}}

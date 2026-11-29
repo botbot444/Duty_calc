@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin;
+use App\Http\Controllers\CatalogueBrowseController;
 use App\Http\Controllers\CatalogueSearchController;
 use App\Http\Controllers\EstimateController;
 use App\Http\Controllers\IdentificationController;
@@ -22,6 +23,7 @@ Route::get('language/{locale}', [TraderController::class, 'language'])
  */
 Route::prefix('api')->name('api.')->group(function () {
     Route::get('catalogue/search', CatalogueSearchController::class)->name('catalogue.search');
+    Route::get('catalogue/browse', CatalogueBrowseController::class)->name('catalogue.browse');
     Route::post('selection', [SelectionController::class, 'store'])->name('selection.store');
     Route::get('routes', [ReferenceDataController::class, 'routes'])->name('routes');
     Route::get('currencies', [ReferenceDataController::class, 'currencies'])->name('currencies');

@@ -19,7 +19,6 @@ final class IdentificationOutcome
         public readonly string $status,   // ok | no_match | needs_clarification | fallback | error
         public readonly bool $aiUsed,
         public readonly array $results,
-        public readonly array $catalogue = [],
         public readonly ?string $normalisedDescription = null,
         public readonly array $clarificationQuestions = [],
         public readonly int $round = 0,
@@ -43,7 +42,6 @@ final class IdentificationOutcome
             'message' => $this->message,
             'count' => count($this->results),
             'results' => $this->results,
-            'catalogue' => $this->catalogue,
         ];
     }
 }

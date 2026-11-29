@@ -39,8 +39,8 @@ class ProductIdentificationService
     ) {}
 
     /**
-     * Search first; only search hits go to the AI. Every answer also carries the whole usable
-     * catalogue, so the trader can pick a product themselves ("Browse all products").
+     * Search first; only search hits go to the AI. With no hits the trader is told so and can
+     * browse the catalogue by category instead (GET /api/catalogue/browse).
      */
     public function identifyText(string $description, Language $language): IdentificationOutcome
     {
@@ -52,44 +52,15 @@ class ProductIdentificationService
         $analysis = $this->newAnalysis('text', $language, $description, $candidates);
 
         if ($candidates->isEmpty()) {
-            return $this->finish($analysis, 'no_match', aiUsed: false, results: [], catalogue: $this->browseCatalogue());
+            return $this->finish($analysis, 'no_match', aiUsed: false, results: []);
         }
 
-        $outcome = $this->ask(
+        return $this->ask(
             $analysis,
             $this->payload('text', $language, $description, $candidates, [], null),
             fallbackResults: array_map(fn ($r) => $this->row($r['id'], null, null, $candidates), $searchResults),
             fallbackMessage: null,
         );
-
-        // IdentificationOutcome is read-only, so copy it with the catalogue added.
-        return new IdentificationOutcome(
-            analysisId: $outcome->analysisId,
-            inputType: $outcome->inputType,
-            status: $outcome->status,
-            aiUsed: $outcome->aiUsed,
-            results: $outcome->results,
-            catalogue: $this->browseCatalogue(),
-            normalisedDescription: $outcome->normalisedDescription,
-            clarificationQuestions: $outcome->clarificationQuestions,
-            round: $outcome->round,
-            maxRounds: $outcome->maxRounds,
-            manualReview: $outcome->manualReview,
-            message: $outcome->message,
-        );
-    }
-
-    /**
-     * Every usable product for the trader to browse, A–Z by name, whatever the catalogue's size.
-     * (Only the AI's candidate list is capped by services.identification.max_candidates.)
-     *
-     * @return list<array<string, mixed>>
-     */
-    private function browseCatalogue(): array
-    {
-        $items = $this->usableItems()->orderBy('display_name')->get()->keyBy('id');
-
-        return $items->keys()->map(fn ($id) => $this->row($id, null, null, $items))->values()->all();
     }
 
     public function identifyImage(UploadedFile $photo, ?string $description, Language $language): IdentificationOutcome
@@ -230,7 +201,7 @@ class ProductIdentificationService
         );
     }
 
-    private function finish(AiProductAnalysis $analysis, string $status, bool $aiUsed, array $results, array $questions = [], ?string $message = null, array $catalogue = []): IdentificationOutcome
+    private function finish(AiProductAnalysis $analysis, string $status, bool $aiUsed, array $results, array $questions = [], ?string $message = null): IdentificationOutcome
     {
         $analysis->status = $status === 'fallback' || $status === 'error' ? 'fallback' : $status;
         $analysis->save();
@@ -252,7 +223,6 @@ class ProductIdentificationService
             maxRounds: $this->maxRounds(),
             manualReview: $analysis->manual_review,
             message: $message,
-            catalogue: $catalogue 
         );
     }
 
