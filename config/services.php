@@ -34,6 +34,9 @@ return [
             'channel' => env('SLACK_BOT_USER_DEFAULT_CHANNEL'),
         ],
     ],
+    'exchangerate' => [
+    'key' => env('EXCHANGERATE_API_KEY'),
+],
 
     /*
      * Product identification (the AI engineer's service). It only ranks catalogue IDs that

@@ -26,6 +26,8 @@
         'Working out your charges…', 'Get my estimate', 'Please wait…',
         'Amount in :unit_label', 'Going from: :country', 'Try again', 'Start again',
         'kilograms', 'litres', 'units (pieces)', 'tonnes', 'cubic metres', 'grams',
+        'Browse all products',
+        'Hide all products',
     ])->mapWithKeys(fn ($s) => [$s => __($s)]);
 
     $config = [
@@ -134,6 +136,16 @@
         </div>
 
         <button type="button" class="btn btn-link" id="none-of-these" data-go="search">{{ __('None of these') }}</button>
+        
+        {{-- NEW: Button to reveal catalogue --}}
+        <button type="button" class="btn btn-link" id="browse-all-btn" style="margin-top: 10px;" >
+            {{ __('Browse all products') }}
+        </button>
+
+        {{-- NEW: Hidden container for the full catalogue --}}
+        <div class="stack-lg" id="catalogue-list" hidden style="margin-top: 20px;">
+            <!-- The JS will populate this -->
+        </div>
     </section>
 
     {{-- 2b. Clarifying question ------------------------------------------- --}}

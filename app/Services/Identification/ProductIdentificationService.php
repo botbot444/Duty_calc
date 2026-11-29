@@ -39,25 +39,56 @@ class ProductIdentificationService
     ) {}
 
     public function identifyText(string $description, Language $language): IdentificationOutcome
-    {
-        $searchResults = $this->search->search($description, $language);
-        $candidates = $searchResults !== []
-            ? $this->itemsInOrder(array_column($searchResults, 'id'))
-            : $this->wholeCatalogueIfSmall();
+{
+    $searchResults = $this->search->search($description, $language);
+    
+    // 1. Only use actual search results as AI candidates. No fallback here.
+    $candidates = $searchResults !== []
+        ? $this->itemsInOrder(array_column($searchResults, 'id'))
+        : collect(); 
 
-        $analysis = $this->newAnalysis('text', $language, $description, $candidates);
+    $analysis = $this->newAnalysis('text', $language, $description, $candidates);
 
-        if ($candidates->isEmpty()) {
-            return $this->finish($analysis, 'no_match', aiUsed: false, results: []);
-        }
-
-        return $this->ask(
-            $analysis,
-            $this->payload('text', $language, $description, $candidates, [], null),
-            fallbackResults: array_map(fn ($r) => $this->row($r['id'], null, null, $candidates), $searchResults),
-            fallbackMessage: null,
+    // 2. If no search matches, return early. Results empty, but catalogue populated.
+    if ($candidates->isEmpty()) {
+        return $this->finish(
+            $analysis, 
+            'no_match', 
+            aiUsed: false, 
+            results: [],
+            catalogue: $this->wholeCatalogueIfSmall()->map(fn($c) => $this->row($c->id, null, null, $candidates))->all() 
+            // (Adjust the map() above to match whatever format your UI expects for a catalogue item)
         );
     }
+
+    // 3. If we have candidates, let the AI analyze them
+    $outcome = $this->ask(
+        $analysis,
+        $this->payload('text', $language, $description, $candidates, [], null),
+        fallbackResults: array_map(fn ($r) => $this->row($r['id'], null, null, $candidates), $searchResults),
+        fallbackMessage: null,
+    );
+
+    // 4. Attach the catalogue to the AI outcome 
+    // Since IdentificationOutcome is readonly, you can't just do $outcome->catalogue = ...
+    // You have to create a new instance or update your ask() method to include it.
+    // Here is the cleanest way if ask() returns an IdentificationOutcome:
+    
+    return new IdentificationOutcome(
+        analysisId: $outcome->analysisId,
+        inputType: $outcome->inputType,
+        status: $outcome->status,
+        aiUsed: $outcome->aiUsed,
+        results: $outcome->results,
+        catalogue: $this->wholeCatalogueIfSmall()->map(fn($c) => $this->row($c->id, null, null, $candidates))->all(),
+        normalisedDescription: $outcome->normalisedDescription,
+        clarificationQuestions: $outcome->clarificationQuestions,
+        round: $outcome->round,
+        maxRounds: $outcome->maxRounds,
+        manualReview: $outcome->manualReview,
+        message: $outcome->message,
+    );
+}
 
     public function identifyImage(UploadedFile $photo, ?string $description, Language $language): IdentificationOutcome
     {
@@ -197,7 +228,7 @@ class ProductIdentificationService
         );
     }
 
-    private function finish(AiProductAnalysis $analysis, string $status, bool $aiUsed, array $results, array $questions = [], ?string $message = null): IdentificationOutcome
+    private function finish(AiProductAnalysis $analysis, string $status, bool $aiUsed, array $results, array $questions = [], ?string $message = null, array $catalogue = []): IdentificationOutcome
     {
         $analysis->status = $status === 'fallback' || $status === 'error' ? 'fallback' : $status;
         $analysis->save();
@@ -219,6 +250,7 @@ class ProductIdentificationService
             maxRounds: $this->maxRounds(),
             manualReview: $analysis->manual_review,
             message: $message,
+            catalogue: $catalogue 
         );
     }
 

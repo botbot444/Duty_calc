@@ -10,3 +10,4 @@ Artisan::command('inspire', function () {
 
 // Saved estimates are kept for 90 days. Needs a cron entry for `php artisan schedule:run` once hosted.
 Schedule::command('estimates:prune')->daily()->timezone('Africa/Lusaka');
+Schedule::command('dutycalc:fetch-rates')->dailyAt('06:00')->timezone('Africa/Lusaka')->withoutOverlapping()->onOneServer();
