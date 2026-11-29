@@ -189,7 +189,7 @@
       var isHidden = catalogueList.hasAttribute('hidden');
       if (isHidden) {
         catalogueList.removeAttribute('hidden');
-        browseAllBtn.textContent = 'Hide all products'; // Optional: add this to your strings
+        browseAllBtn.textContent = t('Hide all products');
       } else {
         catalogueList.setAttribute('hidden', '');
         browseAllBtn.textContent = t('Browse all products');

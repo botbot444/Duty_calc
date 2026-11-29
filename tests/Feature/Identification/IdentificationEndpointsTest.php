@@ -140,19 +140,33 @@ class IdentificationEndpointsTest extends TestCase
         $this->identifyText()->assertJsonPath('status', 'no_match')->assertJsonPath('ai_used', true)->assertJsonPath('results', []);
     }
 
-    public function test_text_with_no_search_hits_sends_the_whole_small_catalogue(): void
+    public function test_text_with_no_search_hits_offers_the_whole_small_catalogue_to_browse(): void
     {
-        $this->identifyText('something odd', 'en')->assertOk();
+        $response = $this->identifyText('something odd', 'en')->assertOk()
+            ->assertJsonPath('status', 'no_match')
+            ->assertJsonPath('ai_used', false)
+            ->assertJsonPath('results', []);
 
-        $this->assertCount(self::USABLE_ITEMS, $this->ai->calls[0]['candidates']);
-        $this->assertNotContains('CAT-0099', array_column($this->ai->calls[0]['candidates'], 'id'));
+        // The AI is not asked; the trader picks from the catalogue ("Browse all products").
+        $this->assertSame([], $this->ai->calls);
+        $catalogue = $response->json('catalogue');
+        $this->assertCount(self::USABLE_ITEMS, $catalogue);
+        $this->assertNotContains('CAT-0099', array_column($catalogue, 'id'));
     }
 
-    public function test_a_large_catalogue_is_not_sent_when_search_finds_nothing(): void
+    public function test_the_small_catalogue_is_also_sent_with_search_hits(): void
     {
-        config(['services.identification.max_candidates' => 3]);
+        $this->ai->push($this->ok([['id' => 'CAT-0004', 'label' => 'High']]));
 
-        $this->identifyText('something odd', 'en')->assertJsonPath('status', 'no_match');
+        $this->identifyText()->assertJsonPath('results.0.id', 'CAT-0004')->assertJsonCount(self::USABLE_ITEMS, 'catalogue');
+    }
+
+    public function test_a_large_catalogue_can_still_be_browsed(): void
+    {
+        config(['services.identification.max_candidates' => 3]);   // caps the AI's candidates, not browsing
+
+        $this->identifyText('something odd', 'en')->assertJsonPath('status', 'no_match')
+            ->assertJsonCount(self::USABLE_ITEMS, 'catalogue');
         $this->assertSame([], $this->ai->calls);
     }
 

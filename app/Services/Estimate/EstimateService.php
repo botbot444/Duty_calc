@@ -16,7 +16,6 @@ use Brick\Math\RoundingMode;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
-use App\Services\Estimate\ExchangeRateProvider;
 
 /**
  * The calculation engine. The only place charges are worked out: the text and photo
@@ -43,8 +42,9 @@ class EstimateService
 {
     private const MONEY_SCALE = 2;
 
-    public function __construct(private readonly RuleEvaluator $evaluator,
-    private readonly ExchangeRateProvider $exchangeRates
+    public function __construct(
+        private readonly RuleEvaluator $evaluator,
+        private readonly ExchangeRateProvider $exchangeRates,
     ) {}
 
     public function estimate(EstimateRequest $request): EstimateResult
@@ -356,43 +356,39 @@ class EstimateService
         return $quantity === null ? null : $quantity->toScale(4);
     }
 
-    /** Step 5. Returns ZMW per unit of the input currency, or null when no rate is in force. */
+    /**
+     * Step 5. Returns ZMW per unit of the input currency, or null when no rate is in force.
+     * ExchangeRateProvider refreshes the rate from a live source once a day; either way the
+     * estimate copies the stored row it used.
+     */
     private function exchangeRate(EstimateRun $run, string $currency, CarbonImmutable $now): ?BigDecimal
-{
-    $run->attributes['input_currency'] = $currency;
+    {
+        $run->attributes['input_currency'] = $currency;
 
-    if ($currency === ExchangeRate::BASE_CURRENCY) {
-        $run->attributes['exchange_rate_value'] = '1';
-        $run->assume('Values entered in ZMW: no conversion.');
-        return BigDecimal::one();
+        if ($currency === ExchangeRate::BASE_CURRENCY) {
+            $run->attributes['exchange_rate_value'] = '1';
+            $run->assume('Values entered in ZMW: no conversion.');
+
+            return BigDecimal::one();
+        }
+
+        $fx = $this->exchangeRates->rateFor($currency, $now);
+        if ($fx === null) {
+            $run->unsupported('exchange_rate', "No exchange rate for {$currency} is in force on {$now->toDateString()}. Enter the values in ZMW instead.");
+
+            return null;
+        }
+
+        $run->attributes += [
+            'exchange_rate_id' => $fx->id,
+            'exchange_rate_value' => $fx->rate_to_zmw,
+            'exchange_rate_effective_from' => $fx->effective_from->toDateString(),
+            'exchange_rate_source' => $fx->source,
+        ];
+        $run->assume("Converted at {$currency} 1 = ZMW {$fx->rate_to_zmw} ({$fx->source}, from {$fx->effective_from->toDateString()}).");
+
+        return BigDecimal::of($fx->rate_to_zmw);
     }
-
-    // The provider handles caching, API, DB fallback, and saving.
-    $rateString = $this->exchangeRates->getRateToZmw($currency, $now);
-
-    if ($rateString === null) {
-        $run->unsupported('exchange_rate', "No exchange rate for {$currency} is available (no API connection and no stored rate). Enter the values in ZMW instead.");
-        return null;
-    }
-
-    // Fetch the latest DB row (the provider just saved or found it) for the audit trail
-    $fx = ExchangeRate::where('currency', $currency)
-        ->orderByDesc('effective_from')
-        ->orderByDesc('id')
-        ->first();
-
-    $run->attributes += [
-        'exchange_rate_id' => $fx?->id,
-        'exchange_rate_value' => $rateString,
-        'exchange_rate_effective_from' => $fx?->effective_from->toDateString(),
-        'exchange_rate_source' => $fx?->source ?? 'API',
-    ];
-    $source = $fx?->source ?? 'API';
-$effectiveDate = $fx?->effective_from?->toDateString() ?? 'unknown';
-$run->assume("Converted at {$currency} 1 = ZMW {$rateString} ({$source}, from {$effectiveDate}).");
-
-    return BigDecimal::of($rateString);
-}
 
     private function toZmw(string $amount, BigDecimal $rate): BigDecimal
     {

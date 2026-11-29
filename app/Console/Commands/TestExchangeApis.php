@@ -26,7 +26,7 @@ class TestExchangeApis extends Command
             try {
                 $url = "https://v6.exchangerate-api.com/v6/{$key}/latest/{$currency}";
                 $response = Http::timeout(10)->get($url);
-                $this->line("   URL: {$url}");
+                $this->line('   URL: '.str_replace($key, '***', $url));   // never print the API key
                 $this->line("   Status: {$response->status()}");
 
                 if ($response->failed()) {

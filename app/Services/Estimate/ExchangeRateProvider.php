@@ -3,78 +3,87 @@
 namespace App\Services\Estimate;
 
 use App\Models\ExchangeRate;
-use Illuminate\Support\Facades\Http;
-use Illuminate\Support\Facades\Cache;
+use App\Services\TariffData\TariffDataValidator;
+use Brick\Math\BigDecimal;
+use Brick\Math\RoundingMode;
 use Carbon\CarbonImmutable;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 
+/**
+ * The exchange rate an estimate uses, kept up to date from a live source.
+ *
+ * Live rates go into the same rate history as rates entered by hand: once a day a fetched
+ * rate becomes a new exchange_rates row starting today, and the currency's open rate is
+ * ended the day before (rates are never edited in place). So every estimate still points at
+ * one stored row with a source and a date.
+ *
+ * 1. A rate already starting today (fetched earlier today, or entered by an admin) is used as is.
+ * 2. Otherwise ask ExchangeRate-API (needs EXCHANGERATE_API_KEY), then Frankfurter.
+ * 3. If both fail, use the rate in force today. An ended or future rate is never used.
+ *
+ * Rates are read from the response text as decimal strings, never through a float.
+ */
 class ExchangeRateProvider
 {
-    public function getRateToZmw(string $currency, CarbonImmutable $now): ?string
+    public const SOURCE = 'Live rate (ExchangeRate-API / Frankfurter)';
+
+    /** After a failed fetch, don't try again for this long (traders would wait for each timeout). */
+    private const RETRY_AFTER_MINUTES = 15;
+
+    public function __construct(private readonly TariffDataValidator $validator) {}
+
+    public function rateFor(string $currency, CarbonImmutable $now): ?ExchangeRate
     {
-        if (strtoupper($currency) === ExchangeRate::BASE_CURRENCY) {
-            return '1';
+        $currency = strtoupper($currency);
+        $today = $now->setTimezone(config('app.timezone'))->toDateString();
+
+        $inForce = $this->inForce($currency, $now);
+        if ($inForce !== null && $inForce->effective_from->toDateString() === $today) {
+            return $inForce;
         }
 
-        $cacheKey = "exchange_rate_{$currency}_ZMW";
+        $retryKey = "exchange_rate_fetch_failed_{$currency}";
+        if (! Cache::has($retryKey)) {
+            $rate = $this->fetchFromExchangeRateApi($currency) ?? $this->fetchFromFrankfurter($currency);
 
-        // Tier 1: Cache (fast path, 1 hour)
-        $cached = Cache::get($cacheKey);
-        if ($cached !== null) {
-            return $cached;
+            if ($rate !== null && ($stored = $this->store($currency, $rate, $today)) !== null) {
+                return $stored;
+            }
+
+            Cache::put($retryKey, true, now()->addMinutes(self::RETRY_AFTER_MINUTES));
         }
 
-        // Tier 2: Live API
-        $rate = $this->fetchFromExchangeRateApi($currency)
-            ?? $this->fetchFromFrankfurter($currency);
+        return $inForce;
+    }
 
-        if ($rate !== null) {
-            // Save to DB for audit & offline fallback
-            $this->storeRate($currency, $rate, $now);
-
-            // Cache for 1 hour to avoid hammering the API
-            Cache::put($cacheKey, $rate, now()->addHour());
-
-            return $rate;
-        }
-
-        // Tier 3: Fallback to the latest rate stored in the DB
-        $fallback = $this->getLatestStoredRate($currency);
-
-        if ($fallback !== null) {
-            // Optionally cache the fallback too, but with a shorter TTL
-            Cache::put($cacheKey, $fallback, now()->addMinutes(15));
-
-            return $fallback;
-        }
-
-        // Tier 4: Nothing at all
-        return null;
+    private function inForce(string $currency, CarbonImmutable $now): ?ExchangeRate
+    {
+        return ExchangeRate::where('currency', $currency)->inForce($now)->orderByDesc('effective_from')->first();
     }
 
     private function fetchFromExchangeRateApi(string $currency): ?string
     {
-        $apiKey = config('services.exchangerate.key');
-        if (!$apiKey) return null;
-
-        try {
-            $response = Http::timeout(5)->get("https://v6.exchangerate-api.com/v6/{$apiKey}/latest/{$currency}");
-             if ($response->failed()) {
-            \Log::warning("ExchangeRate-API failed for {$currency}", [
-                'status' => $response->status(),
-                'body' => substr($response->body(), 0, 200),
-            ]);
+        $key = config('services.exchangerate.key');
+        if (! $key) {
             return null;
         }
 
-            $data = $response->json();
-            if (($data['result'] ?? '') !== 'success') return null;
+        try {
+            $response = Http::timeout(5)->get("https://v6.exchangerate-api.com/v6/{$key}/latest/{$currency}");
+            if ($response->failed() || ($response->json('result') ?? '') !== 'success') {
+                Log::warning("ExchangeRate-API gave no rate for {$currency}", ['status' => $response->status()]);
 
-            $rate = $data['conversion_rates']['ZMW'] ?? null;
-            return $rate !== null ? (string) $rate : null;
+                return null;
+            }
+
+            return $this->decimal($response->body(), '"ZMW"');
         } catch (\Throwable $e) {
-            \Log::warning("ExchangeRate-API exception for {$currency}: {$e->getMessage()}");
-            
-            return null; // Network error → try next tier
+            Log::warning("ExchangeRate-API failed for {$currency}: {$e->getMessage()}");
+
+            return null;
         }
     }
 
@@ -82,48 +91,67 @@ class ExchangeRateProvider
     {
         try {
             $response = Http::timeout(5)->get("https://api.frankfurter.dev/v2/rate/{$currency}/ZMW");
-            if ($response->failed()) return null;
 
-            $data = $response->json();
-            $rate = $data['rate'] ?? null;
-            return $rate !== null ? (string) $rate : null;
+            return $response->failed() ? null : $this->decimal($response->body(), '"rate"');
         } catch (\Throwable $e) {
+            Log::warning("Frankfurter failed for {$currency}: {$e->getMessage()}");
+
             return null;
         }
     }
 
     /**
-     * Save the rate to the database so we have an audit trail and an offline fallback.
+     * The number after a JSON key, taken from the raw text so it never passes through a float.
+     * Rounded half up to the column's 8 decimals; zero, negative or garbled values give null.
      */
-    private function storeRate(string $currency, string $rate, CarbonImmutable $now): void
+    private function decimal(string $body, string $jsonKey): ?string
     {
-        // Avoid creating duplicate rows if we already have a rate for today
-        $existing = ExchangeRate::where('currency', $currency)
-            ->whereDate('effective_from', $now->toDateString())
-            ->first();
-
-        if ($existing) {
-            return;
+        if (! preg_match('/'.preg_quote($jsonKey, '/').'\s*:\s*(-?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?)/', $body, $m)) {
+            return null;
         }
 
-        ExchangeRate::create([
-            'currency' => $currency,
-            'rate_to_zmw' => $rate,
-            'effective_from' => $now->toDateString(),
-            'source' => 'API (ExchangeRate-API / Frankfurter)',
-        ]);
+        $rate = BigDecimal::of($m[1])->toScale(8, RoundingMode::HALF_UP);
+
+        return $rate->isPositive() ? (string) $rate : null;
     }
 
-    /**
-     * Tier 3: the most recent rate we have stored, regardless of age.
-     */
-    private function getLatestStoredRate(string $currency): ?string
+    /** Add today's rate and end the open one the day before. Null if a rate already starts today or the row is refused. */
+    private function store(string $currency, string $rate, string $today): ?ExchangeRate
     {
-        $fx = ExchangeRate::where('currency', $currency)
-            ->orderByDesc('effective_from')
-            ->orderByDesc('id')
-            ->first();
+        try {
+            return $this->storeOrThrow($currency, $rate, $today);
+        } catch (\RuntimeException $e) {
+            Log::warning("Live {$currency} rate {$rate} was refused: {$e->getMessage()}");
 
-        return $fx?->rate_to_zmw;
+            return null;
+        }
+    }
+
+    private function storeOrThrow(string $currency, string $rate, string $today): ?ExchangeRate
+    {
+        return DB::transaction(function () use ($currency, $rate, $today) {
+            $open = ExchangeRate::where('currency', $currency)->whereNull('effective_to')->lockForUpdate()->first();
+            if ($open !== null) {
+                if ($open->effective_from->toDateString() >= $today) {
+                    return null;
+                }
+                $open->update(['effective_to' => CarbonImmutable::parse($today)->subDay()->toDateString()]);
+            }
+
+            $result = $this->validator->exchangeRates([['row' => 1, 'data' => [
+                'currency' => $currency,
+                'rate_to_zmw' => $rate,
+                'effective_from' => $today,
+                'effective_to' => null,
+                'source' => self::SOURCE,
+            ]]], 'live rate');
+
+            if (! $result->passes()) {
+                // Rolls the transaction back, so the open rate is not left ended.
+                throw new \RuntimeException(implode('; ', array_map(fn ($e) => $e->message, $result->errors)));
+            }
+
+            return ExchangeRate::create($result->records[0]);
+        });
     }
 }

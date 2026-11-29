@@ -17,8 +17,10 @@ class FetchExchangeRates extends Command
         $now = CarbonImmutable::now(config('app.timezone'));
 
         foreach ($currencies as $currency) {
-            $rate = $provider->getRateToZmw($currency, $now);
-            $this->line("{$currency}: " . ($rate ?? 'FAILED'));
+            $fx = $provider->rateFor($currency, $now);
+            $this->line($fx === null
+                ? "{$currency}: no rate (live sources failed and none is in force)"
+                : "{$currency}: {$fx->rate_to_zmw} ({$fx->source}, from {$fx->effective_from->toDateString()})");
         }
 
         return self::SUCCESS;

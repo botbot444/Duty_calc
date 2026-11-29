@@ -38,57 +38,59 @@ class ProductIdentificationService
         private readonly Session $session,
     ) {}
 
+    /**
+     * Search first; only search hits go to the AI. Every answer also carries the whole usable
+     * catalogue, so the trader can pick a product themselves ("Browse all products").
+     */
     public function identifyText(string $description, Language $language): IdentificationOutcome
-{
-    $searchResults = $this->search->search($description, $language);
-    
-    // 1. Only use actual search results as AI candidates. No fallback here.
-    $candidates = $searchResults !== []
-        ? $this->itemsInOrder(array_column($searchResults, 'id'))
-        : collect(); 
+    {
+        $searchResults = $this->search->search($description, $language);
+        $candidates = $searchResults !== []
+            ? $this->itemsInOrder(array_column($searchResults, 'id'))
+            : collect();
 
-    $analysis = $this->newAnalysis('text', $language, $description, $candidates);
+        $analysis = $this->newAnalysis('text', $language, $description, $candidates);
 
-    // 2. If no search matches, return early. Results empty, but catalogue populated.
-    if ($candidates->isEmpty()) {
-        return $this->finish(
-            $analysis, 
-            'no_match', 
-            aiUsed: false, 
-            results: [],
-            catalogue: $this->wholeCatalogueIfSmall()->map(fn($c) => $this->row($c->id, null, null, $candidates))->all() 
-            // (Adjust the map() above to match whatever format your UI expects for a catalogue item)
+        if ($candidates->isEmpty()) {
+            return $this->finish($analysis, 'no_match', aiUsed: false, results: [], catalogue: $this->browseCatalogue());
+        }
+
+        $outcome = $this->ask(
+            $analysis,
+            $this->payload('text', $language, $description, $candidates, [], null),
+            fallbackResults: array_map(fn ($r) => $this->row($r['id'], null, null, $candidates), $searchResults),
+            fallbackMessage: null,
+        );
+
+        // IdentificationOutcome is read-only, so copy it with the catalogue added.
+        return new IdentificationOutcome(
+            analysisId: $outcome->analysisId,
+            inputType: $outcome->inputType,
+            status: $outcome->status,
+            aiUsed: $outcome->aiUsed,
+            results: $outcome->results,
+            catalogue: $this->browseCatalogue(),
+            normalisedDescription: $outcome->normalisedDescription,
+            clarificationQuestions: $outcome->clarificationQuestions,
+            round: $outcome->round,
+            maxRounds: $outcome->maxRounds,
+            manualReview: $outcome->manualReview,
+            message: $outcome->message,
         );
     }
 
-    // 3. If we have candidates, let the AI analyze them
-    $outcome = $this->ask(
-        $analysis,
-        $this->payload('text', $language, $description, $candidates, [], null),
-        fallbackResults: array_map(fn ($r) => $this->row($r['id'], null, null, $candidates), $searchResults),
-        fallbackMessage: null,
-    );
+    /**
+     * Every usable product for the trader to browse, A–Z by name, whatever the catalogue's size.
+     * (Only the AI's candidate list is capped by services.identification.max_candidates.)
+     *
+     * @return list<array<string, mixed>>
+     */
+    private function browseCatalogue(): array
+    {
+        $items = $this->usableItems()->orderBy('display_name')->get()->keyBy('id');
 
-    // 4. Attach the catalogue to the AI outcome 
-    // Since IdentificationOutcome is readonly, you can't just do $outcome->catalogue = ...
-    // You have to create a new instance or update your ask() method to include it.
-    // Here is the cleanest way if ask() returns an IdentificationOutcome:
-    
-    return new IdentificationOutcome(
-        analysisId: $outcome->analysisId,
-        inputType: $outcome->inputType,
-        status: $outcome->status,
-        aiUsed: $outcome->aiUsed,
-        results: $outcome->results,
-        catalogue: $this->wholeCatalogueIfSmall()->map(fn($c) => $this->row($c->id, null, null, $candidates))->all(),
-        normalisedDescription: $outcome->normalisedDescription,
-        clarificationQuestions: $outcome->clarificationQuestions,
-        round: $outcome->round,
-        maxRounds: $outcome->maxRounds,
-        manualReview: $outcome->manualReview,
-        message: $outcome->message,
-    );
-}
+        return $items->keys()->map(fn ($id) => $this->row($id, null, null, $items))->values()->all();
+    }
 
     public function identifyImage(UploadedFile $photo, ?string $description, Language $language): IdentificationOutcome
     {
