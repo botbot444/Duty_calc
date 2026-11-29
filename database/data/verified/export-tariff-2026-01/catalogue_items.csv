@@ -1,0 +1,230 @@
+id,hs_code,display_name,active
+CAT-1001,26011100,Iron ore (non-agglomerated),1
+CAT-1002,26011200,Iron ore (agglomerated),1
+CAT-1003,26012000,Roasted iron pyrites,1
+CAT-1004,26020000,Manganese ore and concentrate,1
+CAT-1005,26030011,Copper ore (sulphide),1
+CAT-1006,26030012,Copper ore (mixed sulphide and oxide),1
+CAT-1007,26030013,Copper ore (oxide),1
+CAT-1008,26030019,Copper ore (other),1
+CAT-1009,26030021,Copper concentrate (sulphide),1
+CAT-1010,26030022,Copper concentrate (mixed sulphide and oxide),1
+CAT-1011,26030023,Copper concentrate (oxide),1
+CAT-1012,26030029,Copper concentrate (other),1
+CAT-1013,26040000,Nickel ore and concentrate,1
+CAT-1014,26050010,Cobalt ore,1
+CAT-1015,26050020,Cobalt concentrate,1
+CAT-1016,26060000,Aluminium ore (bauxite) and concentrate,1
+CAT-1017,26070000,Lead ore and concentrate,1
+CAT-1018,26080011,"Zinc ore (zincite, zinc oxide)",1
+CAT-1019,26080019,Zinc ore (other),1
+CAT-1020,26080021,"Zinc concentrate (zincite, zinc oxide)",1
+CAT-1021,26080029,Zinc concentrate (other),1
+CAT-1022,26090000,Tin ore and concentrate,1
+CAT-1023,26100000,Chromium ore and concentrate,1
+CAT-1024,26110000,Tungsten ore and concentrate,1
+CAT-1025,26121000,Uranium ore and concentrate,1
+CAT-1026,26122000,Thorium ore and concentrate,1
+CAT-1027,26131000,Molybdenum ore and concentrate (roasted),1
+CAT-1028,26139000,Molybdenum ore and concentrate (other),1
+CAT-1029,26140000,Titanium ore and concentrate,1
+CAT-1030,26151000,Zirconium ore and concentrate,1
+CAT-1031,26159000,"Niobium, tantalum or vanadium ore and concentrate",1
+CAT-1032,26161000,Silver ore and concentrate,1
+CAT-1033,26169000,Gold or other precious metal ore and concentrate,1
+CAT-1034,26171000,Antimony ore and concentrate,1
+CAT-1035,26179000,Other ore and concentrate,1
+CAT-1036,26180000,Granulated slag from iron or steel,1
+CAT-1037,26190000,"Slag, dross and scale from iron or steel",1
+CAT-1038,26201100,Hard zinc spelter,1
+CAT-1039,26201900,"Zinc slag, ash and residues",1
+CAT-1040,26202100,Leaded petrol sludges,1
+CAT-1041,26202900,"Lead slag, ash and residues",1
+CAT-1042,26203010,Copper slag,1
+CAT-1043,26203020,Copper tailings,1
+CAT-1044,26203090,Copper ash and residues (other),1
+CAT-1045,26204000,"Aluminium slag, ash and residues",1
+CAT-1046,26206000,"Arsenic, mercury or thallium residues",1
+CAT-1047,26209100,"Antimony, beryllium, cadmium or chromium residues",1
+CAT-1048,26209900,"Other metal slag, ash and residues",1
+CAT-1049,26211000,Ash from burning municipal waste,1
+CAT-1050,26219000,Other slag and ash,1
+CAT-1051,41012000,"Raw cattle hide, whole (light)",1
+CAT-1052,41015000,"Raw cattle hide, whole (heavy)",1
+CAT-1053,41019000,Raw cattle hide pieces,1
+CAT-1054,41021000,Raw sheep or lamb skin with wool,1
+CAT-1055,41022100,"Raw sheep or lamb skin, pickled",1
+CAT-1056,41022900,Raw sheep or lamb skin (other),1
+CAT-1057,41033000,Raw pig skin,1
+CAT-1058,41039000,Raw goat or other animal skin,1
+CAT-1059,44011100,Firewood (pine or other conifer),1
+CAT-1060,44011200,Firewood (hardwood),1
+CAT-1061,44012100,Wood chips (conifer),1
+CAT-1062,44012200,Wood chips (hardwood),1
+CAT-1063,44013100,Wood pellets,1
+CAT-1064,44013200,Wood briquettes,1
+CAT-1065,44013900,Pressed wood waste (other),1
+CAT-1066,44014100,Sawdust,1
+CAT-1067,44014900,Wood waste and offcuts,1
+CAT-1068,44021000,Bamboo charcoal,1
+CAT-1069,44022000,Nut-shell charcoal,1
+CAT-1070,44029000,Charcoal,1
+CAT-1071,44031100,Treated logs or poles (conifer),1
+CAT-1072,44031200,Treated logs or poles (hardwood),1
+CAT-1073,44032100,Pine logs (15cm or thicker),1
+CAT-1074,44032200,Pine logs (thinner),1
+CAT-1075,44032300,Fir or spruce logs (15cm or thicker),1
+CAT-1076,44032400,Fir or spruce logs (thinner),1
+CAT-1077,44032500,Other conifer logs (15cm or thicker),1
+CAT-1078,44032600,Other conifer logs (thinner),1
+CAT-1079,44034100,Meranti logs,1
+CAT-1080,44034200,Teak logs,1
+CAT-1081,44034900,"Tropical hardwood logs (e.g. mukula, mukwa)",1
+CAT-1082,44039100,Oak logs,1
+CAT-1083,44039300,Beech logs (15cm or thicker),1
+CAT-1084,44039400,Beech logs (thinner),1
+CAT-1085,44039500,Birch logs (15cm or thicker),1
+CAT-1086,44039600,Birch logs (thinner),1
+CAT-1087,44039700,Poplar logs,1
+CAT-1088,44039800,Eucalyptus (gum) logs and poles,1
+CAT-1089,44039900,Other logs and rough timber,1
+CAT-1090,44041000,"Poles, stakes and sticks (conifer)",1
+CAT-1091,44042000,"Poles, stakes and sticks (hardwood)",1
+CAT-1092,44050000,Wood wool and wood flour,1
+CAT-1093,44071100,Sawn pine timber (planks),1
+CAT-1094,44071200,Sawn fir or spruce timber,1
+CAT-1095,44071300,Sawn spruce-pine-fir timber,1
+CAT-1096,44071400,Sawn hem-fir timber,1
+CAT-1097,44071900,Sawn conifer timber (other),1
+CAT-1098,44072100,Sawn mahogany,1
+CAT-1099,44072200,"Sawn virola, imbuia or balsa",1
+CAT-1100,44072300,Sawn teak,1
+CAT-1101,44072500,Sawn red meranti,1
+CAT-1102,44072600,Sawn white or yellow meranti,1
+CAT-1103,44072700,Sawn sapelli,1
+CAT-1104,44072800,Sawn iroko,1
+CAT-1105,44072900,"Sawn tropical hardwood (e.g. mukula, mukwa)",1
+CAT-1106,44079100,Sawn oak,1
+CAT-1107,44079200,Sawn beech,1
+CAT-1108,44079300,Sawn maple,1
+CAT-1109,44079400,Sawn cherry,1
+CAT-1110,44079500,Sawn ash,1
+CAT-1111,44079600,Sawn birch,1
+CAT-1112,44079700,Sawn poplar,1
+CAT-1113,44079900,"Sawn timber (other, e.g. eucalyptus)",1
+CAT-1114,44081000,Veneer sheets (conifer),1
+CAT-1115,44083100,Veneer sheets (red meranti),1
+CAT-1116,44083900,Veneer sheets (tropical hardwood),1
+CAT-1117,44089000,Veneer sheets (other),1
+CAT-1118,44091000,Moulded or tongue-and-groove wood (conifer),1
+CAT-1119,44092100,Moulded bamboo strips,1
+CAT-1120,44092200,Parquet and moulded tropical hardwood,1
+CAT-1121,44092900,Moulded or tongue-and-groove wood (other hardwood),1
+CAT-1122,44111200,"MDF board, up to 5mm",1
+CAT-1123,44111300,"MDF board, 5 to 9mm",1
+CAT-1124,44111400,"MDF board, over 9mm",1
+CAT-1125,44119200,Hardboard (high density),1
+CAT-1126,44119300,Fibreboard (medium density),1
+CAT-1127,44119400,Softboard (low density),1
+CAT-1128,44121000,Bamboo plywood,1
+CAT-1129,44123100,Plywood (tropical hardwood face),1
+CAT-1130,44123300,"Plywood (birch, oak or similar face)",1
+CAT-1131,44123400,Plywood (other hardwood face),1
+CAT-1132,44123900,Plywood (pine face),1
+CAT-1133,44124100,LVL beams (tropical hardwood),1
+CAT-1134,44124200,LVL beams (other hardwood),1
+CAT-1135,44124900,LVL beams (conifer),1
+CAT-1136,44125100,Blockboard (tropical hardwood face),1
+CAT-1137,44125200,Blockboard (other hardwood face),1
+CAT-1138,44125900,Blockboard (conifer face),1
+CAT-1139,44129100,Laminated wood panel (tropical hardwood face),1
+CAT-1140,44129200,Laminated wood panel (other hardwood face),1
+CAT-1141,44129900,Laminated wood panel (conifer face),1
+CAT-1142,44130000,Densified wood,1
+CAT-1143,71011000,Natural pearls,1
+CAT-1144,71012100,Cultured pearls (unworked),1
+CAT-1145,71012200,Cultured pearls (worked),1
+CAT-1146,71021000,Diamonds (unsorted),1
+CAT-1147,71022100,Industrial diamonds (rough),1
+CAT-1148,71022900,Industrial diamonds (worked),1
+CAT-1149,71023100,Gem diamonds (rough),1
+CAT-1150,71023900,Gem diamonds (cut or polished),1
+CAT-1151,71031000,"Rough gemstones (e.g. emerald, amethyst, tourmaline)",1
+CAT-1152,71039100,"Cut emeralds, rubies or sapphires",1
+CAT-1153,71039900,Cut semi-precious stones (e.g. amethyst),1
+CAT-1154,71041000,Piezo-electric quartz,1
+CAT-1155,71042100,Synthetic diamonds (rough),1
+CAT-1156,71042900,Synthetic gemstones (rough),1
+CAT-1157,71049100,Synthetic diamonds (worked),1
+CAT-1158,71049900,Synthetic gemstones (worked),1
+CAT-1159,71051000,Diamond dust and powder,1
+CAT-1160,71059000,Gemstone dust and powder,1
+CAT-1161,71061000,Silver powder,1
+CAT-1162,71069100,"Silver, unwrought",1
+CAT-1163,71069200,"Silver bars, sheet or wire",1
+CAT-1164,71070010,"Silver-clad metal bars, rods or wire",1
+CAT-1165,71070020,Silver-clad metal sheets or strips,1
+CAT-1166,71070030,Silver-clad metal (other),1
+CAT-1167,71081100,Gold powder or dust,1
+CAT-1168,71081200,"Gold, unwrought (nuggets, dore)",1
+CAT-1169,71081310,Gold bullion,1
+CAT-1170,71081390,"Gold bars, sheet or wire (other)",1
+CAT-1171,71082000,Monetary gold,1
+CAT-1172,71090010,"Gold-clad metal bars, rods or wire",1
+CAT-1173,71090020,Gold-clad metal sheets or strips,1
+CAT-1174,71090030,Gold-clad metal (other),1
+CAT-1175,71101100,"Platinum, unwrought or powder",1
+CAT-1176,71101900,"Platinum, semi-manufactured",1
+CAT-1177,71102100,"Palladium, unwrought or powder",1
+CAT-1178,71102900,"Palladium, semi-manufactured",1
+CAT-1179,71103100,"Rhodium, unwrought or powder",1
+CAT-1180,71103900,"Rhodium, semi-manufactured",1
+CAT-1181,71104100,"Iridium, osmium or ruthenium, unwrought or powder",1
+CAT-1182,71104900,"Iridium, osmium or ruthenium, semi-manufactured",1
+CAT-1183,71110000,Platinum-clad metal,1
+CAT-1184,71123000,Ash containing precious metal,1
+CAT-1185,71129100,Gold scrap,1
+CAT-1186,71129200,Platinum scrap,1
+CAT-1187,71129910,Anodic slimes,1
+CAT-1188,71129990,Silver or other precious metal scrap,1
+CAT-1189,72011000,Pig iron (low phosphorus),1
+CAT-1190,72012000,Pig iron (high phosphorus),1
+CAT-1191,72041000,Cast iron scrap,1
+CAT-1192,72042100,Stainless steel scrap,1
+CAT-1193,72042900,Alloy steel scrap,1
+CAT-1194,72043000,Tinned iron or steel scrap (old tins),1
+CAT-1195,72044100,"Steel turnings, shavings and offcuts",1
+CAT-1196,72044900,Scrap iron and steel (other),1
+CAT-1197,72045000,Remelting scrap ingots,1
+CAT-1198,72051000,Iron or steel granules,1
+CAT-1199,72052100,Alloy steel powder,1
+CAT-1200,72052900,Iron or steel powder,1
+CAT-1201,74010010,Copper matte,1
+CAT-1202,74010020,Cement copper,1
+CAT-1203,74040000,Copper scrap,1
+CAT-1204,75011000,Nickel matte,1
+CAT-1205,75012000,Nickel oxide sinters,1
+CAT-1206,75030000,Nickel scrap,1
+CAT-1207,78020000,Lead scrap (e.g. old battery plates),1
+CAT-1208,79020000,Zinc scrap,1
+CAT-1209,80020000,Tin scrap,1
+CAT-1210,81019700,Tungsten scrap,1
+CAT-1211,81033000,Tantalum scrap,1
+CAT-1212,81042000,Magnesium scrap,1
+CAT-1213,81053000,Cobalt scrap,1
+CAT-1214,81061000,Bismuth scrap,1
+CAT-1215,81069000,Bismuth scrap (other),1
+CAT-1216,81083000,Titanium scrap,1
+CAT-1217,81093000,Zirconium scrap,1
+CAT-1218,81102000,Antimony scrap,1
+CAT-1219,81110000,Manganese scrap,1
+CAT-1220,81121300,Beryllium scrap,1
+CAT-1221,81122200,Chromium scrap,1
+CAT-1222,81123100,Hafnium scrap,1
+CAT-1223,81123900,Hafnium scrap (other),1
+CAT-1224,81124100,Rhenium scrap,1
+CAT-1225,81124900,Rhenium scrap (other),1
+CAT-1226,81125200,Thallium scrap,1
+CAT-1227,81126100,Cadmium scrap,1
+CAT-1228,81129200,"Gallium, germanium, indium, niobium or vanadium scrap",1
+CAT-1229,81130000,Cermet scrap,1

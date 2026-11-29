@@ -25,7 +25,7 @@
         'Some details need fixing. Check the boxes marked in red.',
         'Working out your charges…', 'Get my estimate', 'Please wait…',
         'Amount in :unit_label', 'Going from: :country', 'Try again', 'Start again',
-        'kilograms', 'litres', 'units (pieces)',
+        'kilograms', 'litres', 'units (pieces)', 'tonnes', 'cubic metres', 'grams',
     ])->mapWithKeys(fn ($s) => [$s => __($s)]);
 
     $config = [

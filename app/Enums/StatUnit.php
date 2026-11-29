@@ -11,6 +11,11 @@ enum StatUnit: string
     case Kilogram = 'kg';
     case Unit = 'u';
     case Litre = 'l';
+    // As printed in the ZRA tariff book: ores and scrap by the tonne, timber by the
+    // cubic metre, precious metals by the gram.
+    case Tonne = 't';
+    case CubicMetre = 'm3';
+    case Gram = 'g';
 
     public function label(): string
     {
@@ -18,6 +23,9 @@ enum StatUnit: string
             self::Kilogram => 'kilograms',
             self::Unit => 'units (pieces)',
             self::Litre => 'litres',
+            self::Tonne => 'tonnes',
+            self::CubicMetre => 'cubic metres',
+            self::Gram => 'grams',
         };
     }
 }

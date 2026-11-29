@@ -113,6 +113,9 @@ These terms appear again and again. Fixing one translation for each keeps the wh
 | unit.kg             | kilograms                  |       |         |       |
 | unit.u              | units (pieces)             |       |         |       |
 | unit.l              | litres                     |       |         |       |
+| unit.t              | tonnes                     |       |         | Added 2026-11-25 for the export tariff |
+| unit.m3             | cubic metres               |       |         | Added 2026-11-25 (timber) |
+| unit.g              | grams                      |       |         | Added 2026-11-25 (gold, silver) |
 | status.estimated    | Estimate ready             |       |         |       |
 | status.unsupported  | We cannot estimate this    |       |         |       |
 | status.incomplete   | We need more information   |       |         |       |

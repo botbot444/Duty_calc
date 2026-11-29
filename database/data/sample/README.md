@@ -33,7 +33,7 @@ Blank cells mean null. Booleans: `1/0`, `true/false` or `yes/no`.
 1. `tariff_sources.csv` – name, document_url, edition, published_on, retrieved_on, verified_by
 2. `countries.csv` – iso2, name, is_origin, is_destination
 3. `trade_routes.csv` – origin_iso2, destination_iso2, border_post, supported, notes
-4. `tariff_lines.csv` – hs_code, official_description, stat_unit (kg/u/l), valid_from, valid_to, source_name, source_page
+4. `tariff_lines.csv` – hs_code, official_description, stat_unit (kg/u/l/t/m3/g), valid_from, valid_to, source_name, source_page
 5. `catalogue_items.csv` – id (CAT-0000), hs_code, display_name, active
 6. `product_aliases.csv` – catalogue_item_id, alias, language (en/bem/sw)
 7. `tariff_rules.csv` – hs_code, tax_type, sequence, method, rate, specific_amount, specific_currency, combine,

@@ -27,7 +27,10 @@
   }
 
   function unitLabel(unit) {
-    return { kg: t('kilograms'), l: t('litres'), u: t('units (pieces)') }[unit] || unit;
+    return {
+      kg: t('kilograms'), l: t('litres'), u: t('units (pieces)'),
+      t: t('tonnes'), m3: t('cubic metres'), g: t('grams'),
+    }[unit] || unit;
   }
 
   function hs(code) {
