@@ -12,8 +12,8 @@ use Illuminate\Database\Seeder;
  */
 class VerifiedTariffSeeder extends Seeder
 {
-    /** In load order: the import rates attach to the export folder's tariff lines. */
-    public const FOLDERS = ['export-tariff-2026-01', 'import-tariff-2026-01'];
+    /** In load order: the import rates attach to the export folder's tariff lines; the common goods stand alone. */
+    public const FOLDERS = ['export-tariff-2026-01', 'import-tariff-2026-01', 'import-goods-2026-01'];
 
     public function run(TariffCsvImporter $importer): void
     {

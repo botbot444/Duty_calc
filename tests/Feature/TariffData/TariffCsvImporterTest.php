@@ -131,9 +131,9 @@ class TariffCsvImporterTest extends TestCase
         $this->seed([SampleTariffSeeder::class, VerifiedTariffSeeder::class]);
 
         $this->assertSame(2, TariffSource::count());          // shared by all three folders
-        $this->assertSame(7 + 229, TariffLine::count());
-        $this->assertSame(8 + 229, CatalogueItem::count());
-        $this->assertSame(22 + 229 + 452, TariffRule::count());
+        $this->assertSame(7 + 229 + 31, TariffLine::count());              // starter, Ninth Schedule, common goods
+        $this->assertSame(8 + 229 + 31, CatalogueItem::count());
+        $this->assertSame(22 + 229 + 452 + 95, TariffRule::count());
         $this->assertSame(0, TariffSource::where('name', 'like', 'SAMPLE%')->count(), 'no made-up tariff source is left');
     }
 
