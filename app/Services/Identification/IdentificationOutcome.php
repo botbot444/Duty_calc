@@ -25,6 +25,7 @@ final class IdentificationOutcome
         public readonly int $maxRounds = 2,
         public readonly bool $manualReview = false,
         public readonly ?string $message = null,
+        public readonly array $hsSuggestions = [],   // photo: [{heading, subheading, label, reason, product_count}]
     ) {}
 
     public function toArray(): array
@@ -40,6 +41,7 @@ final class IdentificationOutcome
             'max_rounds' => $this->maxRounds,
             'manual_review' => $this->manualReview,
             'message' => $this->message,
+            'hs_suggestions' => $this->hsSuggestions,
             'count' => count($this->results),
             'results' => $this->results,
         ];

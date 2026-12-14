@@ -14,6 +14,7 @@ class AiProductAnalysis extends Model
         return [
             'product_attributes' => 'array',
             'candidates_sent' => 'array',
+            'hs_suggestions' => 'array',
             'ranked' => 'array',
             'clarifications' => 'array',
             'dropped_ids' => 'array',

@@ -16,6 +16,9 @@ enum StatUnit: string
     case Tonne = 't';
     case CubicMetre = 'm3';
     case Gram = 'g';
+    // Fabrics, floor coverings and sheet goods by the square metre; footwear by the pair.
+    case SquareMetre = 'm2';
+    case Pair = 'pair';
 
     public function label(): string
     {
@@ -26,6 +29,8 @@ enum StatUnit: string
             self::Tonne => 'tonnes',
             self::CubicMetre => 'cubic metres',
             self::Gram => 'grams',
+            self::SquareMetre => 'square metres',
+            self::Pair => 'pairs',
         };
     }
 }

@@ -33,14 +33,17 @@ Team copy of the plan: https://claude.ai/artifact/WRhatHmENUfJbFjThpCz33
 7. **Text and photo routes share one selection step and one `EstimateService`.** Never duplicate calculation logic.
 8. **All routes go in `routes/web.php`** (session + CSRF), including JSON endpoints under `/api/...`.
 9. **API keys only in `.env`**, read through `config/services.php`. Never commit `.env` or the tariff PDF.
-10. **The AI returns catalogue item IDs only.** Laravel checks each one exists and drops unknown IDs.
+10. **The AI returns catalogue item IDs, and for photos HS headings, nothing else.** Laravel checks each ID exists
+    and drops unknown ones. HS headings (`HsClassifier`, checked by `HsSuggestionValidator` against tariff lines in
+    force) only narrow which catalogue items are listed; they never pick an item or set a rate.
 
 ## Naming
 
 - Trade routes: table `trade_routes`, model `TradeRoute` (not `Route`, which clashes with the facade).
 - Catalogue items use string IDs such as `CAT-0012`.
 - Services: `app/Services/Estimate`, `app/Services/Catalogue`, `app/Services/Identification`, `app/Services/TariffData`.
-- Sample CSVs in `database/data/sample/` (source named "SAMPLE – not verified"); verified rows in `database/data/verified/`.
+- Sample CSVs in `database/data/sample/` (source named "SAMPLE – not verified"); verified rows in `database/data/verified/`;
+  the rest of the tariff book, machine-read and not checked, in `database/data/extracted/` (its own source name).
 
 ## Testing
 

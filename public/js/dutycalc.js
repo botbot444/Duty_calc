@@ -30,7 +30,7 @@
   function unitLabel(unit) {
     return {
       kg: t('kilograms'), l: t('litres'), u: t('units (pieces)'),
-      t: t('tonnes'), m3: t('cubic metres'), g: t('grams'),
+      t: t('tonnes'), m3: t('cubic metres'), g: t('grams'), m2: t('square metres'), pair: t('pairs'),
     }[unit] || unit;
   }
 
@@ -303,7 +303,9 @@
     if (data.status === 'needs_clarification' && data.clarification_questions && data.clarification_questions.length) {
       go('clarify');
     } else if (photo && (!data.results || !data.results.length)) {
-      showPhotoError(t("We couldn't identify this photo. Try typing the product name."));
+      // Recognised goods we have no rates for: say what the photo shows, so the trader does not retake it.
+      var seen = data.normalised_description ? t('This looks like: :goods.', { goods: data.normalised_description }) + ' ' : '';
+      showPhotoError(seen + t(data.message || "We couldn't identify this photo. Try typing the product name."));
       go('search');
     } else {
       go('suggestions');
@@ -395,6 +397,112 @@
     });
   }
 
+  // ---- in-page camera ----------------------------------------------------
+  // "Take a photo" opens a live camera view where the browser allows it (HTTPS or localhost).
+  // Elsewhere, or if the camera cannot be opened, the phone's own camera opens as before.
+  // Nothing is recorded: one frame is taken when the trader presses the button, then the
+  // camera is switched off and the frame goes through sendPhoto() like any other photo.
+
+  var camera = { stream: null, facing: 'environment', opener: null, fallbackInput: null };
+
+  function cameraSupported() {
+    return !!(window.isSecureContext && navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+  }
+
+  document.querySelectorAll('[data-camera]').forEach(function (input) {
+    input.addEventListener('click', function (e) {
+      if (!cameraSupported() || input.dataset.nativeOnce) {
+        delete input.dataset.nativeOnce;
+        return;   // the phone's own camera
+      }
+      e.preventDefault();
+      camera.fallbackInput = input;
+      openCamera(input);
+    });
+  });
+
+  function openCamera(opener) {
+    camera.opener = opener;
+    $('photo-error').hidden = true;
+    $('camera').hidden = false;
+    $('camera-shutter').disabled = true;
+    $('camera-hint').textContent = t('Starting the camera…');
+    document.body.classList.add('camera-open');
+    $('camera-close').focus();
+    startStream();
+  }
+
+  function startStream() {
+    stopStream();
+    navigator.mediaDevices.getUserMedia({
+      audio: false,
+      video: { facingMode: { ideal: camera.facing }, width: { ideal: 1920 }, height: { ideal: 1080 } },
+    }).then(function (stream) {
+      if ($('camera').hidden) { stream.getTracks().forEach(function (tr) { tr.stop(); }); return; }
+      camera.stream = stream;
+      var video = $('camera-video');
+      video.srcObject = stream;
+      return video.play().catch(function () { /* autoplay attribute covers it */ }).then(function () {
+        $('camera-shutter').disabled = false;
+        $('camera-hint').textContent = t('Fill the frame with the product. Include the label if it has one.');
+        return navigator.mediaDevices.enumerateDevices();
+      }).then(function (devices) {
+        var cams = (devices || []).filter(function (d) { return d.kind === 'videoinput'; });
+        $('camera-switch').hidden = cams.length < 2;
+      });
+    }).catch(function () {
+      // Permission refused, no camera, or the camera is in use: use the phone's own camera or file picker.
+      closeCamera();
+      showPhotoError(t('The camera could not be opened. Choose a photo instead.'));
+      var input = camera.fallbackInput;
+      if (input) { input.dataset.nativeOnce = '1'; input.click(); }
+    });
+  }
+
+  function stopStream() {
+    if (camera.stream) camera.stream.getTracks().forEach(function (tr) { tr.stop(); });
+    camera.stream = null;
+    $('camera-video').srcObject = null;
+  }
+
+  function closeCamera() {
+    stopStream();
+    $('camera').hidden = true;
+    document.body.classList.remove('camera-open');
+    if (camera.opener) camera.opener.focus();
+  }
+
+  $('camera-close').addEventListener('click', closeCamera);
+
+  $('camera-switch').addEventListener('click', function () {
+    camera.facing = camera.facing === 'environment' ? 'user' : 'environment';
+    $('camera-shutter').disabled = true;
+    startStream();
+  });
+
+  $('camera-shutter').addEventListener('click', function () {
+    var video = $('camera-video');
+    if (!video.videoWidth) return;
+    var canvas = document.createElement('canvas');
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+    canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
+    $('camera-shutter').disabled = true;
+    canvas.toBlob(function (blob) {
+      closeCamera();
+      if (blob) sendPhoto(new File([blob], 'camera.jpg', { type: 'image/jpeg' }));
+    }, 'image/jpeg', 0.9);
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !$('camera').hidden) closeCamera();
+  });
+
+  // Switch the camera off when the tab is hidden; the trader can open it again.
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden && !$('camera').hidden) closeCamera();
+  });
+
   // ---- 2. suggestions -----------------------------------------------------
 
   var MATCH = { High: ['chip-high', 'Good match'], Medium: ['chip-medium', 'Possible match'], Low: ['chip-low', 'Weak match'] };
@@ -406,6 +514,34 @@
     return node;
   }
 
+  /** "17.01" / "1701.99" from the digits the server sends. */
+  function hsShort(code) {
+    if (!code) return '';
+    return code.length > 4 ? code.slice(0, 4) + '.' + code.slice(4, 6) : code.slice(0, 2) + '.' + code.slice(2, 4);
+  }
+
+  /** Photo results: which HS headings the goods appear to fall under, and how many products each has. */
+  function renderHeadings(data) {
+    var headings = data.input_type === 'image' ? (data.hs_suggestions || []) : [];
+    $('hs-found').hidden = !headings.length;
+    if (!headings.length) return;
+
+    $('hs-description').hidden = !data.normalised_description;
+    $('hs-description').textContent = data.normalised_description || '';
+
+    var list = $('hs-list');
+    list.innerHTML = '';
+    headings.forEach(function (h) {
+      var li = el('li', 'hs-item');
+      var code = el('span', 'hs-code num', t('HS heading :code', { code: hsShort(h.subheading || h.heading) }));
+      li.appendChild(code);
+      if (MATCH[h.label]) li.appendChild(el('span', 'chip ' + MATCH[h.label][0], t(MATCH[h.label][1])));
+      li.appendChild(el('span', 'hint', h.product_count === 1 ? t('1 product') : t(':count products', { count: h.product_count })));
+      if (h.reason) li.appendChild(el('span', 'hs-reason', h.reason));
+      list.appendChild(li);
+    });
+  }
+
   function renderSuggestions() {
     var data = state.outcome || {};
     var results = (data.results || []).slice(0, MAX_SUGGESTIONS);
@@ -413,6 +549,10 @@
     $('query-chip').hidden = !state.query;
     $('query-text').textContent = state.query ? '“' + state.query + '”' : '';
     $('fallback-note').hidden = !(data.status === 'fallback' && results.length);
+    $('fallback-text').textContent = data.message && data.status === 'fallback'
+      ? t(data.message)
+      : t('Smart matching is not available right now, so these are plain search results.');
+    renderHeadings(data);
 
     var list = $('suggestion-list');
     list.innerHTML = '';

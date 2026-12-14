@@ -28,8 +28,14 @@
         'What are you bringing into Zambia?', 'What are you taking out of Zambia?',
         'Where are the goods coming from?', 'Where are the goods going?',
         'Country the goods come from', 'Country the goods go to',
-        'kilograms', 'litres', 'units (pieces)', 'tonnes', 'cubic metres', 'grams',
+        'kilograms', 'litres', 'units (pieces)', 'tonnes', 'cubic metres', 'grams', 'square metres', 'pairs',
         '1 product', ':count products', '1 product matches', ':count products match', 'No product matches. Try a shorter word.',
+        'HS heading :code', 'These are all the products under the HS heading found in your photo.',
+        'Photo checking is not available right now. Type the product name instead.',
+        'This looks like: :goods.',
+        "DutyCalc doesn't have rates for these goods yet. Try typing the product name, or browse the products we have.",
+        'The camera could not be opened. Choose a photo instead.', 'Starting the camera…',
+        'Fill the frame with the product. Include the label if it has one.',
     ])->mapWithKeys(fn ($s) => [$s => __($s)]);
 
     $config = [
@@ -93,7 +99,8 @@
             <label class="photo-btn">
                 <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0B6E4F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>
                 {{ __('Take a photo') }}
-                <input type="file" accept="image/*" capture="environment" data-photo-input>
+                {{-- Opens the in-page camera where the browser allows it; otherwise the phone's own camera. --}}
+                <input type="file" accept="image/*" capture="environment" data-photo-input data-camera>
             </label>
             <label class="photo-btn">
                 <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0B6E4F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><path d="M21 16l-5-5-9 9"></path></svg>
@@ -107,6 +114,28 @@
         <div class="stack small muted">
             <p>{{ __('Take the photo in good light, with the product filling the picture.') }}</p>
             <p>{{ __('Your photo is deleted as soon as it has been checked.') }}</p>
+        </div>
+
+        {{-- In-page camera (getUserMedia). Nothing is recorded: one frame is taken when the trader presses the button. --}}
+        <div class="camera" id="camera" role="dialog" aria-modal="true" aria-labelledby="camera-title" hidden>
+            <div class="camera-top">
+                <h2 id="camera-title" class="camera-title">{{ __('Point the camera at the product') }}</h2>
+                <button type="button" class="camera-icon-btn" id="camera-close" aria-label="{{ __('Close camera') }}">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+                </button>
+            </div>
+            <div class="camera-view">
+                <video id="camera-video" autoplay playsinline muted></video>
+                <div class="camera-frame" aria-hidden="true"></div>
+                <p class="camera-hint" id="camera-hint">{{ __('Fill the frame with the product. Include the label if it has one.') }}</p>
+            </div>
+            <div class="camera-controls">
+                <button type="button" class="camera-icon-btn" id="camera-switch" aria-label="{{ __('Switch camera') }}" hidden>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><path d="M9 13a3 3 0 0 1 5.2-2M15 13a3 3 0 0 1-5.2 2M14 9.5V11h-1.5M10 16.5V15h1.5"></path></svg>
+                </button>
+                <button type="button" class="camera-shutter" id="camera-shutter" aria-label="{{ __('Take picture') }}" disabled></button>
+                <span class="camera-spacer" aria-hidden="true"></span>
+            </div>
         </div>
     </section>
 
@@ -125,9 +154,17 @@
             <span id="query-text"></span>
         </span>
 
+        {{-- Photo: the HS headings the goods appear to fall under, and how many products sit under each. --}}
+        <div class="card hs-found" id="hs-found" hidden>
+            <p class="hs-found-title">{{ __('Found in your photo') }}</p>
+            <p class="strong" id="hs-description" hidden></p>
+            <ul class="hs-list" id="hs-list"></ul>
+            <p class="hint">{{ __('The HS code is a suggestion. Your charges use the product you confirm.') }}</p>
+        </div>
+
         <div class="alert alert-info" id="fallback-note" role="status" hidden>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F5D8C" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 7.5v.5"></path></svg>
-            <span>{{ __('Smart matching is not available right now, so these are plain search results.') }}</span>
+            <span id="fallback-text">{{ __('Smart matching is not available right now, so these are plain search results.') }}</span>
         </div>
 
         <div class="stack-lg" id="suggestion-list"></div>

@@ -31,9 +31,18 @@ class ProductIdentificationService
 
     public const AI_UNAVAILABLE = 'Smart matching is not available right now, so these are plain search results.';
 
+    public const HEADING_ONLY = 'These are all the products under the HS heading found in your photo.';
+
+    public const PHOTO_UNAVAILABLE = 'Photo checking is not available right now. Type the product name instead.';
+
+    /** The photo was understood (normalised_description says what it shows) but no catalogue item fits. */
+    public const NOT_COVERED = "DutyCalc doesn't have rates for these goods yet. Try typing the product name, or browse the products we have.";
+
     public function __construct(
         private readonly IdentificationClient $client,
         private readonly AiResponseValidator $validator,
+        private readonly HsClassifier $hsClassifier,
+        private readonly HsSuggestionValidator $hsValidator,
         private readonly CatalogueSearchService $search,
         private readonly Session $session,
     ) {}
@@ -63,24 +72,53 @@ class ProductIdentificationService
         );
     }
 
+    /**
+     * Photo: first the HS heading step (which headings do these goods fall under?), then the
+     * active catalogue items filed under those headings, ranked with the photo. The heading only
+     * narrows the catalogue; the trader still confirms an item, and its tariff line gives the rates.
+     *
+     * If the heading step is unavailable or names no heading Laravel knows, the photo is ranked
+     * against the whole catalogue (when small) or the search hits for the trader's words, or for
+     * what the heading step saw in the photo.
+     */
     public function identifyImage(UploadedFile $photo, ?string $description, Language $language): IdentificationOutcome
     {
         // Private disk, random file name; deleted in `finally` whatever happens.
         $path = Storage::disk('local')->putFile(self::UPLOAD_DIR, $photo);
 
         try {
+            $imageRef = 'data:'.$photo->getMimeType().';base64,'.base64_encode(Storage::disk('local')->get($path));
+
+            $hs = $this->headingsFromPhoto($imageRef, $description, $language);
+            $underHeadings = $this->itemsUnderHeadings($hs['suggestions']);
+
+            if ($underHeadings->isNotEmpty()) {
+                return $this->rankUnderHeadings($hs, $underHeadings, $imageRef, $description, $language);
+            }
+
             $candidates = $this->wholeCatalogueIfSmall();
-            if ($candidates->isEmpty() && $description !== null) {
-                $candidates = $this->itemsInOrder(array_column($this->search->search($description, $language), 'id'));
+            $words = $description ?? $hs['normalised_description'];
+            if ($candidates->isEmpty() && $words !== null) {
+                $candidates = $this->itemsInOrder(array_column($this->search->search($words, $language), 'id'));
             }
 
             $analysis = $this->newAnalysis('image', $language, $description, $candidates);
+            $analysis->fill([
+                'normalised_description' => $hs['normalised_description'],
+                'dropped_ids' => $hs['dropped'],
+                'manual_review' => $hs['manual_review'],
+                'failure_reason' => $hs['failure'] !== null ? 'hs_step: '.$hs['failure'] : null,
+            ]);
 
             if ($candidates->isEmpty()) {
-                return $this->finish($analysis, 'no_match', aiUsed: false, results: [], message: self::PHOTO_FAILED);
+                // A failed AI is not a bad photo, and recognised goods we have no rates for are not
+                // an unreadable photo: say which, so the trader knows whether retaking it helps.
+                return match (true) {
+                    $hs['failure'] !== null => $this->finish($analysis, 'error', aiUsed: false, results: [], message: self::PHOTO_UNAVAILABLE),
+                    $hs['normalised_description'] !== null => $this->finish($analysis, 'no_match', aiUsed: true, results: [], message: self::NOT_COVERED),
+                    default => $this->finish($analysis, 'no_match', aiUsed: false, results: [], message: self::PHOTO_FAILED),
+                };
             }
-
-            $imageRef = 'data:'.$photo->getMimeType().';base64,'.base64_encode(Storage::disk('local')->get($path));
 
             return $this->ask(
                 $analysis,
@@ -146,6 +184,95 @@ class ProductIdentificationService
 
     // ---------------------------------------------------------------------
 
+    /**
+     * The HS heading step, validated. A failure or a malformed answer is not an error for the
+     * trader: it just means no headings, and the photo takes the catalogue-ranking route.
+     *
+     * `failure` says why the step could not be used (null when it answered, or has no step at all).
+     *
+     * @return array{status: string, normalised_description: ?string, manual_review: bool, suggestions: list<array>, dropped: list<string>, failure: ?string}
+     */
+    private function headingsFromPhoto(string $imageRef, ?string $description, Language $language): array
+    {
+        $none = ['status' => 'error', 'normalised_description' => null, 'manual_review' => false, 'suggestions' => [], 'dropped' => []];
+
+        try {
+            return $this->hsValidator->validate($this->hsClassifier->classify([
+                'image_ref' => $imageRef,
+                'description' => $description,
+                'language' => $language->value,
+            ])) + ['failure' => null];
+        } catch (IdentificationFailed $e) {
+            return $none + ['failure' => $e->reason === 'not_supported' ? null : $e->reason];
+        } catch (InvalidAiResponse $e) {
+            return $none + ['failure' => 'invalid_response: '.mb_substr($e->getMessage(), 0, 60)];
+        }
+    }
+
+    /**
+     * Usable items under the suggested headings: heading by heading in the AI's order, items in
+     * the suggested subheading first. At most `max_candidates` items.
+     *
+     * @param  list<array{heading: string, subheading: ?string}>  $suggestions
+     * @return Collection<string, CatalogueItem>
+     */
+    private function itemsUnderHeadings(array $suggestions): Collection
+    {
+        $items = collect();
+        foreach ($suggestions as $s) {
+            $found = $this->usableItems()
+                ->whereHas('tariffLine', fn ($q) => $q->where('hs_code', 'like', $s['heading'].'%'))
+                ->get()
+                ->sortBy(fn (CatalogueItem $i) => [
+                    $s['subheading'] !== null && str_starts_with($i->tariffLine->hs_code, $s['subheading']) ? 0 : 1,
+                    $i->tariffLine->hs_code,
+                    $i->id,
+                ]);
+            foreach ($found as $item) {
+                $items->put($item->id, $item);   // an item under two headings keeps its first place
+            }
+        }
+
+        return $items->take((int) config('services.identification.max_candidates'));
+    }
+
+    /** Rank the items under the headings with the photo; one item needs no ranking call. */
+    private function rankUnderHeadings(array $hs, Collection $candidates, string $imageRef, ?string $description, Language $language): IdentificationOutcome
+    {
+        $suggestions = array_map(fn (array $s) => $s + [
+            'product_count' => $candidates->filter(fn (CatalogueItem $i) => str_starts_with($i->tariffLine->hs_code, $s['heading']))->count(),
+        ], $hs['suggestions']);
+
+        // Before (or without) the ranking: each item carries its heading's label and reason.
+        $byHeading = [];
+        foreach ($candidates as $item) {
+            $s = collect($suggestions)->first(fn (array $s) => str_starts_with($item->tariffLine->hs_code, $s['heading']));
+            $byHeading[] = ['id' => $item->id, 'label' => $s['label'], 'reason' => $s['reason']];
+        }
+        $headingRows = array_map(fn ($r) => $this->row($r['id'], $r['label'], $r['reason'], $candidates), $byHeading);
+
+        $analysis = $this->newAnalysis('image', $language, $description, $candidates);
+        $analysis->fill([
+            'hs_suggestions' => $suggestions,
+            'normalised_description' => $hs['normalised_description'],
+            'manual_review' => $hs['manual_review'],
+            'dropped_ids' => $hs['dropped'],
+        ]);
+
+        if ($candidates->count() === 1) {
+            $analysis->ranked = $byHeading;
+
+            return $this->finish($analysis, 'ok', aiUsed: true, results: $headingRows);
+        }
+
+        return $this->ask(
+            $analysis,
+            $this->payload('image', $language, $description, $candidates, [], $imageRef),
+            fallbackResults: $headingRows,
+            fallbackMessage: self::HEADING_ONLY,
+        );
+    }
+
     private function ask(AiProductAnalysis $analysis, array $payload, array $fallbackResults, ?string $fallbackMessage): IdentificationOutcome
     {
         $candidates = $this->itemsInOrder(array_column($payload['candidates'], 'id'));
@@ -162,13 +289,14 @@ class ProductIdentificationService
             return $this->fallBack($analysis, 'ai_error', $fallbackResults, $fallbackMessage);
         }
 
+        $recognised = $analysis->input_type === 'image' ? $analysis->normalised_description : null;   // from the heading step
         $analysis->fill([
-            'normalised_description' => $response->normalisedDescription,
+            'normalised_description' => $response->normalisedDescription ?? $analysis->normalised_description,
             'product_attributes' => $response->attributes,
             'ranked' => $response->ranked,
             'dropped_ids' => [...$analysis->dropped_ids ?? [], ...$response->droppedIds],
-            'manual_review' => $response->manualReview,
-            'failure_reason' => null,
+            'manual_review' => $analysis->manual_review || $response->manualReview,
+            'failure_reason' => $this->hsStepFailure($analysis),
         ]);
 
         $results = array_map(fn ($r) => $this->row($r['id'], $r['label'], $r['reason'], $candidates), $response->ranked);
@@ -184,17 +312,27 @@ class ProductIdentificationService
         return $this->finish(
             $analysis, $status, aiUsed: true, results: $results,
             questions: $questions,
-            message: $status === 'no_match' && $analysis->input_type === 'image' ? self::PHOTO_FAILED : null,
+            message: $status === 'no_match' && $analysis->input_type === 'image'
+                ? ($recognised !== null ? self::NOT_COVERED : self::PHOTO_FAILED)
+                : null,
         );
+    }
+
+    /** A failed photo heading step stays on record after the ranking that followed it. */
+    private function hsStepFailure(AiProductAnalysis $analysis): ?string
+    {
+        $reason = (string) $analysis->failure_reason;
+
+        return str_starts_with($reason, 'hs_step: ') ? strtok($reason, ';') : null;
     }
 
     private function fallBack(AiProductAnalysis $analysis, string $reason, array $results, ?string $message): IdentificationOutcome
     {
-        $analysis->failure_reason = $reason;
+        $analysis->failure_reason = mb_substr(implode('; ', array_filter([$this->hsStepFailure($analysis), $reason])), 0, 100);
 
         return $this->finish(
             $analysis,
-            $analysis->input_type === 'image' ? 'error' : 'fallback',
+            $analysis->input_type === 'image' && $results === [] ? 'error' : 'fallback',
             aiUsed: false,
             results: $results,
             message: $message ?? ($results === [] ? null : self::AI_UNAVAILABLE),
@@ -223,6 +361,7 @@ class ProductIdentificationService
             maxRounds: $this->maxRounds(),
             manualReview: $analysis->manual_review,
             message: $message,
+            hsSuggestions: $analysis->hs_suggestions ?? [],
         );
     }
 

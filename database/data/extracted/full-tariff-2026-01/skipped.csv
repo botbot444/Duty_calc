@@ -1,0 +1,516 @@
+hs_code,description,reason,printed_page,pdf_page
+03029300,Other,no rate could be read from the page,40,40
+03032500,"Carp (Cyprinus spp., Carassius carassius, Ctenopharyngodon idellus, Hypophthalmichthys spp.,Cirrhinus spp., Mylopharyngo",no rate could be read from the page,40,40
+03032600,Eels (Anguilla spp.),no rate could be read from the page,40,40
+03049100,Swordfish (Xiphias gladius) Kg 40%,no rate could be read from the page,44,44
+03055900,Other,already in DutyCalc,47,47
+04072100,Of fowls of the species Gallus docuesticus,already in DutyCalc,53,53
+07031000,Onions and shallots,already in DutyCalc,58,58
+07133390,Other,already in DutyCalc,61,61
+08042010,Fresh,code printed twice in the book; check which row is right,66,66
+08042010,Dried,code printed twice in the book; check which row is right,66,66
+08052120,Mandarins (including tangerines and satsumas) – Dried,code printed twice in the book; check which row is right,67,67
+08052120,Clementines - Dried,code printed twice in the book; check which row is right,67,67
+10059090,Other,already in DutyCalc,73,73
+10063000,"Milled rice, whether or not polished or glazed",already in DutyCalc,74,74
+11010000,Wheat or Meslin flour,already in DutyCalc,76,76
+11022000,Maize (corn) flour,already in DutyCalc,76,76
+12060000,"Sunflower seeds, whether or not broken",no rate could be read from the page,79,79
+15079000,Other,already in DutyCalc,85,85
+15119090,Other,already in DutyCalc,86,86
+15121900,Other Kg *,no rate could be read from the page,86,86
+17019900,"Other lactose, maltose, glucose and fructose, in solid",already in DutyCalc,93,93
+17049000,"Other fish or crustaceans, molluscs or other aquatic invertebrates, or any combination thereof (Chapter 16); food prepar",already in DutyCalc,94,94
+19021900,Other,already in DutyCalc,86,97
+19053100,Sweet biscuits,already in DutyCalc,87,98
+22021020,Aerated waters,already in DutyCalc,89,107
+24011000,"Tobacco, not stemmed/stripped",excise '**' cannot be read as a rate for this unit,94,112
+24012000,"Tobacco, partly or wholly stemmed/stripped",excise '**' cannot be read as a rate for this unit,94,112
+24013000,Tobacco refuse,excise '**' cannot be read as a rate for this unit,94,112
+24021000,"Cigars, cheroots and cigarillos, containing tobacco",excise '**' cannot be read as a rate for this unit,94,112
+24022000,Cigarettes containing tobacco,excise 'K750/mille' cannot be read as a rate for this unit,94,112
+24029000,Other manufactured tobacco substitutes,excise '**' cannot be read as a rate for this unit,94,112
+24031100,Water pipe tobacco specified in subheading Note 1 to this Chapter,excise '**' cannot be read as a rate for this unit,94,112
+24031910,Cutrage,excise '**' cannot be read as a rate for this unit,94,112
+24031990,Other,excise '**' cannot be read as a rate for this unit,94,112
+24039100,“Homogenised” or “reconstituted” tobacco,excise '**' cannot be read as a rate for this unit,94,112
+24039900,"Other reconstituted tobacco, nicotine, or tobacco or nicotine substitutes",excise '**' cannot be read as a rate for this unit,94,112
+25010010,In bulk,unit 'quintal' has no DutyCalc unit,97,115
+25010090,Not in bulk,already in DutyCalc,97,115
+25201000,Gypsum; anhydrite,unit 'quintal' has no DutyCalc unit,100,118
+25232900,Other,already in DutyCalc,100,118
+25241000,Crocidolite,unit 'quintal' has no DutyCalc unit,100,118
+25249000,Other,unit 'quintal' has no DutyCalc unit,100,118
+26011100,Non- Agglomerated,already in DutyCalc,103,121
+26011200,Agglomerated,already in DutyCalc,103,121
+26012000,Roasted iron pyrites including ferruginous manganese,already in DutyCalc,103,121
+26020000,"Ores and concentrates with a manganese content of 20% or more, calculated on the dry weight",already in DutyCalc,103,121
+26030011,Copper ore sulphide,already in DutyCalc,103,121
+26030012,Copper ore mixed sulphide and oxide,already in DutyCalc,103,121
+26030013,Copper ore oxide,already in DutyCalc,103,121
+26030019,Other,already in DutyCalc,103,121
+26030021,Copper concentrate sulphide,already in DutyCalc,103,121
+26030022,Copper concentrate mixed,already in DutyCalc,103,121
+26030023,Copper concentrate oxide,already in DutyCalc,103,121
+26030029,Other,already in DutyCalc,103,121
+26050010,Cobalt ore,already in DutyCalc,103,121
+26050020,Cobalt concentrates,already in DutyCalc,103,121
+26060000,Aluminium ores and concentrates,already in DutyCalc,103,121
+26070000,Lead ores and concentrates,already in DutyCalc,103,121
+26080011,"Zincite, zinc oxide",already in DutyCalc,103,121
+26080019,Other zinc ores,already in DutyCalc,103,121
+26080021,"Zincite, zinc oxide",already in DutyCalc,103,121
+26090000,Tin ores and concentrates,already in DutyCalc,103,121
+26100000,Chromium ores and concentrates,already in DutyCalc,103,121
+26110000,Tungsten ores and concentrates,already in DutyCalc,104,122
+26121000,Uranium ores and concentrates,already in DutyCalc,104,122
+26122000,Thorium ores and concentrates,already in DutyCalc,104,122
+26131000,Roasted,already in DutyCalc,104,122
+26139000,Other,already in DutyCalc,104,122
+26140000,Titanium ores and concentrates,already in DutyCalc,104,122
+26151000,Zirconium ores and concentrates,already in DutyCalc,104,122
+26159000,Other,already in DutyCalc,104,122
+26161000,Silver ores and concentrates,already in DutyCalc,104,122
+26169000,Other,already in DutyCalc,104,122
+26171000,Antimony ores and concentrates,already in DutyCalc,104,122
+26179000,Other,already in DutyCalc,104,122
+26180000,Granulated slag (slag sand) from the manufacture of iron or steel,already in DutyCalc,104,122
+26190000,"Slag), scalings and other waste from the manufacture of iron or steel",already in DutyCalc,104,122
+26201100,Hard zinc spelter,already in DutyCalc,104,122
+26201900,Other,already in DutyCalc,104,122
+26202100,Leaded gasoline sludges and leaded anti-knock compound sludges,already in DutyCalc,104,122
+26202900,Other,already in DutyCalc,104,122
+26203010,Slag containing mainly copper,already in DutyCalc,104,122
+26203020,Tailings containing mainly copper,already in DutyCalc,104,122
+26203090,Other containing mainly copper,already in DutyCalc,104,122
+26204000,Containing mainly aluminium,already in DutyCalc,104,122
+26206000,Extraction of arsenic or those metals or for the manufacture of their chemical compounds,already in DutyCalc,105,123
+26209100,"Containing antimony, beryllium, cadmium, chromium or their mixtures",already in DutyCalc,105,123
+26209900,Other,already in DutyCalc,105,123
+26211000,Ash and residues from the incineration of municipal waste,already in DutyCalc,105,123
+26219000,"Other be classified in heading 27.11; petroleum oils and oils obtained from bituminous minerals but also similar oils, a",already in DutyCalc,105,123
+27071000,Benzol (benzene),unit 'dk/litre' has no DutyCalc unit,107,125
+27090000,"Petroleum oils and oils obtained from bituminous minerals, crude. bituminous minerals, otherthan crude; preparations not",unit 'dk/litre' has no DutyCalc unit,108,126
+27101210,Motor spirit,unit 'dk/litre' has no DutyCalc unit,108,126
+27101220,Aviation spirit for piston engines,unit 'dk/litre' has no DutyCalc unit,108,126
+27101230,Jet (aviation turbine) fuel,unit 'dk/litre' has no DutyCalc unit,108,126
+27101240,White spirit,unit 'dk/litre' has no DutyCalc unit,108,126
+27101251,Kerosene type,unit 'dk/litre' has no DutyCalc unit,108,126
+27101252,Industrial Kerosene,unit 'dk/litre' has no DutyCalc unit,108,126
+27101253,Domestic Kerosene,unit 'dk/litre' has no DutyCalc unit,108,126
+27101259,Other,unit 'dk/litre' has no DutyCalc unit,108,126
+27101290,Other,unit 'dk/litre' has no DutyCalc unit,108,126
+27101910,Gas oils,unit 'dk/litre' has no DutyCalc unit,109,127
+27101920,Other Fuel oils,unit 'dk/litre' has no DutyCalc unit,109,127
+27101930,Other medium oils and preparations,unit 'dk/litre' has no DutyCalc unit,109,127
+27101940,Lubricating grease,unit 'dk/litre' has no DutyCalc unit,109,127
+27101950,"Cutting oil, grease cutting oils, cleaning oil, etc",unit 'dk/litre' has no DutyCalc unit,109,127
+27101960,"Transformer, circuit-breaking and insulating oil",unit 'dk/litre' has no DutyCalc unit,109,127
+27101970,Base oils suitable only for further processing,unit 'dk/litre' has no DutyCalc unit,109,127
+27101990,Other,unit 'dk/litre' has no DutyCalc unit,109,127
+27102000,Petroleum oils and oils obtained from bituminous minerals (other than crude) and preparations not elsewhere specified or,unit 'Dk/litre' has no DutyCalc unit,109,127
+27109100,"Containing polychlorinated biphenyls (PCBs), polychlorinated terphenyls (PCTs) or polybrominated biphenyls (PBBs)",unit 'dk/litre' has no DutyCalc unit,109,127
+27109900,Other,unit 'dk/litre' has no DutyCalc unit,109,127
+27111100,Natural gas,excise 'K0.54/l' cannot be read as a rate for this unit,109,127
+27111200,Propane,excise 'K0.54/l' cannot be read as a rate for this unit,109,127
+27111300,Butanes,excise 'K0.54/l' cannot be read as a rate for this unit,109,127
+27111400,"Ethylene, propylene, butylene and butadiene",excise 'K0.54/l' cannot be read as a rate for this unit,109,127
+27111900,Other,excise 'K0.54/l' cannot be read as a rate for this unit,109,127
+27112100,Natural gas,excise 'K0.54/l' cannot be read as a rate for this unit,109,127
+27112900,Other,excise 'K0.54/l' cannot be read as a rate for this unit,109,127
+27129010,In bulk,unit 'Dk/ltre' has no DutyCalc unit,110,128
+27129090,Not in bulk,unit 'Dk/ltre' has no DutyCalc unit,110,128
+27141000,Bituminous or oil shale and tar sands,unit 'quintal' has no DutyCalc unit,110,128
+27149000,"Other asphalt, on natural bitumen, on petroleum",unit 'quintal' has no DutyCalc unit,110,128
+27160000,Electrical energy 100 0% 3% S kWh Section VI PRODUCTS OF THE CHEMICAL OR ALLIED INDUSTRIES Notes 1. (A) Goods (other tha,no rate could be read from the page,110,128
+29039200,"(clofenotane (INN), (1,1,1-trichloro-2, 2-bis Kg free (p- Chlorophenyl) ethane)",no rate could be read from the page,179,155
+29270010,In bulk,no rate could be read from the page,193,169
+29329400,Safrole K free - S,no rate could be read from the page,196,172
+29412010,In bulk kg free,no rate could be read from the page,202,178
+30064020,Dental cements and other dental fillings - free,no rate could be read from the page,176,183
+30067000,Gel preparations designed to be used in human or veterinary medicine as a lubricant for parts of the body for surgical o,no rate could be read from the page,176,183
+33049910,Petroleum Jelly,already in DutyCalc,175,196
+33051000,Shampoos,already in DutyCalc,175,196
+34011110,For toilet use (including medicated products),unit 'quintal' has no DutyCalc unit,178,199
+34011120,Shaving soap,unit 'quintal' has no DutyCalc unit,178,199
+34011190,Medicated soap,unit 'quintal' has no DutyCalc unit,178,199
+34011910,Other,unit 'quintal' has no DutyCalc unit,178,199
+34011990,Medicated products,unit 'quintal' has no DutyCalc unit,178,199
+34012010,Medicated,unit 'quintal' has no DutyCalc unit,178,199
+34012090,Other,unit 'quintal' has no DutyCalc unit,178,199
+34013000,"Organic surface-active products and preparations for washing the skin, in the form of liquid or cream and put up for ret",unit 'quintal' has no DutyCalc unit,178,199
+34025000,Preparations put up for retail sale,already in DutyCalc,179,200
+36050000,Pyrotechnic articles of heading pyrophoric alloys in all forms,unit 'per 100' has no DutyCalc unit,184,205
+37024300,Of a width exceeding 610mm and of a m2 length not exceeding 200m 25% - S,no rate could be read from the page,186,207
+37025200,Of a width not exceeding 16mm,no rate could be read from the page,186,207
+38248300,"Containingtris(2,3-dibromopropyl) phosphate",no rate could be read from the page,195,216
+38248500,"Containing 1,2,3,4,5,6- hexachlorocyclohexane (HCH(ISO)), including lindane (ISO,INN)",no rate could be read from the page,195,216
+38248600,"Containing pentachlorobenzene (ISO), hexachlorobenzane (ISO)",no rate could be read from the page,195,216
+38251000,Municipal waste,no rate could be read from the page,195,216
+38260000,"Biodiesel and mixtures thereof, not containing or containing less than 70% by weight of petroleum oils or oils obtained ",unit 'Dk/litre' has no DutyCalc unit,196,217
+39013011,Pigmented,no rate could be read from the page,203,224
+39013019,Other,no rate could be read from the page,203,224
+39014019,Other,no rate could be read from the page,203,224
+39014020,"Other primary forms, not pigmented",no rate could be read from the page,203,224
+39014090,"Other primary forms, pigmented",no rate could be read from the page,203,224
+39019019,Other,no rate could be read from the page,204,225
+39029011,Pigmented,code printed twice in the book; check which row is right,204,225
+39029011,Pigmented,code printed twice in the book; check which row is right,205,226
+39042220,"Other primary forms, not pigmented",no rate could be read from the page,206,227
+39069019,Other kg free,no rate could be read from the page,208,229
+39081030,"Moulding powders), granules, flakes and similar bulk forms",no rate could be read from the page,211,232
+39094020,"Other primary forms, not pigmented",no rate could be read from the page,212,233
+39211220,For further processing into tarpaulins kg 5%,no rate could be read from the page,222,243
+39241010,"Tableware, household utensils and ornaments",already in DutyCalc,224,245
+41012000,"Whole hides and skins, unsplit, of bovine animals, of a weight per skin not exceeding 8kg when simply dried, 10kg when d",already in DutyCalc,235,256
+41015000,Whole hides and skins of a weight exceeding 16kg,already in DutyCalc,235,256
+41019000,"Other, including butts, bends and bellies salted, dried, limed, pickled or otherwise",already in DutyCalc,235,256
+41021000,With wool on,already in DutyCalc,235,256
+41022100,Pickled,already in DutyCalc,235,256
+41022900,"Other salted, dried, limed, pickled or otherwise preserved, but not tanned, parchment",already in DutyCalc,235,256
+41033000,Of swine,already in DutyCalc,235,256
+41039000,Other,already in DutyCalc,235,256
+41141000,Chamois (including combination chamois) leather,code printed twice in the book; check which row is right,237,258
+41142000,"Patent leather and patent laminated leather; metallised leather basis of leather or leather fibre, in slabs, sheets or s",code printed twice in the book; check which row is right,237,258
+41141000,"Composition leather with a basis of leather or leather fibre, in slabs, sheets or strip, whether or not in rolls",code printed twice in the book; check which row is right,237,258
+41142000,"Parings and other waste of leather or of composition leather, not suitable for the manufacture of leather articles; leat",code printed twice in the book; check which row is right,237,258
+44011100,Coniferous,already in DutyCalc,244,265
+44011200,Non-coniferous,already in DutyCalc,244,265
+44012100,Coniferous,already in DutyCalc,244,265
+44012200,Non-coniferous,already in DutyCalc,244,265
+44013100,Wood pellets,already in DutyCalc,244,265
+44013200,Wood briquettes,already in DutyCalc,244,265
+44013900,Other,already in DutyCalc,244,265
+44014100,Sawdust,already in DutyCalc,244,265
+44014900,Other,already in DutyCalc,244,265
+44021000,Of bamboo,already in DutyCalc,244,265
+44022000,Of shell or nut,already in DutyCalc,244,265
+44029000,Other,already in DutyCalc,244,265
+44031100,Coniferous,already in DutyCalc,244,265
+44031200,Non coniferous,already in DutyCalc,244,265
+44032100,"Of pine (Pinus spp.), of which the smallest cross sectional dimension is",already in DutyCalc,245,266
+44032200,"Of pine (Pinus spp.), other",already in DutyCalc,245,266
+44032300,"Of fir (Abies spp.) and spruce (Picea spp.), of which the smallest across sectional dimension is 15cm or more",already in DutyCalc,245,266
+44032400,"Of fir (Abies spp.) and spruce (Picea spp.),other",already in DutyCalc,245,266
+44032500,"Other, of which the smallest across sectional dimension is 15cm or more",already in DutyCalc,245,266
+44032600,Other,already in DutyCalc,245,266
+44034100,"Dark Red Meranti, Light Red",already in DutyCalc,245,266
+44034200,Teak,already in DutyCalc,245,266
+44034900,Other,already in DutyCalc,245,266
+44039100,Of oak (Quercus spp.),already in DutyCalc,245,266
+44039300,"Of beech (fagus spp.), of which the smallest across sectional dimension is",already in DutyCalc,245,266
+44039400,"Of beech (fagus spp.), other",already in DutyCalc,245,266
+44039500,"Of birch (Betula spp.), of which the smallest across sectional dimension is",already in DutyCalc,245,266
+44039600,"Of birch (Betula spp.), other",already in DutyCalc,245,266
+44039700,Of poplar and aspen (Populus spp.),already in DutyCalc,245,266
+44039800,Of eucalyptus ( Eucalyptus spp.),already in DutyCalc,245,266
+44039900,"Other and stakes of wood, pointed but not sawn lengthwise; wooden sticks",already in DutyCalc,245,266
+44041000,Coniferous,already in DutyCalc,245,266
+44042000,Non-coniferous,already in DutyCalc,245,266
+44050000,Wood wool; wood flour,already in DutyCalc,245,266
+44071100,Of Pine (Pinus spp.),already in DutyCalc,246,267
+44071200,Of fir (Abies spp.) and spruce (Picea spp.),already in DutyCalc,246,267
+44071300,"Of S-P-F (spruce (Picea spp.), pine",already in DutyCalc,246,267
+44071400,Of Hem-fir (Western hemlock (Tsuga heterophylla) and fir (Abies spp.)),already in DutyCalc,246,267
+44071900,Other,already in DutyCalc,246,267
+44072100,Mahogany (Swietenia spp.),already in DutyCalc,246,267
+44072200,"Virola, Imbuia and Balsa",already in DutyCalc,246,267
+44072300,Teak,already in DutyCalc,246,267
+44072500,"Dark Red Meranti, Light Red Meranti and Meranti Bakau",already in DutyCalc,246,267
+44072600,"White Lauan, White Meranti, White",already in DutyCalc,246,267
+44072700,Sapelli,already in DutyCalc,246,267
+44072800,Iroko,already in DutyCalc,246,267
+44072900,Other,already in DutyCalc,246,267
+44079100,Of Oak (Querus spp.),already in DutyCalc,246,267
+44079200,Of Beech (Fangus spp.),already in DutyCalc,246,267
+44079300,Of marple (Acer spp.),already in DutyCalc,246,267
+44079400,Of cherry (Prunus spp.),already in DutyCalc,246,267
+44079500,Of ash (Fraxinus spp.),already in DutyCalc,246,267
+44079600,Of birch (Betula spp.),already in DutyCalc,247,268
+44079700,Of Poplar and aspen (populus spp.),already in DutyCalc,247,268
+44079900,Other,already in DutyCalc,247,268
+44079900,"Other obtained by slicing laminated wood), for plywood or for similar laminated",already in DutyCalc,247,268
+44081000,Coniferous,already in DutyCalc,247,268
+44083100,"Dark Red Meranti, Light Red Meranti and Meranti Bakau",already in DutyCalc,247,268
+44083900,Other,already in DutyCalc,247,268
+44089000,"Other parquet floorings, not assembled) continuously shaped (tongued",already in DutyCalc,247,268
+44091000,Coniferous,already in DutyCalc,247,268
+44092100,Of bamboo,already in DutyCalc,247,268
+44092200,Of tropical wood,already in DutyCalc,247,268
+44092900,Other oriented strand board and,already in DutyCalc,247,268
+44111200,Of thickness not exceeding 5mm,already in DutyCalc,248,269
+44111300,Of a thickness exceeding 5mm but not exceeding 9mm,already in DutyCalc,248,269
+44111400,Of a hickness exceeding 9mnn,already in DutyCalc,248,269
+44119200,Of a density exceeding 0.8g/cm3,already in DutyCalc,248,269
+44119300,Of a density exceeding 0.5g/cm3 but not exceeding 0.8g/cm3,already in DutyCalc,248,269
+44119400,Of a density not exceeding 0.5g/cm3,already in DutyCalc,248,269
+44121000,Of bamboo,already in DutyCalc,248,269
+44123100,With at least one outer ply of tropical wood,already in DutyCalc,248,269
+44123300,"Other with atlest one outer ply of non coniferous wood of the species alder (Alnus spp.), ash (Fraxinus spp.), beech (Fa",already in DutyCalc,248,269
+44123400,Non-coniferous wood not specified under subheading 4412.33,already in DutyCalc,248,269
+44123900,"Other, with outer plies of coniferous wood",already in DutyCalc,248,269
+44124100,With at least one outer ply of tropical wood,already in DutyCalc,248,269
+44124200,"Other, with at least one outer ply of non-coniferous wood",already in DutyCalc,248,269
+44124900,"Other, with both outer plies of coniferous wood",already in DutyCalc,248,269
+44125100,With at least one outer ply of tropical wood,already in DutyCalc,249,270
+44125200,"Other, with at least one outer ply of non-coniferous wood",already in DutyCalc,249,270
+44125900,"Other, with both outer plies of coniferous wood",already in DutyCalc,249,270
+44129100,With at least one outer ply of tropical wood,already in DutyCalc,249,270
+44129200,"Other, with at least one outer ply of non-coniferous wood",already in DutyCalc,249,270
+44129900,"Other, with both outer plies of coniferous wood",already in DutyCalc,249,270
+44130000,"Densified wood, in blocks, plates, strips or profile shapes",already in DutyCalc,249,270
+48181000,Toilet paper,already in DutyCalc,266,287
+52081110,Grey fabric including loomstead specially imported for further processing in the textile free - S industry,no rate could be read from the page,276,308
+52081190,Other ** - S,no rate could be read from the page,276,308
+54025100,"Other yarn, single, with a twist exceeding 50 turns per metre",no rate could be read from the page,283,315
+55162400,Printed,no rate could be read from the page,295,327
+61091000,Of cotton,already in DutyCalc,318,350
+63014000,"Blankets (other than Electric blankets) and travelling rugs, Of synthetic fibres",already in DutyCalc,329,361
+63090000,"Worn clothing and other worn articles. twine, cordage, rope and",already in DutyCalc,333,365
+64029900,Other,already in DutyCalc,335,367
+64039900,Other,already in DutyCalc,336,368
+67041100,Complete wigs,already in DutyCalc,341,373
+67042000,Of human hair,already in DutyCalc,341,373
+71011000,Natural pearls,already in DutyCalc,356,394
+71012100,Unworked,already in DutyCalc,356,394
+71012200,Worked,already in DutyCalc,356,394
+71021000,Unsorted,already in DutyCalc,356,394
+71022100,"Unworked or simply sawn, cleaved or bruted",already in DutyCalc,356,394
+71022900,Other,already in DutyCalc,356,394
+71023100,"Unworked or simply sawn, cleaved or bruted",already in DutyCalc,356,394
+71023900,"Other diamonds) and semi-precious stones, whether or not worked or graded",already in DutyCalc,356,394
+71031000,Unworked or simply sawn or roughly shaped,already in DutyCalc,356,394
+71039100,"Rubies, sapphires and emeralds",already in DutyCalc,356,394
+71039900,"Other or semi-precious stones, whether or not worked or graded but not",already in DutyCalc,356,394
+71041000,Piezo-electric quartz,already in DutyCalc,356,394
+71042100,Diamonds,already in DutyCalc,357,395
+71042900,Other,already in DutyCalc,357,395
+71049100,Diamonds,already in DutyCalc,357,395
+71049900,Other,already in DutyCalc,357,395
+71051000,Of diamonds,already in DutyCalc,357,395
+71059000,Other,already in DutyCalc,357,395
+71061000,Powder,already in DutyCalc,357,395
+71069100,Unwrought,already in DutyCalc,357,395
+71069200,Semi-manufactured,already in DutyCalc,357,395
+71070010,"Bars, Rods, sections, Tubes and wire",already in DutyCalc,357,395
+71070020,"Sheets, plates and strips",already in DutyCalc,357,395
+71070030,Other,already in DutyCalc,357,395
+71081100,Powder,already in DutyCalc,357,395
+71081200,Other unwrought forms,already in DutyCalc,357,395
+71081310,Bullion semi manufactured forms,already in DutyCalc,357,395
+71081390,Other sei manufactured forms,already in DutyCalc,357,395
+71082000,Monetary,already in DutyCalc,357,395
+71090010,"Bars, Rods, sections, Tubes and wire",already in DutyCalc,357,395
+71090020,"Sheets, plates and strips",already in DutyCalc,358,396
+71090030,Other,already in DutyCalc,358,396
+71101100,Unwrought or in powder form,already in DutyCalc,358,396
+71101900,Other,already in DutyCalc,358,396
+71102100,Unwrought or in powder form,already in DutyCalc,358,396
+71102900,Other,already in DutyCalc,358,396
+71103100,Unwrought or in powder form,already in DutyCalc,358,396
+71103900,Other,already in DutyCalc,358,396
+71104100,Unwrought or in powder form,already in DutyCalc,358,396
+71104900,Other,already in DutyCalc,358,396
+71110000,"Platinum, not further worked than semi-manufactured. or of metal clad with precious metal; other waste and scrap contain",already in DutyCalc,358,396
+71123000,Ash containing precious metal or precious metal compounds,already in DutyCalc,358,396
+71129100,Gold but excluding sweepings containing other precious metals,already in DutyCalc,358,396
+71129200,With platinum but excluding sweepings containing other precious metals,already in DutyCalc,358,396
+71129910,Anodic slimes,already in DutyCalc,358,396
+71129990,Other,already in DutyCalc,358,396
+72011000,Non-alloy pig iron containing by weight 0.5% or less of phosphorus,already in DutyCalc,367,405
+72012000,Non-alloy pig iron containing by weight more than 0.5% of phosphorus,already in DutyCalc,367,405
+72041000,Waste and scrap of cast iron,already in DutyCalc,368,406
+72042100,Of stainless steel,already in DutyCalc,368,406
+72042900,Other,already in DutyCalc,368,406
+72043000,Waste and scrap of tinned iron or steel,already in DutyCalc,368,406
+72044100,"Turnings, shavings, chips, milling waste, sawdust, filings, trimmings and stampings, whether or not in bundles",already in DutyCalc,368,406
+72044900,Other,already in DutyCalc,368,406
+72045000,Remelting scrap ingots,already in DutyCalc,368,406
+72051000,Granules,already in DutyCalc,368,406
+72052100,Of alloy steel,already in DutyCalc,368,406
+72052900,Other,already in DutyCalc,368,406
+72104100,Corrugated,already in DutyCalc,371,409
+73239300,Of stainless steel,already in DutyCalc,385,423
+74010010,Copper matte,already in DutyCalc,389,427
+74010020,Cement copper,already in DutyCalc,389,427
+74040000,Copper waste and scrap,already in DutyCalc,390,428
+75011000,Nickel mattes,already in DutyCalc,394,432
+75012000,Nickel oxide sinters and other intermediate products Of nickel metallurgy,already in DutyCalc,394,432
+75030000,Nickel waste and scrap,already in DutyCalc,394,432
+78020000,Lead waste and scrap,already in DutyCalc,402,440
+79020000,Zinc waste and scrap,already in DutyCalc,403,441
+80020000,Tin waste and scrap,already in DutyCalc,406,444
+81019700,Waste and scrap,already in DutyCalc,407,445
+81033000,Waste and scrap,already in DutyCalc,407,445
+81042000,Waste and scrap,already in DutyCalc,408,446
+81053000,Waste and scrap,already in DutyCalc,408,446
+81083000,Waste and scrap,already in DutyCalc,408,446
+81102000,Waste and scrap,already in DutyCalc,409,447
+81110000,"Thereof, including waste and scrap. hafnium, rhenium, thallium, cadmium, germanium",already in DutyCalc,409,447
+81121300,Waste and scrap,already in DutyCalc,409,447
+81122200,Waste and scrap,already in DutyCalc,409,447
+81123100,Unwrought; waste and scrap; powders,already in DutyCalc,409,447
+81123900,Other,already in DutyCalc,409,447
+81124100,Unwrought; waste and scrap; powders,already in DutyCalc,409,447
+81124900,Other,already in DutyCalc,409,447
+81125200,Waste and scrap,already in DutyCalc,410,448
+81126100,Waste and scrap,already in DutyCalc,410,448
+81129200,Waste and scrap; powder,already in DutyCalc,410,448
+81130000,"Cermets and articles thereof, including waste and scrap. heading 82.09, this Chapter covers only articles with a blade, ",already in DutyCalc,410,448
+82121000,Razors,unit 'per 100' has no DutyCalc unit,414,452
+83091000,Crown corks,unit 'per 100' has no DutyCalc unit,419,457
+83099000,"Other address-plates and similar plates, numbers, letters and other symbols, of base metal, kg 25% - S excluding those o",unit 'per 100' has no DutyCalc unit,419,457
+84129000,"Parts 15% - S Pumps for liquids, whether or not",no rate could be read from the page,373,467
+84351000,Machinery,unit 'Quintal' has no DutyCalc unit,374,477
+84359000,"Parts horticultural, forestry, poultry- keeping or bee-keeping",unit 'Quintal' has no DutyCalc unit,374,477
+84519000,"Parts kg. 15% - S Sewing machines, other than book- sewing machines of heading 84.40",no rate could be read from the page,372,483
+84623900,Other,no rate could be read from the page,376,487
+85044000,Static converters,already in DutyCalc,371,502
+85061000,Manganese dioxide,already in DutyCalc,372,503
+85164000,Electric smoothing irons,already in DutyCalc,375,506
+85171300,Smartphones,already in DutyCalc,376,507
+85287200,"Other, colour",already in DutyCalc,381,512
+85414300,Photovoltaic cells assembled in modules or made up into panels,already in DutyCalc,387,518
+87011000,Single axle tractors,vehicle imports are out of scope,396,527
+87012100,With only compression-ignition internal combustion piston engine (diesel or semi-diesel),vehicle imports are out of scope,396,527
+87012200,With both compression-ignition internal combustion piston engine (diesel or semi-diesel) and electric motor as motors fo,vehicle imports are out of scope,396,527
+87012300,With both spark-ignition internal combustion piston engine and electric motor as motors for propulsion,vehicle imports are out of scope,396,527
+87012400,With only electric motor for propulsion,vehicle imports are out of scope,396,527
+87012900,Other,vehicle imports are out of scope,396,527
+87013000,Track-laying tractors,vehicle imports are out of scope,396,527
+87019110,For use in agriculture or horticulture,vehicle imports are out of scope,396,527
+87019190,Other,vehicle imports are out of scope,396,527
+87019210,For use in agriculture or horticulture,vehicle imports are out of scope,396,527
+87019290,Other,vehicle imports are out of scope,396,527
+87019310,For use in agriculture or horticulture,vehicle imports are out of scope,396,527
+87019390,Other,vehicle imports are out of scope,396,527
+87019410,For use in agriculture or horticulture,vehicle imports are out of scope,396,527
+87019490,Other,vehicle imports are out of scope,396,527
+87019510,For use in agriculture or horticulture,vehicle imports are out of scope,396,527
+87019590,Other,vehicle imports are out of scope,396,527
+87021010,Of a sitting capacity of ten but not exceeding fourteen persons including the driver,vehicle imports are out of scope,397,528
+87021090,Other,vehicle imports are out of scope,397,528
+87022010,Of a sitting capacity of ten but not exceeding fourteen persons including the driver,vehicle imports are out of scope,397,528
+87022090,Other,vehicle imports are out of scope,397,528
+87023010,Of a sitting capacity of ten but not exceeding fourteen persons including the driver,vehicle imports are out of scope,397,528
+87023090,Other,vehicle imports are out of scope,397,528
+87024010,Of a sitting capacity of ten but not exceeding fourteen persons including the driver,vehicle imports are out of scope,397,528
+87024090,Other,vehicle imports are out of scope,397,528
+87029010,Of a sitting capacity of ten but not exceeding fourteen persons including the driver,vehicle imports are out of scope,397,528
+87029090,Other,vehicle imports are out of scope,397,528
+87031000,Vehicles specially designed for travelling on snow; golf cars and similar vehicles,vehicle imports are out of scope,398,529
+87032110,Ambulances,vehicle imports are out of scope,398,529
+87032120,Prison vans,vehicle imports are out of scope,398,529
+87032130,Hearses,vehicle imports are out of scope,398,529
+87032190,Other,vehicle imports are out of scope,398,529
+87032210,Ambulances,vehicle imports are out of scope,398,529
+87032220,Prison vans,vehicle imports are out of scope,398,529
+87032230,Hearses,vehicle imports are out of scope,398,529
+87032290,Other,vehicle imports are out of scope,398,529
+87032310,Ambulances,vehicle imports are out of scope,398,529
+87032320,Prison vans,vehicle imports are out of scope,398,529
+87032330,Hearses,vehicle imports are out of scope,398,529
+87032390,Other,vehicle imports are out of scope,398,529
+87032410,Ambulances,vehicle imports are out of scope,398,529
+87032420,Prison vans,vehicle imports are out of scope,398,529
+87032430,Hearses,vehicle imports are out of scope,398,529
+87032490,Other,vehicle imports are out of scope,398,529
+87033110,Ambulances,vehicle imports are out of scope,398,529
+87033120,Prison vans,vehicle imports are out of scope,399,530
+87033130,Hearses,vehicle imports are out of scope,399,530
+87033190,Other,vehicle imports are out of scope,399,530
+87033210,Ambulances,vehicle imports are out of scope,399,530
+87033220,Prison vans,vehicle imports are out of scope,399,530
+87033230,Hearses,vehicle imports are out of scope,399,530
+87033290,Other,vehicle imports are out of scope,399,530
+87033310,Ambulances,vehicle imports are out of scope,399,530
+87033320,Prison vans,vehicle imports are out of scope,399,530
+87033330,Hearses,vehicle imports are out of scope,399,530
+87033390,Other,vehicle imports are out of scope,399,530
+87034011,Ambulances,vehicle imports are out of scope,399,530
+87034012,Prison vans,vehicle imports are out of scope,399,530
+87034013,Hearses,vehicle imports are out of scope,399,530
+87034019,Other,vehicle imports are out of scope,399,530
+87034021,Ambulances,vehicle imports are out of scope,399,530
+87034022,Prison vans,vehicle imports are out of scope,399,530
+87034023,Hearses,vehicle imports are out of scope,399,530
+87034029,Other,vehicle imports are out of scope,399,530
+87034031,Ambulances,vehicle imports are out of scope,399,530
+87034032,Prison vans,vehicle imports are out of scope,399,530
+87034033,Hearses,vehicle imports are out of scope,399,530
+87034039,Other,vehicle imports are out of scope,399,530
+87035011,Ambulances,vehicle imports are out of scope,400,531
+87035012,Prison vans,vehicle imports are out of scope,400,531
+87035013,Hearses,vehicle imports are out of scope,400,531
+87035019,Other,vehicle imports are out of scope,400,531
+87035021,Ambulances,vehicle imports are out of scope,400,531
+87035022,Prison vans,vehicle imports are out of scope,400,531
+87035023,Hearses,vehicle imports are out of scope,400,531
+87035029,Other,vehicle imports are out of scope,400,531
+87035031,Ambulances,vehicle imports are out of scope,400,531
+87035032,Prison vans,vehicle imports are out of scope,400,531
+87035033,Hearses,vehicle imports are out of scope,400,531
+87035039,Other,vehicle imports are out of scope,400,531
+87036011,Ambulances,vehicle imports are out of scope,400,531
+87036012,Prison vans,vehicle imports are out of scope,400,531
+87036013,Hearses,vehicle imports are out of scope,400,531
+87036019,Other,vehicle imports are out of scope,400,531
+87036021,Ambulances,vehicle imports are out of scope,400,531
+87036022,Prison vans,vehicle imports are out of scope,400,531
+87036023,Hearses,vehicle imports are out of scope,400,531
+87036029,Other,vehicle imports are out of scope,400,531
+87036032,Prison vans,vehicle imports are out of scope,400,531
+87036033,Hearses,vehicle imports are out of scope,401,532
+87036039,Other,vehicle imports are out of scope,401,532
+87037011,Ambulances,vehicle imports are out of scope,401,532
+87037012,Prison vans,vehicle imports are out of scope,401,532
+87037013,Hearses,vehicle imports are out of scope,401,532
+87037019,Other,vehicle imports are out of scope,401,532
+87037021,Ambulances,vehicle imports are out of scope,401,532
+87037022,Prison vans,vehicle imports are out of scope,401,532
+87037023,Hearses,vehicle imports are out of scope,401,532
+87037029,Other,vehicle imports are out of scope,401,532
+87037031,Ambulances,vehicle imports are out of scope,401,532
+87037032,Prison vans,vehicle imports are out of scope,401,532
+87037033,Hearses,vehicle imports are out of scope,401,532
+87037039,Other,vehicle imports are out of scope,401,532
+87038010,Ambulances,vehicle imports are out of scope,401,532
+87038020,Prison vans,vehicle imports are out of scope,401,532
+87038030,Hearses,vehicle imports are out of scope,401,532
+87038090,Other,vehicle imports are out of scope,401,532
+87039010,Ambulances,vehicle imports are out of scope,401,532
+87039020,Prison vans,vehicle imports are out of scope,401,532
+87039030,Hearses,vehicle imports are out of scope,401,532
+87039090,Other,vehicle imports are out of scope,401,532
+87041000,Dumpers designed for off-highway use,vehicle imports are out of scope,401,532
+87042100,G.v.w. not exceeding 5 tonnes,vehicle imports are out of scope,402,533
+87042200,G.v.w exceeding 5 tonnes but not exceeding 20 tonnes,vehicle imports are out of scope,402,533
+87042300,G.v.w exceeding 20 tonnes,vehicle imports are out of scope,402,533
+87043100,G.v.w not exceeding 5 tonnes,vehicle imports are out of scope,402,533
+87043200,G.v.w exceeding 5 tonnes,vehicle imports are out of scope,402,533
+87044100,G.v.w. not exceeding 5 tonnes,vehicle imports are out of scope,402,533
+87044200,G.v.w. exceeding 5 tonnes but not exceeding 20 tonnes,vehicle imports are out of scope,402,533
+87044300,G.v.w. exceeding 20 tonnes,vehicle imports are out of scope,402,533
+87045100,G.v.w. not exceeding 5 tonnes,vehicle imports are out of scope,402,533
+87045200,G.v.w. exceeding 5 tonnes,vehicle imports are out of scope,402,533
+87046010,G.v.w not exceeding 5 tonnes,vehicle imports are out of scope,402,533
+87046090,Other,vehicle imports are out of scope,402,533
+87049010,G.v.w not exceeding 5 tonnes,vehicle imports are out of scope,402,533
+87049090,Other other than those principally designed for the transport of persons or goods,vehicle imports are out of scope,402,533
+87051000,Crane lorries,vehicle imports are out of scope,403,534
+87052000,Mobile drilling derricks,vehicle imports are out of scope,403,534
+87053000,Fire fighting vehicles,vehicle imports are out of scope,403,534
+87054000,Concrete-mixer lorries,vehicle imports are out of scope,403,534
+87059000,Other,vehicle imports are out of scope,403,534
+87111000,With internal combustion piston engine of a cylinder capacity not exceeding 50cc,vehicle imports are out of scope,404,535
+87112000,With internal combustion piston engine of a cylinder capacity exceeding,vehicle imports are out of scope,404,535
+87113000,With internal combustion piston engine or a cylinder capacity exceeding,vehicle imports are out of scope,404,535
+87114000,With internal combustion piston engine of a cylinder capacity exceeding,vehicle imports are out of scope,404,535
+87115000,With internal combustion piston engine of a cylinder capacity exceeding,vehicle imports are out of scope,404,535
+87116000,With electric motor for propulsion,vehicle imports are out of scope,404,535
+87119000,Other,vehicle imports are out of scope,404,535
+87120000,Bicycles and other cycles (including delivery tricycles) not motorised,already in DutyCalc,405,536
+90109000,"Parts and accessories kg. 15% - S Compound optical microscopes, including those for",no rate could be read from the page,415,546
+94055000,Non-electrical lamps and lighting kg 25% - fittings,no rate could be read from the page,438,569
+96032100,"Tooth brushes, including dental- per 10 25% - S plate brushes",no rate could be read from the page,446,577
+96081000,Ball point pens No. 15 - S 25%,no rate could be read from the page,447,578

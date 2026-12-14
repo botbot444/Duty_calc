@@ -15,6 +15,10 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware) {
         $middleware->web(append: [SetLocale::class]);
 
+        // A tunnel on this machine (cloudflared, ngrok) serves the app over HTTPS: trust its
+        // forwarded headers so links are https://, and nobody else's.
+        $middleware->trustProxies(at: ['127.0.0.1', '::1']);
+
         // Admin JSON endpoints answer guests with 401; the admin pages send them to the sign-in page.
         $middleware->redirectGuestsTo(fn (Request $request) => $request->is('api/*') ? null : '/admin/login');
     })
