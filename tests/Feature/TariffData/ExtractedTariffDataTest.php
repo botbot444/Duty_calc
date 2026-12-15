@@ -2,10 +2,17 @@
 
 namespace Tests\Feature\TariffData;
 
+use App\Enums\EstimateStatus;
 use App\Models\CatalogueItem;
+use App\Models\ProductAlias;
 use App\Models\TariffLine;
 use App\Models\TariffRule;
 use App\Models\TariffSource;
+use App\Models\TradeRoute;
+use App\Services\Catalogue\CatalogueSearchService;
+use App\Services\Estimate\EstimateRequest;
+use App\Services\Estimate\EstimateService;
+use Database\Seeders\EverydayGoodsSeeder;
 use Database\Seeders\ExtractedTariffSeeder;
 use Database\Seeders\SampleTariffSeeder;
 use Database\Seeders\VerifiedTariffSeeder;
@@ -65,5 +72,45 @@ class ExtractedTariffDataTest extends TestCase
         $this->assertEqualsCanonicalizing(['customs_duty', 'vat'], $rates->keys()->all());
         $this->assertSame(0, bccomp($rates['customs_duty'], '0', 4));
         $this->assertSame(0, bccomp($rates['vat'], '0.16', 4));
+
+        $this->checkEverydayGoods();
+    }
+
+    /** Everyday goods load on top of the book, and each search word finds its product. */
+    private function checkEverydayGoods(): void
+    {
+        $this->seed(EverydayGoodsSeeder::class);
+
+        $goods = CatalogueItem::where('id', 'like', 'CAT-3___')->with('tariffLine.rules')->get();
+        $this->assertGreaterThanOrEqual(100, $goods->count());
+
+        $search = $this->app->make(CatalogueSearchService::class);
+        foreach (ProductAlias::whereIn('catalogue_item_id', $goods->pluck('id'))->get() as $alias) {
+            $this->assertContains($alias->catalogue_item_id, array_column($search->search($alias->alias), 'id'), "\"{$alias->alias}\"");
+        }
+        foreach (['toothpaste', 'tooth paste', 'Tooth Paste'] as $words) {
+            $this->assertSame('Toothpaste', $search->search($words)[0]['name']);
+        }
+
+        // Rates the book does not state clearly are left out, not guessed.
+        $this->assertEqualsCanonicalizing(
+            ['Bath soap (bar)', 'Laundry soap (bar)', 'Candles', 'Chitenge (printed cotton cloth)', 'Ballpoint pens', 'Cooking oil (sunflower)'],
+            $goods->filter(fn (CatalogueItem $i) => $i->tariffLine->rules->isEmpty())->pluck('display_name')->all(),
+        );
+
+        config(['dutycalc.missing_freight_insurance' => 'zero']);
+        $route = TradeRoute::where('border_post', 'Nakonde')->firstOrFail();
+        $estimate = fn (string $name, string $value, ?string $quantity = null) => $this->app->make(EstimateService::class)->estimate(new EstimateRequest(
+            catalogueItemId: $goods->firstWhere('display_name', $name)->id, tradeRouteId: $route->id, currency: 'ZMW', declaredValue: $value, quantity: $quantity));
+
+        // Toothpaste: duty free; VAT 16% x 1,000.
+        $this->assertSame('160.00', $estimate('Toothpaste', '1000')->total);
+        // Toothbrushes: 25% = 250; VAT 16% x 1,250 = 200.
+        $this->assertSame('450.00', $estimate('Toothbrush', '1000')->total);
+        // Bottled water, K500 for 100 l: max(125, 65) = 125; excise K1/l = 100; VAT 16% x 725 = 116.
+        $this->assertSame('341.00', $estimate('Bottled water', '500', '100')->total);
+        // Margarine, K1,000 for 100 kg: max(250, 400) = 400; VAT 16% x 1,400 = 224.
+        $this->assertSame('624.00', $estimate('Margarine', '1000', '100')->total);
+        $this->assertSame(EstimateStatus::Unsupported, $estimate('Bath soap (bar)', '1000')->status);
     }
 }

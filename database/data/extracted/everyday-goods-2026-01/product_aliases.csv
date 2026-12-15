@@ -1,0 +1,543 @@
+catalogue_item_id,alias,language
+CAT-3001,toothpaste,en
+CAT-3001,tooth paste,en
+CAT-3001,colgate,en
+CAT-3002,toothbrush,en
+CAT-3002,tooth brush,en
+CAT-3002,toothbrushes,en
+CAT-3003,mouthwash,en
+CAT-3003,mouth wash,en
+CAT-3004,bath soap,en
+CAT-3004,toilet soap,en
+CAT-3004,bathing soap,en
+CAT-3004,soap,en
+CAT-3004,bar soap,en
+CAT-3005,laundry soap,en
+CAT-3005,washing soap,en
+CAT-3005,soap,en
+CAT-3005,bar soap,en
+CAT-3006,hand soap,en
+CAT-3006,liquid soap,en
+CAT-3006,hand wash,en
+CAT-3006,body wash,en
+CAT-3006,shower gel,en
+CAT-3007,deodorant,en
+CAT-3007,roll on,en
+CAT-3007,antiperspirant,en
+CAT-3008,perfume,en
+CAT-3008,cologne,en
+CAT-3008,body spray,en
+CAT-3009,lotion,en
+CAT-3009,body lotion,en
+CAT-3009,body cream,en
+CAT-3009,face cream,en
+CAT-3009,skin cream,en
+CAT-3009,sunscreen,en
+CAT-3010,lipstick,en
+CAT-3010,lip gloss,en
+CAT-3010,lip balm,en
+CAT-3011,nail polish,en
+CAT-3011,nail varnish,en
+CAT-3011,cutex,en
+CAT-3012,hair relaxer,en
+CAT-3012,relaxer,en
+CAT-3012,perm kit,en
+CAT-3013,hair oil,en
+CAT-3013,hair food,en
+CAT-3013,conditioner,en
+CAT-3013,hair conditioner,en
+CAT-3013,hair gel,en
+CAT-3013,hair dye,en
+CAT-3014,razor,en
+CAT-3014,razors,en
+CAT-3014,shaving stick,en
+CAT-3015,razor blades,en
+CAT-3015,razor blade,en
+CAT-3016,sanitary pads,en
+CAT-3016,pads,en
+CAT-3016,sanitary towels,en
+CAT-3016,tampons,en
+CAT-3017,diapers,en
+CAT-3017,nappies,en
+CAT-3017,baby diapers,en
+CAT-3017,pampers,en
+CAT-3017,baby nappies,en
+CAT-3018,facial tissue,en
+CAT-3018,tissues,en
+CAT-3018,paper towels,en
+CAT-3018,kitchen towel,en
+CAT-3019,cotton wool,en
+CAT-3020,plaster,en
+CAT-3020,plasters,en
+CAT-3020,bandage,en
+CAT-3020,band aid,en
+CAT-3021,comb,en
+CAT-3021,combs,en
+CAT-3021,hair comb,en
+CAT-3021,afro comb,en
+CAT-3022,hair brush,en
+CAT-3022,hairbrush,en
+CAT-3023,medicine,en
+CAT-3023,tablets,en
+CAT-3023,painkillers,en
+CAT-3023,paracetamol,en
+CAT-3023,panado,en
+CAT-3023,cough syrup,en
+CAT-3024,dishwashing liquid,en
+CAT-3024,dish soap,en
+CAT-3024,washing up liquid,en
+CAT-3025,bleach,en
+CAT-3025,jik,en
+CAT-3026,air freshener,en
+CAT-3026,room spray,en
+CAT-3027,insect spray,en
+CAT-3027,insecticide,en
+CAT-3027,mosquito coils,en
+CAT-3027,doom,en
+CAT-3027,cockroach spray,en
+CAT-3028,shoe polish,en
+CAT-3028,kiwi polish,en
+CAT-3029,steel wool,en
+CAT-3029,pot scourer,en
+CAT-3029,scouring pad,en
+CAT-3030,candles,en
+CAT-3030,candle,en
+CAT-3031,matches,en
+CAT-3031,match box,en
+CAT-3031,matchsticks,en
+CAT-3032,lighter,en
+CAT-3032,cigarette lighter,en
+CAT-3032,gas lighter,en
+CAT-3033,broom,en
+CAT-3033,brooms,en
+CAT-3033,grass broom,en
+CAT-3033,sweeping broom,en
+CAT-3034,mop,en
+CAT-3034,mops,en
+CAT-3034,broom,en
+CAT-3034,plastic broom,en
+CAT-3035,bucket,en
+CAT-3035,buckets,en
+CAT-3035,basin,en
+CAT-3035,plastic basin,en
+CAT-3035,dustbin,en
+CAT-3035,washing basin,en
+CAT-3036,plastic bags,en
+CAT-3036,carrier bags,en
+CAT-3036,shopping bags,en
+CAT-3036,plastics,en
+CAT-3037,aluminium pots,en
+CAT-3037,aluminium pans,en
+CAT-3037,pots,en
+CAT-3037,pans,en
+CAT-3037,saucepan,en
+CAT-3038,plates,en
+CAT-3038,cups,en
+CAT-3038,mugs,en
+CAT-3038,ceramic plates,en
+CAT-3038,ceramic mugs,en
+CAT-3039,drinking glasses,en
+CAT-3039,glasses,en
+CAT-3039,water glasses,en
+CAT-3040,spoons,en
+CAT-3040,forks,en
+CAT-3040,cutlery,en
+CAT-3040,spoon,en
+CAT-3040,fork,en
+CAT-3041,knife,en
+CAT-3041,knives,en
+CAT-3041,kitchen knife,en
+CAT-3042,vacuum flask,en
+CAT-3042,flask,en
+CAT-3042,thermos,en
+CAT-3042,hot water flask,en
+CAT-3043,mirror,en
+CAT-3043,mirrors,en
+CAT-3043,wall mirror,en
+CAT-3044,mattress,en
+CAT-3044,foam mattress,en
+CAT-3044,mattresses,en
+CAT-3045,pillow,en
+CAT-3045,pillows,en
+CAT-3045,cushion,en
+CAT-3045,cushions,en
+CAT-3046,duvet,en
+CAT-3046,comforter,en
+CAT-3046,quilt,en
+CAT-3047,bed sheets,en
+CAT-3047,bedsheets,en
+CAT-3047,bed sheet,en
+CAT-3047,bed linen,en
+CAT-3047,pillow case,en
+CAT-3048,towel,en
+CAT-3048,towels,en
+CAT-3048,bath towel,en
+CAT-3049,curtains,en
+CAT-3049,curtain,en
+CAT-3050,mosquito net,en
+CAT-3050,mosquito nets,en
+CAT-3050,bed net,en
+CAT-3051,plastic chair,en
+CAT-3051,plastic chairs,en
+CAT-3051,chair,en
+CAT-3051,chairs,en
+CAT-3052,table,en
+CAT-3052,wooden table,en
+CAT-3052,coffee table,en
+CAT-3053,bed,en
+CAT-3053,beds,en
+CAT-3053,wardrobe,en
+CAT-3053,bedroom furniture,en
+CAT-3054,sofa,en
+CAT-3054,couch,en
+CAT-3054,lounge suite,en
+CAT-3054,sofas,en
+CAT-3055,trousers,en
+CAT-3055,jeans,en
+CAT-3055,mens trousers,en
+CAT-3055,pants,en
+CAT-3055,shorts,en
+CAT-3056,ladies trousers,en
+CAT-3056,womens jeans,en
+CAT-3056,jeans,en
+CAT-3056,trousers,en
+CAT-3057,shirt,en
+CAT-3057,shirts,en
+CAT-3057,mens shirt,en
+CAT-3058,blouse,en
+CAT-3058,blouses,en
+CAT-3058,ladies top,en
+CAT-3059,dress,en
+CAT-3059,dresses,en
+CAT-3059,ladies dress,en
+CAT-3060,skirt,en
+CAT-3060,skirts,en
+CAT-3061,suit,en
+CAT-3061,suits,en
+CAT-3061,mens suit,en
+CAT-3062,jacket,en
+CAT-3062,jackets,en
+CAT-3062,coat,en
+CAT-3062,winter coat,en
+CAT-3063,jersey,en
+CAT-3063,sweater,en
+CAT-3063,jumper,en
+CAT-3063,hoodie,en
+CAT-3063,pullover,en
+CAT-3064,tracksuit,en
+CAT-3064,track suit,en
+CAT-3065,baby clothes,en
+CAT-3065,baby wear,en
+CAT-3065,babygrow,en
+CAT-3066,underwear,en
+CAT-3066,boxers,en
+CAT-3066,mens underwear,en
+CAT-3066,underpants,en
+CAT-3067,panties,en
+CAT-3067,ladies underwear,en
+CAT-3067,underwear,en
+CAT-3068,bra,en
+CAT-3068,bras,en
+CAT-3068,brassiere,en
+CAT-3069,socks,en
+CAT-3069,sock,en
+CAT-3070,cap,en
+CAT-3070,hat,en
+CAT-3070,caps,en
+CAT-3070,hats,en
+CAT-3070,woollen hat,en
+CAT-3071,chitenge,en
+CAT-3071,chitenge material,en
+CAT-3071,wax print,en
+CAT-3071,african print,en
+CAT-3071,printed cloth,en
+CAT-3072,flip flops,en
+CAT-3072,flip-flops,en
+CAT-3072,slippers,en
+CAT-3072,rubber slippers,en
+CAT-3073,sneakers,en
+CAT-3073,trainers,en
+CAT-3073,sports shoes,en
+CAT-3073,tennis shoes,en
+CAT-3073,running shoes,en
+CAT-3074,gumboots,en
+CAT-3074,gum boots,en
+CAT-3074,rubber boots,en
+CAT-3074,rain boots,en
+CAT-3075,handbag,en
+CAT-3075,hand bag,en
+CAT-3075,ladies bag,en
+CAT-3075,handbags,en
+CAT-3076,school bag,en
+CAT-3076,suitcase,en
+CAT-3076,travel bag,en
+CAT-3076,backpack,en
+CAT-3076,school bags,en
+CAT-3076,luggage,en
+CAT-3077,wallet,en
+CAT-3077,purse,en
+CAT-3077,wallets,en
+CAT-3078,belt,en
+CAT-3078,belts,en
+CAT-3078,leather belt,en
+CAT-3079,umbrella,en
+CAT-3079,umbrellas,en
+CAT-3080,watch,en
+CAT-3080,watches,en
+CAT-3080,wrist watch,en
+CAT-3080,wristwatch,en
+CAT-3081,sunglasses,en
+CAT-3081,sun glasses,en
+CAT-3082,jewellery,en
+CAT-3082,jewelry,en
+CAT-3082,earrings,en
+CAT-3082,necklace,en
+CAT-3082,bangles,en
+CAT-3083,basic phone,en
+CAT-3083,button phone,en
+CAT-3083,feature phone,en
+CAT-3083,phone,en
+CAT-3083,mobile phone,en
+CAT-3084,earphones,en
+CAT-3084,headphones,en
+CAT-3084,earpods,en
+CAT-3084,headset,en
+CAT-3084,earbuds,en
+CAT-3085,power bank,en
+CAT-3085,powerbank,en
+CAT-3086,usb cable,en
+CAT-3086,charging cable,en
+CAT-3086,extension cable,en
+CAT-3086,extension cord,en
+CAT-3086,phone cable,en
+CAT-3087,memory card,en
+CAT-3087,flash disk,en
+CAT-3087,flash drive,en
+CAT-3087,usb stick,en
+CAT-3088,speaker,en
+CAT-3088,speakers,en
+CAT-3088,loudspeaker,en
+CAT-3088,bluetooth speaker,en
+CAT-3089,radio,en
+CAT-3089,portable radio,en
+CAT-3089,radios,en
+CAT-3090,decoder,en
+CAT-3090,tv decoder,en
+CAT-3090,satellite decoder,en
+CAT-3091,laptop,en
+CAT-3091,laptops,en
+CAT-3091,laptop computer,en
+CAT-3091,notebook computer,en
+CAT-3091,tablet,en
+CAT-3092,printer,en
+CAT-3092,printers,en
+CAT-3092,photocopier,en
+CAT-3093,light bulb,en
+CAT-3093,bulb,en
+CAT-3093,bulbs,en
+CAT-3093,led bulb,en
+CAT-3093,globes,en
+CAT-3094,torch,en
+CAT-3094,torches,en
+CAT-3094,flashlight,en
+CAT-3094,rechargeable lamp,en
+CAT-3095,socket,en
+CAT-3095,plug,en
+CAT-3095,wall socket,en
+CAT-3095,electric plug,en
+CAT-3096,electric cable,en
+CAT-3096,electrical wire,en
+CAT-3096,electric wire,en
+CAT-3096,wiring cable,en
+CAT-3097,car battery,en
+CAT-3097,car batteries,en
+CAT-3098,inverter,en
+CAT-3098,solar inverter,en
+CAT-3099,fridge,en
+CAT-3099,refrigerator,en
+CAT-3099,fridges,en
+CAT-3100,freezer,en
+CAT-3100,deep freezer,en
+CAT-3100,chest freezer,en
+CAT-3101,cooker,en
+CAT-3101,hot plate,en
+CAT-3101,hotplate,en
+CAT-3101,stove,en
+CAT-3101,electric stove,en
+CAT-3101,electric cooker,en
+CAT-3102,gas stove,en
+CAT-3102,gas cooker,en
+CAT-3102,stove,en
+CAT-3102,gas plate,en
+CAT-3103,brazier,en
+CAT-3103,charcoal stove,en
+CAT-3103,charcoal burner,en
+CAT-3104,microwave,en
+CAT-3104,microwave oven,en
+CAT-3105,kettle,en
+CAT-3105,electric kettle,en
+CAT-3106,blender,en
+CAT-3106,food mixer,en
+CAT-3106,juicer,en
+CAT-3107,fan,en
+CAT-3107,electric fan,en
+CAT-3107,fans,en
+CAT-3108,washing machine,en
+CAT-3109,hair dryer,en
+CAT-3109,hairdryer,en
+CAT-3109,blow dryer,en
+CAT-3110,hair clippers,en
+CAT-3110,hair clipper,en
+CAT-3110,shaving machine,en
+CAT-3111,exercise books,en
+CAT-3111,exercise book,en
+CAT-3111,school books,en
+CAT-3112,pen,en
+CAT-3112,pens,en
+CAT-3112,biro,en
+CAT-3112,ballpoint pen,en
+CAT-3113,pencil,en
+CAT-3113,pencils,en
+CAT-3113,crayons,en
+CAT-3114,toys,en
+CAT-3114,toy,en
+CAT-3114,doll,en
+CAT-3114,toy car,en
+CAT-3115,football,en
+CAT-3115,soccer ball,en
+CAT-3115,netball,en
+CAT-3115,ball,en
+CAT-3116,chicken,en
+CAT-3116,whole chicken,en
+CAT-3116,frozen chicken,en
+CAT-3117,chicken,en
+CAT-3117,chicken pieces,en
+CAT-3117,chicken wings,en
+CAT-3117,chicken legs,en
+CAT-3118,beef,en
+CAT-3118,meat,en
+CAT-3118,frozen beef,en
+CAT-3119,sausage,en
+CAT-3119,sausages,en
+CAT-3119,polony,en
+CAT-3119,hungarian,en
+CAT-3120,sardines,en
+CAT-3120,tinned fish,en
+CAT-3120,canned fish,en
+CAT-3120,pilchards,en
+CAT-3121,bream,en
+CAT-3121,tilapia,en
+CAT-3121,frozen fish,en
+CAT-3121,fish,en
+CAT-3122,powdered milk,en
+CAT-3122,milk powder,en
+CAT-3122,milk,en
+CAT-3123,milk,en
+CAT-3123,fresh milk,en
+CAT-3123,long life milk,en
+CAT-3124,baby formula,en
+CAT-3124,infant formula,en
+CAT-3124,baby milk,en
+CAT-3124,baby cereal,en
+CAT-3124,cerelac,en
+CAT-3125,butter,en
+CAT-3126,margarine,en
+CAT-3126,buttercup,en
+CAT-3127,sunflower oil,en
+CAT-3127,cooking oil,en
+CAT-3127,sunflower cooking oil,en
+CAT-3128,bread,en
+CAT-3128,buns,en
+CAT-3128,loaf of bread,en
+CAT-3128,cakes,en
+CAT-3129,breakfast cereal,en
+CAT-3129,cereal,en
+CAT-3129,cornflakes,en
+CAT-3129,corn flakes,en
+CAT-3130,tea,en
+CAT-3130,black tea,en
+CAT-3130,tea leaves,en
+CAT-3130,tea bags,en
+CAT-3131,coffee,en
+CAT-3131,instant coffee,en
+CAT-3132,chocolate,en
+CAT-3132,chocolate bar,en
+CAT-3132,chocolates,en
+CAT-3133,chewing gum,en
+CAT-3133,bubble gum,en
+CAT-3134,crisps,en
+CAT-3134,potato crisps,en
+CAT-3134,potato chips,en
+CAT-3134,chips,en
+CAT-3134,snacks,en
+CAT-3135,tomato paste,en
+CAT-3135,tomato puree,en
+CAT-3136,tomato sauce,en
+CAT-3136,ketchup,en
+CAT-3137,peanut butter,en
+CAT-3138,jam,en
+CAT-3138,fruit jam,en
+CAT-3139,baked beans,en
+CAT-3139,tinned beans,en
+CAT-3139,canned beans,en
+CAT-3140,soup,en
+CAT-3140,stock cubes,en
+CAT-3140,soup powder,en
+CAT-3140,royco,en
+CAT-3141,baking powder,en
+CAT-3142,yeast,en
+CAT-3143,bottled water,en
+CAT-3143,drinking water,en
+CAT-3143,mineral water,en
+CAT-3143,water,en
+CAT-3144,juice,en
+CAT-3144,fruit juice,en
+CAT-3145,tomatoes,en
+CAT-3145,tomato,en
+CAT-3146,potatoes,en
+CAT-3146,irish potatoes,en
+CAT-3146,potato,en
+CAT-3147,sweet potatoes,en
+CAT-3147,sweet potato,en
+CAT-3148,cabbage,en
+CAT-3148,cabbages,en
+CAT-3149,bananas,en
+CAT-3149,banana,en
+CAT-3150,apples,en
+CAT-3150,apple,en
+CAT-3151,oranges,en
+CAT-3151,orange,en
+CAT-3152,mangoes,en
+CAT-3152,mango,en
+CAT-3152,guavas,en
+CAT-3153,groundnuts,en
+CAT-3153,ground nuts,en
+CAT-3153,peanuts,en
+CAT-3154,paint,en
+CAT-3154,wall paint,en
+CAT-3154,pva paint,en
+CAT-3155,nails,en
+CAT-3155,wire nails,en
+CAT-3156,padlock,en
+CAT-3156,padlocks,en
+CAT-3156,lock,en
+CAT-3157,hoe,en
+CAT-3157,hoes,en
+CAT-3157,pick,en
+CAT-3157,rake,en
+CAT-3157,garden hoe,en
+CAT-3158,hammer,en
+CAT-3158,hammers,en
+CAT-3159,rope,en
+CAT-3159,nylon rope,en
+CAT-3159,plastic rope,en
+CAT-3160,tiles,en
+CAT-3160,floor tiles,en
+CAT-3160,wall tiles,en
+CAT-3161,car tyres,en
+CAT-3161,tyres,en
+CAT-3161,tyre,en
+CAT-3161,tires,en
+CAT-3162,bicycle tyre,en
+CAT-3162,bike tyre,en
+CAT-3162,bicycle tyres,en

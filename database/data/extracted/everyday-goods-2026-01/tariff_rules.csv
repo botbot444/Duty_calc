@@ -1,0 +1,20 @@
+hs_code,tax_type,sequence,method,rate,specific_amount,specific_currency,combine,base_components,origin_country,effective_from,effective_to,source_name,source_page
+34013000,customs_duty,1,ad_valorem,0.25,,,,customs_value,,2026-01-01,,"ZRA Customs and Excise Tariff, January 2026",178
+34013000,vat,3,ad_valorem,0.16,,,,customs_value|customs_duty,,2026-01-01,,"ZRA website: Tax Information, Value Added Tax",1
+36050000,customs_duty,1,ad_valorem,0.25,,,,customs_value,,2026-01-01,,"ZRA Customs and Excise Tariff, January 2026",184
+36050000,vat,3,ad_valorem,0.16,,,,customs_value|customs_duty,,2026-01-01,,"ZRA website: Tax Information, Value Added Tax",1
+82121000,customs_duty,1,ad_valorem,0.15,,,,customs_value,,2026-01-01,,"ZRA Customs and Excise Tariff, January 2026",414
+82121000,vat,3,ad_valorem,0.16,,,,customs_value|customs_duty,,2026-01-01,,"ZRA website: Tax Information, Value Added Tax",1
+96032100,customs_duty,1,ad_valorem,0.25,,,,customs_value,,2026-01-01,,"ZRA Customs and Excise Tariff, January 2026",446
+96032100,vat,3,ad_valorem,0.16,,,,customs_value|customs_duty,,2026-01-01,,"ZRA website: Tax Information, Value Added Tax",1
+04051000,customs_duty,1,compound,0.25,0.85,ZMW,max,customs_value,,2026-01-01,,"ZRA Customs and Excise Tariff, January 2026",53
+04051000,vat,3,ad_valorem,0.16,,,,customs_value|customs_duty,,2026-01-01,,"ZRA website: Tax Information, Value Added Tax",1
+15171000,customs_duty,1,compound,0.25,4.00,ZMW,max,customs_value,,2026-01-01,,"ZRA Customs and Excise Tariff, January 2026",88
+15171000,vat,3,ad_valorem,0.16,,,,customs_value|customs_duty,,2026-01-01,,"ZRA website: Tax Information, Value Added Tax",1
+17041000,customs_duty,1,compound,0.25,2.00,ZMW,max,customs_value,,2026-01-01,,"ZRA Customs and Excise Tariff, January 2026",94
+17041000,vat,3,ad_valorem,0.16,,,,customs_value|customs_duty,,2026-01-01,,"ZRA website: Tax Information, Value Added Tax",1
+22011011,customs_duty,1,compound,0.25,0.65,ZMW,max,customs_value,,2026-01-01,,"ZRA Customs and Excise Tariff, January 2026",90
+22011011,excise,2,specific,,1.00,ZMW,,customs_value,,2026-01-01,,"ZRA Customs and Excise Tariff, January 2026",89
+22011011,vat,3,ad_valorem,0.16,,,,customs_value|customs_duty|excise,,2026-01-01,,"ZRA website: Tax Information, Value Added Tax",1
+40111000,customs_duty,1,compound,0.25,3.00,ZMW,max,customs_value,,2026-01-01,,"ZRA Customs and Excise Tariff, January 2026",233
+40111000,vat,3,ad_valorem,0.16,,,,customs_value|customs_duty,,2026-01-01,,"ZRA website: Tax Information, Value Added Tax",1

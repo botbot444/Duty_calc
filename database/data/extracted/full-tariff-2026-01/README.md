@@ -33,8 +33,8 @@ admin portal. Check a product against its printed page before relying on it, the
 - **Left out**: lines already in DutyCalc (263), motor vehicles and motorcycles (138, out of scope), lines with no
   readable rate (41), and codes printed twice in the book (10).
 - **No export duty**: these lines are not in the Ninth Schedule, so export estimates for them answer `unsupported`.
-- **No search words** (`product_aliases.csv`): product names are the book's wording, so typed searches for everyday
-  words ("laptop", "earphones") may not find them yet. Photo identification finds them by HS heading.
+- **No search words** (`product_aliases.csv`): product names are the book's wording. Everyday names and search words
+  are in `../everyday-goods-2026-01/`. Photo identification finds them by HS heading.
 
 ## Known weak spots
 
