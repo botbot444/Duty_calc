@@ -107,7 +107,7 @@ final class Display
     {
         $percent = self::percent($line['rate']);
         $perUnit = $line['specific_amount'] === null ? null
-            : __(':amount per :unit', ['amount' => self::money($line['specific_amount'], $line['specific_currency']), 'unit' => $unit]);
+            : __(':amount per :unit', ['amount' => self::money($line['specific_amount'], $line['specific_currency']), 'unit' => $unit === null ? '' : __($unit)]);
 
         return match ($line['method']) {
             'ad_valorem' => $percent,

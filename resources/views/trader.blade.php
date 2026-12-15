@@ -28,7 +28,7 @@
         'What are you bringing into Zambia?', 'What are you taking out of Zambia?',
         'Where are the goods coming from?', 'Where are the goods going?',
         'Country the goods come from', 'Country the goods go to',
-        'kilograms', 'litres', 'units (pieces)', 'tonnes', 'cubic metres', 'grams', 'square metres', 'pairs',
+        'kilograms', 'litres', 'units (pieces)', 'tonnes', 'cubic metres', 'grams', 'square metres', 'pairs', 'pair',
         '1 product', ':count products', '1 product matches', ':count products match', 'No product matches. Try a shorter word.',
         'HS heading :code', 'These are all the products under the HS heading found in your photo.',
         'Photo checking is not available right now. Type the product name instead.',

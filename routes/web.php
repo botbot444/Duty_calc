@@ -100,3 +100,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
 Route::get('estimates/{estimate}', [EstimateController::class, 'show'])
     ->whereUuid('estimate')
     ->name('estimates.show');
+
+// An unknown page goes through the web middleware, so its 404 is in the trader's language.
+// Not /api or /admin: unknown addresses there keep Laravel's plain 404.
+Route::any('{page}', fn () => abort(404))
+    ->where('page', '(?!(?:api|admin)(?:/|$)).*')
+    ->fallback();

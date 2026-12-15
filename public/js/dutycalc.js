@@ -881,7 +881,7 @@
     var quantity = inputs.required_inputs && inputs.required_inputs.quantity;
     $('quantity-field').hidden = !quantity;
     if (quantity) {
-      $('quantity-unit').textContent = quantity.unit;
+      $('quantity-unit').textContent = t(quantity.unit);
       $('h-quantity').textContent = t('Amount in :unit_label', { unit_label: unitLabel(quantity.unit) });
       $('f-quantity').value = form.quantity || '';
     }

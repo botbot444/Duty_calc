@@ -2,6 +2,7 @@
 
 @php
     use App\Support\Display;
+    use App\Support\EstimateText;
 
     $display = $e['display'];                       // USD block, or null: show ZMW only
     $v = $e['valuation'];
@@ -16,7 +17,7 @@
 
     $summary = collect([
         $e['product']['name'] ?? null,
-        $v['quantity'] !== null ? rtrim(rtrim($v['quantity'], '0'), '.').' '.$v['quantity_unit'] : null,
+        $v['quantity'] !== null ? rtrim(rtrim($v['quantity'], '0'), '.').' '.__($v['quantity_unit']) : null,
         $route ? "{$route['origin_name']} → {$route['destination_name']} ".__('via')." {$route['border_post']}" : null,
     ])->filter()->implode(' · ');
 
@@ -102,7 +103,7 @@
             <h2>{{ __('What we assumed') }}</h2>
             <ul class="assumptions">
                 @foreach ($e['assumptions'] as $assumption)
-                    <li>{{ __($assumption) }}</li>
+                    <li>{{ EstimateText::translate($assumption) }}</li>
                 @endforeach
             </ul>
         </section>
@@ -120,7 +121,7 @@
             </span>
             <ul>
                 @foreach ($e['missing'] as $m)
-                    <li>{{ __($m['message']) }}</li>
+                    <li>{{ EstimateText::translate($m['message']) }}</li>
                 @endforeach
             </ul>
             @if ($productProblem)
