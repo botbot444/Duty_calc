@@ -52,6 +52,11 @@
     "The estimate depends on choosing the right product. If you are not sure, ask a clearing agent.": "Uku ukupima kwashintilila pa kusalapo icipe icalinga. Nga muletwishika, ipusheni umuntu uwafwilisha pa malipilo ya misonko.",
 
     "Trade details": "Ifyebo fya makwebo",
+    "What are you taking out of Zambia?": "Finshi mule twala ukufuma mu Zambia?",
+    "Where are the goods going?": "Nikwisa ifipe fileya?",
+    "Country the goods go to": "Icalo ukuleya ifipe",
+    "Going from: :country": "Fileya ukufuma mu: :country",
+    "via": "ukupitila",
     "Border post": "Boda posti",
     "Value of the goods": "Umutengo wa fipe",
     "The amount you paid for the goods": "Icipendo ico mwalipile pa fipe",
@@ -79,6 +84,8 @@
     ":first plus :second": ":first ukubikako :second",
     "How we worked it out": "Ifyo twaci bombelapo",
     "Customs value (CIF)": "Umutengo waku customs (CIF)",
+    "Value for duty (FOB)": "Umutengo wa musonko (FOB)",
+    "Value for duty": "Umutengo wa musonko",
     "Exchange rate used": "Exchange rate tubomfeshe",
     "Rate as of :date": "Rate ukufika pa :date",
     "Tariff source": "Intuntuko ya misonko",
@@ -120,6 +127,7 @@
 
     "Customs duty": "Umusonko wa fipe",
     "Excise duty": "Umusonko wa pa fipe fimo-fimo ifyo bapanga mu calo nangu ifyo baleta ukufuma ku fyalo fimbi",
+    "Export duty": "Umusonko wa kutwala kunse",
     "VAT": "VAT",
     "kilograms": "ama kilogramu",
     "units (pieces)": "ubwingi bwa fipe",
