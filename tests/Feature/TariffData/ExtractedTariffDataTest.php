@@ -3,6 +3,7 @@
 namespace Tests\Feature\TariffData;
 
 use App\Enums\EstimateStatus;
+use App\Enums\TaxType;
 use App\Models\CatalogueItem;
 use App\Models\ProductAlias;
 use App\Models\TariffLine;
@@ -15,6 +16,7 @@ use App\Services\Estimate\EstimateService;
 use Database\Seeders\EverydayGoodsSeeder;
 use Database\Seeders\ExtractedTariffSeeder;
 use Database\Seeders\SampleTariffSeeder;
+use Database\Seeders\SurtaxSeeder;
 use Database\Seeders\VerifiedTariffSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -103,14 +105,26 @@ class ExtractedTariffDataTest extends TestCase
         $estimate = fn (string $name, string $value, ?string $quantity = null) => $this->app->make(EstimateService::class)->estimate(new EstimateRequest(
             catalogueItemId: $goods->firstWhere('display_name', $name)->id, tradeRouteId: $route->id, currency: 'ZMW', declaredValue: $value, quantity: $quantity));
 
-        // Toothpaste: duty free; VAT 16% x 1,000.
+        // Before surtax is loaded. Toothpaste: duty free; VAT 16% x 1,000.
         $this->assertSame('160.00', $estimate('Toothpaste', '1000')->total);
-        // Toothbrushes: 25% = 250; VAT 16% x 1,250 = 200.
+        $usedVat = $goods->firstWhere('display_name', 'Toothpaste')->tariffLine->rules->firstWhere('tax_type', TaxType::Vat);
+
+        $this->seed(SurtaxSeeder::class);
+
+        // The VAT rule that estimate used is ended, not edited.
+        $this->assertSame(['customs_value', 'customs_duty'], $usedVat->refresh()->base_components);
+        $this->assertSame(now()->subDay()->toDateString(), $usedVat->effective_to->toDateString());
+
+        // Toothpaste: surtax 10% = 100; VAT 16% x 1,100 = 176.
+        $this->assertSame('276.00', $estimate('Toothpaste', '1000')->total);
+        // Whole chicken, VAT exempt: 40% = 400; surtax 20% of the customs value = 200.
+        $this->assertSame('600.00', $estimate('Whole chicken (frozen)', '1000')->total);
+        // Toothbrushes have no surtax: 25% = 250; VAT 16% x 1,250 = 200.
         $this->assertSame('450.00', $estimate('Toothbrush', '1000')->total);
-        // Bottled water, K500 for 100 l: max(125, 65) = 125; excise K1/l = 100; VAT 16% x 725 = 116.
-        $this->assertSame('341.00', $estimate('Bottled water', '500', '100')->total);
-        // Margarine, K1,000 for 100 kg: max(250, 400) = 400; VAT 16% x 1,400 = 224.
-        $this->assertSame('624.00', $estimate('Margarine', '1000', '100')->total);
+        // Bottled water, K500 for 100 l: max(125, 65) = 125; excise K1/l = 100; surtax 5% = 25; VAT 16% x 750 = 120.
+        $this->assertSame('370.00', $estimate('Bottled water', '500', '100')->total);
+        // Margarine, K1,000 for 100 kg: max(250, 400) = 400; surtax 10% = 100; VAT 16% x 1,500 = 240.
+        $this->assertSame('740.00', $estimate('Margarine', '1000', '100')->total);
         $this->assertSame(EstimateStatus::Unsupported, $estimate('Bath soap (bar)', '1000')->status);
     }
 }

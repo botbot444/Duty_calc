@@ -131,7 +131,7 @@ class ExportEstimateTest extends TestCase
         $this->assertSame('Kasumbalesa', $data['route']['border_post']);
         $this->assertSame('DR Congo', $data['route']['destination_name']);
         $this->assertSame('FOB', $data['valuation']['basis']);
-        $this->assertSame('2.1.0', $data['engine_version']);
+        $this->assertSame('2.2.0', $data['engine_version']);
     }
 
     public function test_the_display_rate_is_copied_into_the_saved_estimate(): void

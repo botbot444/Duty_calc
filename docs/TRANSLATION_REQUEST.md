@@ -109,6 +109,7 @@ These terms appear again and again. Fixing one translation for each keeps the wh
 | ------------------- | -------------------------- | ----- | ------- | ----- |
 | tax.customs_duty    | Customs duty               |       |         |       |
 | tax.excise          | Excise duty                |       |         |       |
+| tax.surtax          | Surtax                     |       |         | New, not translated yet |
 | tax.vat             | VAT                        |       |         |       |
 | unit.kg             | kilograms                  |       |         |       |
 | unit.u              | units (pieces)             |       |         |       |

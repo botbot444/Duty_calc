@@ -1,7 +1,7 @@
 # DutyCalc – project context for Claude
 
 DutyCalc estimates the **Zambian charges** small-scale cross-border traders pay at the border, before they reach it.
-**Imports into Zambia are the default** (customs duty, excise where a line has it, VAT on CIF; from DR Congo via
+**Imports into Zambia are the default** (customs duty, excise and surtax where a line has them, VAT on CIF; from DR Congo via
 Kasumbalesa or Tanzania via Nakonde). Exports from Zambia to DR Congo via Kasumbalesa (export duty on FOB) are an
 option. The route's direction picks the charges (`App\Enums\TradeDirection`, `config/dutycalc.php` `charges`).
 Charges in the other country are never included. Results show USD first, ZMW beside.

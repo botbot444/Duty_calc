@@ -6,6 +6,7 @@ enum TaxType: string
 {
     case CustomsDuty = 'customs_duty';
     case Excise = 'excise';
+    case Surtax = 'surtax';
     case Vat = 'vat';
     case ExportDuty = 'export_duty';
 
@@ -15,6 +16,7 @@ enum TaxType: string
         return match ($this) {
             self::CustomsDuty => 'Customs duty',
             self::Excise => 'Excise duty',
+            self::Surtax => 'Surtax',
             self::Vat => 'VAT',
             self::ExportDuty => 'Export duty',
         };

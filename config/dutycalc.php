@@ -10,7 +10,8 @@ return [
     // Bump when the calculation logic changes; every saved estimate records it.
     // 2.0.0: export pivot (valuation from base components, display currency).
     // 2.1.0: charges follow the route's direction (imports by default, exports as an option).
-    'engine_version' => '2.1.0',
+    // 2.2.0: surtax on imports, where a line has a surtax rate.
+    'engine_version' => '2.2.0',
 
     // Saved estimates are deleted after this many days (estimates:prune, phase B5).
     'estimate_retention_days' => 90,
@@ -28,11 +29,12 @@ return [
      * `required`: charges every supported tariff line must have in force. If one is missing the
      * result is `unsupported`, so a gap in the data never shows as a lower estimate. A charge
      * that does not apply must be entered as a 0% rule with its source, not left out.
-     * Excise is charged when a line has it, but most lines have none, so it is not required.
+     * Excise and surtax are charged when a line has them, but most lines have none, so they are not
+     * required. Surtax rates are entered for the everyday goods only (data/extracted/surtax-2026-01).
      */
     'charges' => [
         'import' => [
-            'charged' => ['customs_duty', 'excise', 'vat'],
+            'charged' => ['customs_duty', 'excise', 'surtax', 'vat'],
             'required' => ['customs_duty', 'vat'],
         ],
         'export' => [

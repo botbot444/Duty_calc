@@ -87,7 +87,8 @@ Most urgent first.
 
 These are by design for the MVP. Each one fails safely rather than guessing.
 
-- **Zambian charges only.** Imports: customs duty, excise, VAT; exports: export duty (`charges` in `config/dutycalc.php`).
+- **Zambian charges only.** Imports: customs duty, excise, surtax (rates entered for the everyday goods only, see
+  `database/data/extracted/surtax-2026-01/`), VAT; exports: export duty (`charges` in `config/dutycalc.php`).
   Charges in the other country are out of scope.
 - **Standard rates only.** STR and trade preferences (COMESA, SADC) are out of scope; every estimate says so.
 - **No unit conversion.** The trader enters quantity in the tariff line's unit (kg, litres or pieces).

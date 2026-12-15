@@ -29,7 +29,6 @@ These have no rates, so an estimate answers `unsupported`:
 | Ballpoint pens | the book prints both 15 and 25% |
 | Cooking oil (sunflower) | the book's VAT cell is blank |
 
-## Not included in any import estimate
+## Surtax
 
-The book's Fourth Schedule (from printed page 483) adds a **surtax** of mostly 5% or 10% on many imported goods,
-including toothpaste (10%). DutyCalc does not calculate it yet.
+Surtax on these goods is in `../surtax-2026-01/`.
