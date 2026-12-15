@@ -13,6 +13,7 @@ use App\Models\TradeRoute;
 use App\Services\Catalogue\CatalogueSearchService;
 use App\Services\Estimate\EstimateRequest;
 use App\Services\Estimate\EstimateService;
+use Database\Seeders\CommonGoodsSurtaxSeeder;
 use Database\Seeders\EverydayGoodsSeeder;
 use Database\Seeders\ExtractedTariffSeeder;
 use Database\Seeders\SampleTariffSeeder;
@@ -126,5 +127,29 @@ class ExtractedTariffDataTest extends TestCase
         // Margarine, K1,000 for 100 kg: max(250, 400) = 400; surtax 10% = 100; VAT 16% x 1,500 = 240.
         $this->assertSame('740.00', $estimate('Margarine', '1000', '100')->total);
         $this->assertSame(EstimateStatus::Unsupported, $estimate('Bath soap (bar)', '1000')->status);
+
+        // The starter products and common import goods.
+        $this->seed(CommonGoodsSurtaxSeeder::class);
+        $goods = CatalogueItem::whereIn('display_name', ['Rice (milled)', 'Shampoo', 'Spaghetti and macaroni', 'Soft drink (fizzy and sweetened)', 'Smartphone'])->get();
+        $estimate = fn (string $name, string $value, ?string $quantity = null) => $this->app->make(EstimateService::class)->estimate(new EstimateRequest(
+            catalogueItemId: $goods->firstWhere('display_name', $name)->id, tradeRouteId: $route->id, currency: 'ZMW', declaredValue: $value, quantity: $quantity));
+
+        // Rice, zero-rated or exempt from VAT: 15% = 150; surtax 10% = 100.
+        $this->assertSame('250.00', $estimate('Rice (milled)', '1000')->total);
+        // Shampoo: 25% = 250; excise 20% x 1,250 = 250; surtax 5% = 50; VAT 16% x 1,550 = 248.
+        $this->assertSame('798.00', $estimate('Shampoo', '1000')->total);
+        // Pasta: 25% = 250; surtax 20% = 200; VAT 16% x 1,450 = 232.
+        $this->assertSame('682.00', $estimate('Spaghetti and macaroni', '1000')->total);
+        // Soft drinks, K500 for 100 l: max(125, 65) = 125; excise K2/l = 200; surtax 10% = 50; VAT 16% x 875 = 140.
+        $this->assertSame('515.00', $estimate('Soft drink (fizzy and sweetened)', '500', '100')->total);
+        // Smartphones have none.
+        $this->assertNotContains('surtax', array_column($estimate('Smartphone', '1000')->toArray()['line_items'], 'tax_type'));
+
+        // Every line with surtax counts it in the value VAT is charged on.
+        $surtaxed = TariffRule::where('tax_type', 'surtax')->pluck('tariff_line_id');
+        $this->assertCount(69 + 26, $surtaxed);
+        $vat = TariffRule::whereIn('tariff_line_id', $surtaxed)->where('tax_type', 'vat')->whereNull('effective_to')->get();
+        $this->assertCount(69 + 26, $vat);
+        $this->assertTrue($vat->every(fn (TariffRule $r) => in_array('surtax', $r->base_components, true)));
     }
 }

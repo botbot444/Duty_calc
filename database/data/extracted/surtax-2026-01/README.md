@@ -13,6 +13,6 @@ starts on printed page 483. `SurtaxSeeder` loads them and adds surtax to the val
   applies to all trading partners.
 - **Goods not in this file** are either not in the Fourth Schedule, or have no estimate yet: bath soap (10%), laundry
   soap (5%), candles (5%) and sunflower cooking oil (5%). Add their surtax together with their customs duty.
-- **Other products in DutyCalc** (the 8 starter products, the 31 common import goods, export goods and the rest of the
-  tariff book) have no surtax entered, unless they share a tariff line with a good here. Their import estimates may
-  be too low.
+- **The starter products and common import goods** have theirs in `../surtax-common-goods-2026-01/`.
+- **The rest of the tariff book** (`../full-tariff-2026-01/`) has no surtax entered, unless a product shares a tariff
+  line with a good here. Its import estimates may be too low.

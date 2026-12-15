@@ -24,7 +24,7 @@ class SurtaxSeeder extends Seeder
     public function run(TariffCsvImporter $importer): void
     {
         DB::transaction(function () use ($importer) {
-            $counts = $importer->importDirectory(database_path('data/extracted/'.self::FOLDER));
+            $counts = $importer->importDirectory(database_path('data/extracted/'.static::FOLDER));
             $today = now()->toImmutable()->startOfDay();
 
             $lines = TariffRule::where('tax_type', TaxType::Surtax->value)->pluck('tariff_line_id');
@@ -50,7 +50,7 @@ class SurtaxSeeder extends Seeder
                 $new->save();
             }
 
-            $this->command?->line('  '.self::FOLDER);
+            $this->command?->line('  '.static::FOLDER);
             $this->command?->line(sprintf('    %-22s %d rows', 'tariff_rules.csv', $counts['tariff_rules.csv']));
         });
     }

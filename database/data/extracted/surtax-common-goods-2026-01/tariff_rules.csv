@@ -1,0 +1,27 @@
+hs_code,tax_type,sequence,method,rate,specific_amount,specific_currency,combine,base_components,origin_country,effective_from,effective_to,source_name,source_page
+03055900,surtax,2,ad_valorem,0.05,,,,customs_value,,2026-01-01,,"ZRA Customs and Excise Tariff, January 2026",486
+07031000,surtax,2,ad_valorem,0.05,,,,customs_value,,2026-01-01,,"ZRA Customs and Excise Tariff, January 2026",488
+07133390,surtax,2,ad_valorem,0.05,,,,customs_value,,2026-01-01,,"ZRA Customs and Excise Tariff, January 2026",490
+10059090,surtax,2,ad_valorem,0.10,,,,customs_value,,2026-01-01,,"ZRA Customs and Excise Tariff, January 2026",493
+10063000,surtax,2,ad_valorem,0.10,,,,customs_value,,2026-01-01,,"ZRA Customs and Excise Tariff, January 2026",493
+11010000,surtax,2,ad_valorem,0.05,,,,customs_value,,2026-01-01,,"ZRA Customs and Excise Tariff, January 2026",494
+11022000,surtax,2,ad_valorem,0.05,,,,customs_value,,2026-01-01,,"ZRA Customs and Excise Tariff, January 2026",494
+15079000,surtax,2,ad_valorem,0.10,,,,customs_value,,2026-01-01,,"ZRA Customs and Excise Tariff, January 2026",496
+15119090,surtax,2,ad_valorem,0.10,,,,customs_value,,2026-01-01,,"ZRA Customs and Excise Tariff, January 2026",496
+17019900,surtax,2,ad_valorem,0.05,,,,customs_value,,2026-01-01,,"ZRA Customs and Excise Tariff, January 2026",498
+17049000,surtax,2,ad_valorem,0.10,,,,customs_value,,2026-01-01,,"ZRA Customs and Excise Tariff, January 2026",499
+19021900,surtax,2,ad_valorem,0.20,,,,customs_value,,2026-01-01,,"ZRA Customs and Excise Tariff, January 2026",499
+19053100,surtax,2,ad_valorem,0.10,,,,customs_value,,2026-01-01,,"ZRA Customs and Excise Tariff, January 2026",499
+22021020,surtax,2,ad_valorem,0.10,,,,customs_value,,2026-01-01,,"ZRA Customs and Excise Tariff, January 2026",501
+25010090,surtax,2,ad_valorem,0.10,,,,customs_value,,2026-01-01,,"ZRA Customs and Excise Tariff, January 2026",503
+25232900,surtax,2,ad_valorem,0.05,,,,customs_value,,2026-01-01,,"ZRA Customs and Excise Tariff, January 2026",504
+33049910,surtax,2,ad_valorem,0.10,,,,customs_value,,2026-01-01,,"ZRA Customs and Excise Tariff, January 2026",506
+33051000,surtax,2,ad_valorem,0.05,,,,customs_value,,2026-01-01,,"ZRA Customs and Excise Tariff, January 2026",506
+39241010,surtax,2,ad_valorem,0.10,,,,customs_value,,2026-01-01,,"ZRA Customs and Excise Tariff, January 2026",509
+48181000,surtax,2,ad_valorem,0.10,,,,customs_value,,2026-01-01,,"ZRA Customs and Excise Tariff, January 2026",518
+63090000,surtax,2,ad_valorem,0.10,,,,customs_value,,2026-01-01,,"ZRA Customs and Excise Tariff, January 2026",520
+64029900,surtax,2,ad_valorem,0.10,,,,customs_value,,2026-01-01,,"ZRA Customs and Excise Tariff, January 2026",520
+64039900,surtax,2,ad_valorem,0.10,,,,customs_value,,2026-01-01,,"ZRA Customs and Excise Tariff, January 2026",520
+67041100,surtax,2,ad_valorem,0.05,,,,customs_value,,2026-01-01,,"ZRA Customs and Excise Tariff, January 2026",521
+67042000,surtax,2,ad_valorem,0.05,,,,customs_value,,2026-01-01,,"ZRA Customs and Excise Tariff, January 2026",521
+72104100,surtax,2,ad_valorem,0.05,,,,customs_value,,2026-01-01,,"ZRA Customs and Excise Tariff, January 2026",526

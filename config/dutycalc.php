@@ -30,7 +30,8 @@ return [
      * result is `unsupported`, so a gap in the data never shows as a lower estimate. A charge
      * that does not apply must be entered as a 0% rule with its source, not left out.
      * Excise and surtax are charged when a line has them, but most lines have none, so they are not
-     * required. Surtax rates are entered for the everyday goods only (data/extracted/surtax-2026-01).
+     * required. Surtax rates are entered for the named goods only, not the rest of the tariff book
+     * (data/extracted/surtax-*).
      */
     'charges' => [
         'import' => [
