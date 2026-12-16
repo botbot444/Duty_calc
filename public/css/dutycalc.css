@@ -134,6 +134,11 @@ label, .label { font-size: 14px; font-weight: 600; }
 .input-unit:focus-within { outline: 3px solid #2F5D8C; outline-offset: 2px; }
 .row-value { display: grid; grid-template-columns: minmax(0, 1fr) 112px; gap: 10px; align-items: end; }
 .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.grid2 > .field > label { flex-grow: 1; } /* when one label wraps to two lines, the inputs beside each other stay level */
+@media (max-width: 559px) {
+  /* Phone browsers (iOS Safari especially) ignore min-height on native selects, so they came out shorter than the inputs next to them. */
+  select.input, .invalid select.input, select.input.invalid { height: 48px; -webkit-appearance: none; appearance: none; padding-right: 36px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%234A524E' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; background-size: 12px 8px; }
+}
 .invalid .input, .invalid .input-search, .invalid .input-unit, .input.invalid { border: 2px solid var(--error); background: var(--error-field); }
 .field-error { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--error); }
 .divider-or { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 14px; }
